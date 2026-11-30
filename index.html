@@ -31,7 +31,7 @@ button.link{border:none;background:none;color:var(--accent);padding:4px 0;text-d
 button:disabled{opacity:.45;cursor:not-allowed}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
 .grid{display:grid;gap:14px}
-@media(min-width:700px){.grid.three{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:700px){.grid.three{grid-template-columns:repeat(2,1fr)}}
 .qcard h2{margin:0 0 6px;font-size:1.1rem}
 .qcard p{margin:0 0 12px;color:var(--muted);font-size:.92rem}
 .qcard .meta{font-size:.82rem;color:var(--muted);margin-bottom:12px}
@@ -137,7 +137,7 @@ footer{color:var(--muted);font-size:.8rem;margin-top:30px;text-align:center}
   </header>
   <main id="app"></main>
   <footer>
-    Built from the Chapter 9 (slides 1–61) and Chapter 10 (slides 1–65) class slides and the 9.1–9.3 and 10.1–10.2 quizzes.<br>
+    Built from the Chapter 9 (slides 1–61) and Chapter 10 (slides 1–65) class slides and the 9.1–9.3 and 10.1–10.2 quizzes. Quiz 4 reuses those quiz questions word for word (Quiz 10.1 Q1 and Quiz 10.3 weren't in the uploaded files).<br>
     Not covered (marked off the exam): receivables turnover and days in receivables, MACRS, and plant asset exchanges (Appendix 10A).
   </footer>
 </div>
@@ -562,6 +562,137 @@ Six months = 12,000 ÷ 2 = 6,000</div><p>Credit <b>Patents</b> directly, with no
    a:0.85, tol:0.006,
    exp:`<div class="calc">Average total assets = (610,000 + 690,000) ÷ 2 = 650,000
 Asset turnover       = 552,500 ÷ 650,000 = 0.85 times</div><p><b>Net income is a distractor.</b> Asset turnover uses <b>net sales</b>. This matches the Paramour "Do It! 5," which your slide marks for the exam.</p>`}
+  ]},
+{ id:"q4", title:"Practice Quiz 4", sub:"Actual quiz questions (9.1–10.2)",
+  blurb:"Every question from Quizzes 9.1, 9.2, 9.3, 10.1, and 10.2, with the original wording and numbers, in case the exam reuses them exactly.",
+  questions:[
+  /* ---------- Quiz 9.1 ---------- */
+  {t:"mc", src:"Quiz 9.1 Q1", topic:"allow", pts:2, q:"Allowance for Doubtful Accounts is presented as a (2pts):",
+   opts:["addition to Accounts Receivable on the balance sheet.","operating expense on the income statement.","contra asset on the balance sheet.","deduction from Sales on the income statement."], a:2,
+   exp:`<p>The allowance is a <b>contra-asset</b>. It has a credit balance and is subtracted from A/R, so receivables show at cash (net) realizable value. Bad Debt Expense is the income-statement account. Sales Returns and Allowances and Sales Discounts are the deductions from sales.</p>`},
+  {t:"je", src:"Quiz 9.1 Q2", topic:"ar", pts:2, accts:"ch9", q:`Record the following transactions for Glenn Company (just do the journal entries for Sales Revenue and Accounts Receivable; do not do journal entries for inventory and COGS):<div class="facts">On March 12, Glenn Co. sold merchandise on account to Anderson Company for $1,000; terms 2/10, n/30. (2pts)</div>`,
+   entries:[[["Accounts Receivable",1000],["Sales Revenue",-1000]]],
+   exp:`<p>A sale on account: Dr A/R, Cr Sales Revenue. The terms only matter if Anderson pays within 10 days.</p>`},
+  {t:"je", src:"Quiz 9.1 Q3", topic:"ar", pts:3, accts:"ch9", q:`<div class="facts">On March 16, Glenn Co. granted Anderson Co. a sales allowance and reduced the cost of the merchandise by $100 because some of the goods were slightly damaged. (3pts)</div>`,
+   entries:[[["Sales Returns and Allowances",100],["Accounts Receivable",-100]]],
+   exp:`<p>An allowance reduces what the customer owes: Dr Sales Returns and Allowances (contra-revenue), Cr A/R. Anderson now owes $900.</p>`},
+  {t:"je", src:"Quiz 9.1 Q4", topic:"ar", pts:3, accts:"ch9", q:`<div class="facts">On March 22, Anderson Co. paid the account in full. (3pts)</div>`,
+   entries:[[["Cash",882],["Sales Discounts",18],["Accounts Receivable",-900]]],
+   exp:`<div class="calc">Balance = 1,000 − 100 = 900
+Discount = 900 × 2% = 18 (March 22 is within 10 days of March 12)
+Cash = 900 − 18 = 882</div><p>The key's note: Sales Discounts = $900 A/R × 2.0% = $18. Take the discount on the balance <b>after</b> the allowance.</p>`},
+
+  /* ---------- Quiz 9.2 ---------- */
+  {t:"mc", src:"Quiz 9.2 Q1", topic:"allow", pts:1, q:"When the allowance method of recognizing bad debts expense is used, the entry to recognize that expense",
+   opts:["decreases the amount customers owe the company.","increases net income.","decreases current assets.","has no effect on current assets."], a:2,
+   exp:`<p>Dr Bad Debt Expense, Cr Allowance. Crediting the contra-asset lowers net A/R, so <b>current assets decrease</b>. Net income goes down, not up. Customers still owe the full amount, so A/R itself is unchanged.</p>`},
+  {t:"mc", src:"Quiz 9.2 Q2", topic:"allow", pts:1, q:"Which of the following methods and bases of accounting for uncollectible accounts receivable is inconsistent with the proper application of expense recognition?",
+   opts:["Percentage of sales basis.","Direct write-off method.","Aging of receivables allowance method.","Percentage of receivables basis."], a:1,
+   exp:`<p>The key's note: you want to set up an Allowance for Doubtful Accounts first and then write off the A/R, because that better matches revenues and expenses. <b>Direct write-off</b> records the expense only when an account goes bad, which is often a later period than the sale. There's no matching, so it isn't GAAP.</p>`},
+  {t:"je", src:"Quiz 9.2 Q3", topic:"est", pts:2, accts:"ch9", q:`<div class="facts">Bronx Company's Allowance for Doubtful Accounts has a <b>$5,000 credit balance</b> before adjustment.</div>If Bronx uses the aging method and estimates that $8,000 of receivables will be uncollectible, prepare the adjusting entry.`,
+   entries:[[["Bad Debt Expense",3000],["Allowance for Doubtful Accounts",-3000]]],
+   exp:`<div class="calc">Target allowance 8,000 − existing credit balance 5,000 = 3,000</div><p>Aging gives the <b>ending balance</b> the allowance needs, so you record only the difference. The key: ($8,000 − $5,000 All for DA).</p><p class="note">The Bronx facts block isn't in your screenshots. The $5,000 credit balance comes from the answer key.</p>`},
+  {t:"je", src:"Quiz 9.2 Q4", topic:"est", pts:2, accts:"ch9", q:`<div class="facts">Bronx Company had credit sales of $930,000 and $30,000 of sales returns and allowances (net credit sales of $900,000).</div>If Bronx estimates uncollectibles at 2% of net credit sales, prepare the appropriate adjusting entry.`,
+   entries:[[["Bad Debt Expense",18000],["Allowance for Doubtful Accounts",-18000]]],
+   exp:`<div class="calc">Net credit sales = 930,000 − 30,000 = 900,000
+900,000 × 2% = 18,000</div><p>Under percentage of sales, the calculation <b>is the expense</b>. Ignore the $5,000 already in the allowance.</p><p class="note">Rebuilt from your worked answer (930,000 − 30,000 = 900,000). Check the original wording for what the $30,000 was.</p>`},
+  {t:"je", src:"Quiz 9.2 Q5", topic:"wo", pts:2, accts:"ch9", q:`Assume that on September 17, 2027 the specific account of Smith Co. with a balance of $1,200 is deemed uncollectible. Record the write-off.`,
+   entries:[[["Allowance for Doubtful Accounts",1200],["Accounts Receivable",-1200]]],
+   exp:`<p>Allowance method write-off: Dr Allowance, Cr A/R. There's no new expense, and net realizable value doesn't change.</p>`},
+  {t:"je", src:"Quiz 9.2 Q6", topic:"wo", pts:2, accts:"ch9", labels:["Oct. 5 — Entry 1","Oct. 5 — Entry 2"], q:`Assume that on October 5, 2027, Smith Co. pays their entire balance, previously written off in the prior journal entry (Q5). Record the appropriate entries (2 JE's).`,
+   entries:[[["Accounts Receivable",1200],["Allowance for Doubtful Accounts",-1200]],[["Cash",1200],["Accounts Receivable",-1200]]],
+   exp:`<p>From the key: (1) <b>reestablish</b> the A/R that was previously written off (Dr A/R, Cr Allowance), then (2) <b>record the cash received</b> and reduce the A/R balance for the customer (Dr Cash, Cr A/R).</p>`},
+
+  /* ---------- Quiz 9.3 ---------- */
+  {t:"mc", src:"Quiz 9.3 Q1", topic:"dispose", pts:1, q:"When customers make purchases with a national credit card, the retailer (1pt)",
+   opts:["receives cash equal to the full price of the merchandise sold from the credit card company.","absorbs any losses from uncollectible accounts.","is responsible for maintaining customer accounts.","is not involved in the collection process."], a:3,
+   exp:`<p>The card issuer maintains the accounts, collects, and absorbs the losses. The retailer receives cash <b>minus a fee</b>, not the full price. So the retailer is <b>not involved in the collection process</b>.</p>`},
+  {t:"je", src:"Quiz 9.3 Q2", topic:"dispose", pts:1, accts:"ch9", q:`Gwinn Cycle sells $300,000 of accounts receivable to RT, Inc. for cash less a 3% service charge. Record the sale. (1pt)`,
+   entries:[[["Cash",291000],["Service Charge Expense",9000],["Accounts Receivable",-300000]]],
+   exp:`<div class="calc">Service charge = 300,000 × 3.0% = 9,000
+Cash = 300,000 − 9,000 = 291,000</div>`},
+  {t:"je", src:"Quiz 9.3 Q3", topic:"dispose", pts:2, accts:"ch9", q:`Gwinn Cycle recognized MasterCard credit card sales totaling $4,000. A 2% service fee is charged by MasterCard. Record the sale on the books of Gwinn Cycle. (assume MasterCard paid Gwinn Cycle in cash) (2pts)`,
+   entries:[[["Cash",3920],["Service Charge Expense",80],["Sales Revenue",-4000]]],
+   exp:`<div class="calc">Service Charge Expense = 4,000 × 2.0% = 80
+Cash = 4,000 − 80 = 3,920</div><p>Credit card sales are recorded like cash sales. Revenue is the full $4,000.</p>`},
+  {t:"je", src:"Quiz 9.3 Q4", topic:"nrentries", pts:1, accts:"ch9", q:`<div class="facts">Mar. 1 — Lourenco Company received a 8%, 9-month $40,000 note dated March 1 from a customer whose account balance was in default. (1pt)</div>`,
+   entries:[[["Notes Receivable",40000],["Accounts Receivable",-40000]]],
+   exp:`<p>The note replaces the overdue account: Dr Notes Receivable, Cr Accounts Receivable.</p>`},
+  {t:"je", src:"Quiz 9.3 Q5", topic:"nrentries", pts:2, accts:"ch9", q:`<div class="facts">Dec. 1 — The note is honored (i.e. paid) and no interest had been accrued (<u>calculate interest on a monthly basis, not on a daily basis</u>). (2pts)</div>`,
+   entries:[[["Cash",42400],["Notes Receivable",-40000],["Interest Revenue",-2400]]],
+   exp:`<div class="calc">Interest Revenue = $40,000 × .08 × 9/12 = 2,400
+Cash = 40,000 + 2,400 = 42,400</div>`},
+  {t:"je", src:"Quiz 9.3 Q6", topic:"nrentries", pts:2, accts:"ch9", q:`<div class="facts">Dec. 1 — Assume instead that the note is dishonored by the customer and <u>there is hope of future collection</u> (include the interest revenue). (2pts)</div>`,
+   entries:[[["Accounts Receivable",42400],["Notes Receivable",-40000],["Interest Revenue",-2400]]],
+   exp:`<p>Collection is still expected, so the full amount owed (face + interest) moves back to Accounts Receivable. The interest is $40,000 × .08 × 9/12 = $2,400.</p>`},
+  {t:"je", src:"Quiz 9.3 Q7", topic:"nrentries", pts:1, accts:"ch9", q:`<div class="facts">Dec. 1 — Assume instead that the note is dishonored and there is <u>no hope of future collection</u>. (1pt)</div>`,
+   entries:[[["Allowance for Doubtful Accounts",40000],["Notes Receivable",-40000]]],
+   exp:`<p>Write the note off against the allowance. From the key: <b>do not record the interest revenue</b>, because it will not be collected.</p>`},
+
+  /* ---------- Quiz 10.1 ---------- */
+  {t:"mc", src:"Quiz 10.1 Q2", topic:"cost", pts:2, q:"Randall Company bought real estate, on which there was an old office building, for $600,000. It paid $50,000 in cash as a down payment and signed an 7.0% mortgage for the remainder. It immediately had the old building razed at a net cost of $40,000. Attorneys were paid $7,000 in connection with the land purchase and an additional $6,000 in connection with permits and zoning variances necessary for Randall's new office building. $35,000 was paid for excavation for the basement of the new building, $1,800,000 was paid for construction of the new building, and $70,000 was paid for a parking lot and necessary walkways and driveways. For how much should the new office building be recorded? (2pts)",
+   opts:["$2,558,000.","$1,958,000.","$1,911,000.","$1,841,000."], a:3,
+   exp:`<div class="calc">Permits/Zoning           6,000
+Excavation              35,000
+Building Construction 1,800,000
+Building              1,841,000</div><p>Recap from the key: Land 647,000 · Building 1,841,000 · Land Improvements 70,000 · Total 2,558,000. The old building is torn down, so its cost isn't a separate PP&amp;E item, and the 7% mortgage doesn't change any cost.</p>`},
+  {t:"mc", src:"Quiz 10.1 Q3", topic:"cost", pts:2, q:"Using the same Randall Company facts: For how much should the land be recorded? (2 pts)",
+   opts:["$647,000.","$600,000.","$640,000.","$606,000."], a:0,
+   exp:`<div class="calc">Purchase price  600,000  (demolishing the existing building)
+Demolition cost  40,000  (do not include the building as a separate PP&E item; it will be demolished)
+Attorney fees     7,000  (fees relate to the land purchase)
+Land            647,000</div>`},
+  {t:"cls", src:"Quiz 10.1 Q4–Q9", topic:"cost", ptsEach:1,
+   q:"Indicate whether each of the following expenditures should be classified as:",
+   choices:[["L","Land"],["LI","Land Improvements"],["B","Buildings"],["E","Equipment"],["X","None of these"]],
+   items:[["Electricity used by a machine","X"],["Excavation costs for a new basement","B"],["Interest on building construction loan","B"],["Cost to install a machine","E"],["Fences","LI"],["Unpaid (past) property taxes assumed","L"]],
+   exp:`<ul><li><b>Electricity used by a machine → X</b>: an operating cost, not needed to get the machine ready for use (key's note).</li><li><b>Excavation for a new basement → B</b></li><li><b>Interest on a building construction loan → B</b></li><li><b>Cost to install a machine → E</b></li><li><b>Fences → LI</b></li><li><b>Unpaid (past) property taxes assumed → L</b></li></ul><p class="note">Quiz 10.1 Q1 wasn't in your screenshots, so it isn't included.</p>`},
+
+  /* ---------- Quiz 10.2 ---------- */
+  {t:"nums", src:"Quiz 10.2 Q1", topic:"sl", pts:2, q:`<div class="facts">Equipment purchased at the start of 2026: total purchase cost $400,000, salvage value $40,000, useful life 5 years, estimated total activity 800,000 units (150,000 units used in 2026 and 100,000 in 2027).</div>Compute annual depreciation expense for 2026 and 2027.<br><b>1. Straight-Line (2pts):</b>`,
+   parts:[["2026",72000],["2027",72000]],
+   exp:`<div class="calc">Total Purchase Cost   400,000
+Salvage Value         (40,000)
+Depreciable Value     360,000
+Depr / yr             20%  (5 years)
+Depreciation / year    72,000</div><p class="note">The problem's facts block isn't in your screenshots. These facts come from the answer key tables.</p>`},
+  {t:"nums", src:"Quiz 10.2 Q2", topic:"ddb", pts:2, q:`Same equipment. <b>2. Double-Declining-Balance (2pts):</b>`,
+   parts:[["2026",160000],["2027",96000]],
+   exp:`<div class="calc">Depr / yr 40% (2x Straight-line)
+             Rate  Beg Book Value  Depr Exp  End Book Value
+Depr Year 1  40%       400,000     160,000      240,000
+Depr Year 2  40%       240,000      96,000      144,000</div><p>The rate is applied to <b>book value</b>, starting from the full 400,000 cost with no salvage subtracted.</p>`},
+  {t:"nums", src:"Quiz 10.2 Q3", topic:"sl", pts:2, q:`Same equipment. <b>3. Units-of-Activity (2pts):</b>`,
+   parts:[["2026",67500],["2027",45000]],
+   exp:`<div class="calc">Depreciable Value 360,000 ÷ 800,000 units = 0.45 / unit
+Depr Year 1  0.45 × 150,000 = 67,500
+Depr Year 2  0.45 × 100,000 = 45,000</div>`},
+  {t:"je", src:"Quiz 10.2 Q4", topic:"cost", pts:1, accts:"ch10", q:`Mellies Company purchased land and an office building on March 1 for a combined cash price of $1,800,000. The land had a cost of $1,000,000 and the building had a book value of $900,000 on the <u>seller's books</u>.<br><br>The land and building had fair values of $1,100,000 and $700,000, respectively on March 1 (date of purchase). Mellies made the following incorrect entry at acquisition (2pts):<div class="facts" style="font-family:var(--mono);font-size:.85rem;white-space:pre">Land                          1,000,000
+Buildings                     1,500,000
+   Gain on Purchase                       100,000
+   Accumulated Depreciation – Buildings   600,000
+   Cash                                 1,800,000</div><b>Prepare the correct entry for the acquisition that Mellies should have recorded. (1pt)</b>`,
+   entries:[[["Land",1100000],["Buildings",700000],["Cash",-1800000]]],
+   exp:`<p>From the key: <b>always record purchases of assets at historical cost</b> (i.e., purchase price) on the date of acquisition. The seller's cost and book value don't matter. There's no gain on a purchase, and no accumulated depreciation carries over.</p>`},
+  {t:"num", src:"Quiz 10.2 Q5", topic:"rev", pts:2, prefix:"$", q:`Arvil Company bought machinery on January 1, 2020 at a cost of $500,000. The machinery had an estimated life of 10 years and salvage value of $30,000. In January 2027, Arvil estimates that the machinery will have a life of only 5 more years and a $20,000 salvage value. Arvil uses straight-line depreciation. Compute the revised annual depreciation for 2027.`,
+   a:30200,
+   exp:`<div class="calc">Prior Depr                                New Depr
+Cost             500,000                  Book Value 1/1/27   171,000
+Salvage Value    (30,000)                 New Salvage Value   (20,000)
+Depr Value       470,000                  Depr Value          151,000
+Useful Life (yrs)     10                  Useful Life (yrs)         5
+Depr per Year     47,000 (470,000/10)     Depr per Year        30,200
+# of Years Used        7 (1/1/20–12/31/26)                (151,000 / 5yrs)
+Accumulated Depr 329,000 (47,000 × 7)
+Book Value 12/31/26 171,000 (500,000 − 329,000)</div><p>"5 more years" is the <b>remaining</b> life, so divide by 5.</p>`},
+  {t:"nums", src:"Quiz 10.2 Q6", topic:"ddb", pts:1, q:`Braden Company bought equipment on <u>July 1, 2026</u> at a total cost of $300,000. The equipment has an estimated useful life of 4 years and salvage value of $50,000. Braden uses the double-declining-balance method of depreciation. Compute depreciation for 2026 and 2027.`,
+   parts:[["2026",75000],["2027",112500]],
+   exp:`<div class="calc">                       2026 Depr            2027 Depr
+Beg Book Value          300,000              225,000
+Depr Rate (25% × 2)       50.0%                50.0%  Double the straight-line rate
+Time Period                 50% 6mo/12mo        100%  (12 months)
+Depr Exp                 75,000              112,500
+Ending Book Value       225,000 (300K−75K)   112,500 (225K−112.5K)</div><p>This was the one missed on the actual quiz (87,500 / 106,250). The fix: multiply by <b>book value</b> (300,000, not 300,000 − 50,000), prorate only the first year (6/12), and use a full year on 225,000 in 2027.</p>`}
   ]}
 ];
 
@@ -628,6 +759,8 @@ function render(){
     body = `<div class="opts">` + S.maps[idx].map((oi,k)=>`<label class="opt" data-oi="${oi}"><input type="radio" name="mc" value="${oi}"><span>${esc(q.opts[oi])}</span></label>`).join("") + `</div>`;
   } else if(q.t==="num"){
     body = `<div class="numrow">${q.prefix?`<span>${q.prefix}</span>`:""}<input id="num" type="text" inputmode="decimal" autocomplete="off" placeholder="${q.dec?"0.00":"Amount"}">${q.suffix?`<span>${q.suffix}</span>`:""}</div>`;
+  } else if(q.t==="nums"){
+    body = `<div class="grid" style="gap:10px">` + q.parts.map((pt,i)=>`<div class="numrow"><span style="min-width:52px;font-weight:600">${esc(pt[0])}</span><span>$</span><input class="nump" data-i="${i}" type="text" inputmode="decimal" autocomplete="off" placeholder="Amount"></div>`).join("") + `</div>`;
   } else if(q.t==="je"){
     body = q.entries.map((lines,ei)=>{
       const rows = Math.max(4, lines.length+1);
@@ -643,7 +776,7 @@ function render(){
   }
   app.innerHTML = `
   <div class="card">
-    <div class="qhead"><span class="qnum">Question ${idx+1} <span class="pts">of ${n}</span></span>
+    <div class="qhead"><span class="qnum">Question ${idx+1} <span class="pts">of ${n}${q.src?` · from ${esc(q.src)}`:""}</span></span>
       <span><span class="chip">Ch ${topic.ch} · ${esc(topic.name)}</span> <span class="pts">· ${qPts(q)} pt${qPts(q)>1?"s":""}</span></span></div>
     <div class="progress"><div style="width:${(idx/n)*100}%"></div></div>
     <div class="prompt">${q.q}</div>
@@ -708,6 +841,15 @@ function check(){
     score = Math.abs(v-q.a) <= tol ? max : 0;
     $("#num").disabled = true;
     detail = `<p><b>Correct answer:</b> ${q.prefix||""}${q.dec?q.a.toFixed(q.dec):fmt(q.a)}${q.suffix?" "+q.suffix:""}${score?"":` · <b>Your answer:</b> ${esc(raw)}`}</p>`;
+  }
+  else if(q.t==="nums"){
+    const ins=[...app.querySelectorAll(".nump")], vals=ins.map(i=>parseNum(i.value));
+    if(vals.some(isNaN)){ warn.textContent="Fill in every year (commas and $ are fine)."; return; }
+    let right=0;
+    ins.forEach((inp,i)=>{ const ok=Math.abs(vals[i]-q.parts[i][1])<=0.5; if(ok) right++; inp.disabled=true; inp.style.borderColor= ok?"var(--good)":"var(--bad)"; });
+    score = Math.round(max*right/q.parts.length*2)/2; if(right===q.parts.length) score=max;
+    resp = q.parts.map((pt,i)=>`${pt[0]}: ${ins[i].value}`).join(" · ");
+    detail = `<p><b>Correct:</b> ${q.parts.map(pt=>`${esc(pt[0])} = $${fmt(pt[1])}`).join(" · ")}${right===q.parts.length?"":` · <b>Yours:</b> ${esc(resp)}`}</p>`;
   }
   else if(q.t==="je"){
     const tables = app.querySelectorAll("table.je");
@@ -824,9 +966,10 @@ function results(){
   const reviewHTML = missedQs.length ? missedQs.map(({q,i,r})=>{
     let key = q.t==="mc" ? `<p><b>Answer:</b> ${esc(q.opts[q.a])}</p><p><b>You chose:</b> ${esc(r.resp)}</p>`
       : q.t==="num" ? `<p><b>Answer:</b> ${q.prefix||""}${q.dec?q.a.toFixed(q.dec):fmt(q.a)} · <b>You entered:</b> ${esc(r.resp)}</p>`
+      : q.t==="nums" ? `<p><b>Answer:</b> ${q.parts.map(pt=>`${esc(pt[0])} = $${fmt(pt[1])}`).join(" · ")} · <b>You entered:</b> ${esc(r.resp)}</p>`
       : q.t==="je" ? keyTable(q.entries,q.labels)
       : `<p><b>Answers:</b> ${q.items.map(it=>`${esc(it[0])} → ${it[1]}`).join("; ")}</p>`;
-    return `<details class="rev"><summary>Q${i+1} · ${esc(TOPICS[q.topic].name)} (${r.score}/${r.max})</summary><div class="prompt" style="margin-top:8px">${q.q}</div><div class="exp">${key}${q.exp}</div></details>`;
+    return `<details class="rev"><summary>Q${i+1}${q.src?` (${esc(q.src)})`:""} · ${esc(TOPICS[q.topic].name)} (${r.score}/${r.max})</summary><div class="prompt" style="margin-top:8px">${q.q}</div><div class="exp">${key}${q.exp}</div></details>`;
   }).join("") : `<p>You didn't miss anything. Try the other quizzes.</p>`;
 
   const others = QUIZZES.filter(z=>z.id!==quiz.id);
