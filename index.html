@@ -107,6 +107,8 @@ details.rev{border:1px solid var(--line);border-radius:10px;padding:10px 12px;ma
 details.rev summary{cursor:pointer;font-weight:600;font-size:.92rem}
 details.rev .exp{font-size:.92rem;margin-top:8px}
 footer{color:var(--muted);font-size:.8rem;margin-top:30px;text-align:center}
+.setup{border:1px solid var(--accent);background:var(--accent-soft);border-radius:10px;padding:10px 14px;margin:4px 0 14px;font-size:.93rem}
+.setuplbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;font-weight:700;color:var(--accent);margin-bottom:4px}
 .hidden{display:none !important}
 @media (max-width:600px){
   .wrap{padding:14px 12px 50px}
@@ -696,6 +698,43 @@ Ending Book Value       225,000 (300K−75K)   112,500 (225K−112.5K)</div><p>T
   ]}
 ];
 
+
+/* ===================== SHARED SETUP FOR MULTI-PART PROBLEMS ===================== */
+(function(){
+  const Q = id => QUIZZES.find(z=>z.id===id).questions;
+  const facts = q => { const m = q.q.match(/<div class="facts"[^>]*>([\s\S]*?)<\/div>/); return m ? m[1] : q.q; };
+  const set = (id, idxs, html) => idxs.forEach(i => { Q(id)[i].ctx = html; });
+  const q1=Q("q1"), q2=Q("q2"), q3=Q("q3"), q4=Q("q4");
+
+  // Quiz 1: Harmon / Delgado
+  set("q1",[2],`${facts(q1[1])}`);
+  set("q1",[3],`${facts(q1[1])}<br>${facts(q1[2])}`);
+  // Quiz 2: Kowalski note
+  set("q2",[6,7,8],`${facts(q2[5])} (Recorded: Dr Notes Receivable 30,000, Cr Accounts Receivable 30,000.)`);
+  // Quiz 2: Ashby note
+  set("q2",[10],`${facts(q2[9])}<br>On December 31, Ashby accrued 5 months of interest: Dr Interest Receivable 600, Cr Interest Revenue 600.`);
+  // Quiz 2: Tolliver, Hartwell, Pendleton
+  set("q2",[14],facts(q2[13]));
+  set("q2",[16],`${facts(q2[15])}<br>2026 depreciation (Oct–Dec) was recorded in the previous part.`);
+  set("q2",[18],`${facts(q2[17])}<br>Depreciation of $5,000 for January–June 2026 has already been recorded (previous part).`);
+  // Quiz 3: Bronx
+  set("q3",[4],facts(q3[3]).replace(/Before adjustment.*$/,"").trim());
+  // Quiz 4: Glenn / Anderson
+  const glennIntro = "Glenn Company (record only Sales Revenue and Accounts Receivable; no inventory/COGS entries).";
+  set("q4",[2],`${glennIntro}<br>${facts(q4[1])}`);
+  set("q4",[3],`${glennIntro}<br>${facts(q4[1])}<br>${facts(q4[2])}`);
+  // Quiz 4: Bronx (9.2)
+  set("q4",[7],"Bronx Company's Allowance for Doubtful Accounts has a $5,000 credit balance before adjustment (same company as Q7).");
+  // Quiz 4: Smith Co.
+  set("q4",[9],"Q9: On September 17, 2027, the specific account of Smith Co. with a balance of $1,200 was deemed uncollectible and written off (Dr Allowance for Doubtful Accounts 1,200, Cr Accounts Receivable 1,200).");
+  // Quiz 4: Lourenco note
+  set("q4",[14,15,16],`${facts(q4[13])} (Recorded: Dr Notes Receivable 40,000, Cr Accounts Receivable 40,000.)`);
+  // Quiz 4: Randall
+  set("q4",[18],q4[17].q.split(" For how much")[0]);
+  // Quiz 4: Quiz 10.2 equipment
+  set("q4",[21,22],facts(q4[20]));
+})();
+
 /* ===================== HELPERS ===================== */
 const $ = s => document.querySelector(s);
 const app = $("#app");
@@ -779,6 +818,7 @@ function render(){
     <div class="qhead"><span class="qnum">Question ${idx+1} <span class="pts">of ${n}${q.src?` · from ${esc(q.src)}`:""}</span></span>
       <span><span class="chip">Ch ${topic.ch} · ${esc(topic.name)}</span> <span class="pts">· ${qPts(q)} pt${qPts(q)>1?"s":""}</span></span></div>
     <div class="progress"><div style="width:${(idx/n)*100}%"></div></div>
+    ${q.ctx?`<div class="setup"><div class="setuplbl">Problem setup (from earlier parts)</div>${q.ctx}</div>`:""}
     <div class="prompt">${q.q}</div>
     <div id="answer">${body}</div>
     <div class="warnmsg" id="warn"></div>
@@ -969,7 +1009,7 @@ function results(){
       : q.t==="nums" ? `<p><b>Answer:</b> ${q.parts.map(pt=>`${esc(pt[0])} = $${fmt(pt[1])}`).join(" · ")} · <b>You entered:</b> ${esc(r.resp)}</p>`
       : q.t==="je" ? keyTable(q.entries,q.labels)
       : `<p><b>Answers:</b> ${q.items.map(it=>`${esc(it[0])} → ${it[1]}`).join("; ")}</p>`;
-    return `<details class="rev"><summary>Q${i+1}${q.src?` (${esc(q.src)})`:""} · ${esc(TOPICS[q.topic].name)} (${r.score}/${r.max})</summary><div class="prompt" style="margin-top:8px">${q.q}</div><div class="exp">${key}${q.exp}</div></details>`;
+    return `<details class="rev"><summary>Q${i+1}${q.src?` (${esc(q.src)})`:""} · ${esc(TOPICS[q.topic].name)} (${r.score}/${r.max})</summary>${q.ctx?`<div class="setup" style="margin-top:8px"><div class="setuplbl">Problem setup</div>${q.ctx}</div>`:""}<div class="prompt" style="margin-top:8px">${q.q}</div><div class="exp">${key}${q.exp}</div></details>`;
   }).join("") : `<p>You didn't miss anything. Try the other quizzes.</p>`;
 
   const others = QUIZZES.filter(z=>z.id!==quiz.id);
