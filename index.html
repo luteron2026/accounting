@@ -67,6 +67,9 @@ main{padding:10px 0 80px}
 .qnum{font-weight:800;font-size:1.05rem;min-width:3.2em}
 .qtitle{flex:1;font-weight:600}
 .qmeta{font-size:.82rem;color:var(--muted);white-space:nowrap}
+.prog{font-size:.78rem;font-weight:700;color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.prog:empty{display:none}
+.prog.done{color:var(--ok);background:var(--ok-bg);border-color:var(--ok)}
 .badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:2px 7px;vertical-align:middle;white-space:nowrap}
 .badge.final{background:var(--gold);color:#fff}
 .badge.adj{background:var(--teal-bg);color:var(--teal)}
@@ -140,7 +143,7 @@ footer{color:var(--muted);font-size:.85rem;padding:30px 0 50px;border-top:1px so
 <header class="hero"><div class="wrap">
   <div class="eyebrow">Accounting Fundamentals 1 · Chapters 1–12</div>
   <h1>Final Exam Quiz Review</h1>
-  <p class="lede">Every class quiz, grouped by quiz, with the correct answer and a short explanation for each question. For multiple choice, tap an option to check yourself. For numbers and journal entries, type your answer and tap <b>Check</b> to grade it. For everything else, work it out first, then tap <b>Show answer</b>.</p>
+  <p class="lede" id="lede">Every class quiz, grouped by quiz, with the correct answer and a short explanation for each question. For multiple choice, tap an option to check yourself. For numbers and journal entries, type your answer and tap <b>Check</b> to grade it. For everything else, work it out first, then tap <b>Show answer</b>. Your progress is saved in this browser, so you can leave and pick up where you left off.</p>
   <div class="exam">
     <h2>★ What the professor said is on the final</h2>
     <ul>
@@ -728,6 +731,7 @@ function checkTry(box){
   const g = GRADERS[+box.dataset.g], fb = $(".fb", box);
   const inputs = $$("input", box);
   if (inputs.every(i => !i.value.trim())) { fb.className = "fb"; fb.textContent = "Type your answer first."; return; }
+  box.dataset.checked = "1";
   let right = 0, total = 0, note = "";
   if (g.type === "blanks") {
     $$(".blank input", box).forEach((inp, k) => {
@@ -762,7 +766,7 @@ function checkTry(box){
   if (all) { const q = box.closest(".q"); q.classList.add("shown"); $(".reveal", q).textContent = "Hide answer"; }
   updateScore(box.closest(".quiz"));
 }
-function resetTry(box){ delete box.dataset.first; $$("input", box).forEach(i => { i.value = ""; setMark(i, null); }); const fb = $(".fb", box); fb.className = "fb"; fb.textContent = ""; }
+function resetTry(box){ delete box.dataset.first; delete box.dataset.checked; $$("input", box).forEach(i => { i.value = ""; setMark(i, null); }); const fb = $(".fb", box); fb.className = "fb"; fb.textContent = ""; }
 
 function renderAnswer(a){
   if (a == null) return "";
@@ -797,17 +801,18 @@ function build(){
           <span class="caret" aria-hidden="true">▶</span>
           <span class="qnum">${label}</span>
           <span class="qtitle">${z.title} ${z.final ? `<span class="badge final">★ On the final</span>` : ""} ${qTag ? tagBadges(qTag) : ""}</span>
+          <span class="prog"></span>
           <span class="qmeta">${z.questions.length} question${z.questions.length>1?"s":""}</span>
         </div>
         <div class="qbody">
           <div class="qtools">${mcCount ? `<span class="score" data-mc="${mcCount}">0 / ${mcCount} right on first try</span>` : `<span class="score"></span>`}
-            <button class="ghost" data-act="show">Show all answers</button><button class="ghost" data-act="hide">Hide answers</button></div>
+            <button class="ghost" data-act="show">Show all answers</button><button class="ghost" data-act="hide">Hide answers</button><button class="ghost" data-act="reset">Start over</button></div>
           ${z.intro ? `<div class="intro">${z.intro}</div>` : ""}`;
       let auto = 0;
-      z.questions.forEach(q => {
+      z.questions.forEach((q, qi) => {
         const n = q.n || ++auto; if (q.n) auto = q.n;
         const t = q.tag || null;
-        html += `<div class="q${t ? " hl " + t : ""}" data-topic="${!!(t || qTag)}">
+        html += `<div class="q${t ? " hl " + t : ""}" data-topic="${!!(t || qTag)}" data-k="${z.id}#${qi}">
           <p class="qtext"><span class="n">${n}.</span>${q.q} ${t ? tagBadges(t) : ""}</p>`;
         if (q.opts) {
           html += `<div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}" data-c="${q.c}"><span class="L">${String.fromCharCode(65+i)}</span><span>${o}</span></button>`).join("")}</div>`;
@@ -835,8 +840,13 @@ function build(){
 
 function updateScore(quiz){
   const s = $(".score[data-mc]", quiz); if (!s) return;
-  const right = $$(".opts, .try", quiz).filter(o => o.dataset.first === "right").length;
-  s.textContent = `${right} / ${s.dataset.mc} right on first try`;
+  const boxes = $$(".opts, .try", quiz);
+  const right = boxes.filter(o => o.dataset.first === "right").length;
+  const tried = boxes.filter(o => o.dataset.first).length, mc = +s.dataset.mc;
+  s.textContent = `${right} / ${mc} right on first try`;
+  const pr = $(".prog", quiz);
+  pr.classList.toggle("done", tried === mc);
+  pr.textContent = !tried ? "" : tried === mc ? `✓ Done · ${right}/${mc} right` : `${tried}/${mc} answered`;
 }
 function toggleQuiz(quiz, open){
   const o = open ?? !quiz.classList.contains("open");
@@ -863,6 +873,8 @@ document.addEventListener("click", e => {
     return; }
   const act = e.target.closest("[data-act]");
   if (act) { const quiz = act.closest(".quiz"); const show = act.dataset.act === "show";
+    if (act.dataset.act === "hide") { $$(".q", quiz).forEach(q => { q.classList.remove("shown"); $(".reveal", q).textContent = "Show answer"; }); return; }
+    if (act.dataset.act === "reset" && !confirm("Clear your answers for this quiz and start over?")) return;
     $$(".q", quiz).forEach(q => { q.classList.toggle("shown", show); $(".reveal", q).textContent = show ? "Hide answer" : "Show answer";
       const box = $(".opts", q); if (box) { if (show) $$(".opt", box).forEach(b => { if (+b.dataset.i === +b.dataset.c) b.classList.add("right"); b.disabled = true; }); else resetOpts(box); }
       const tr = $(".try", q); if (tr) { if (show) { if (!tr.dataset.first) tr.dataset.first = "revealed"; } else resetTry(tr); } });
@@ -887,9 +899,46 @@ function applyFilter(f){
 }
 
 $("#expandAll").addEventListener("click", e => { const open = e.target.textContent === "Expand all"; $$(".quiz:not(.hidden)").forEach(z => toggleQuiz(z, open)); e.target.textContent = open ? "Collapse all" : "Expand all"; });
-$("#resetAll").addEventListener("click", () => { $$(".q").forEach(q => { q.classList.remove("shown"); $(".reveal", q).textContent = "Show answer"; const b = $(".opts", q); if (b) resetOpts(b); const t = $(".try", q); if (t) resetTry(t); }); $$(".quiz").forEach(updateScore); });
+$("#resetAll").addEventListener("click", () => { if (!confirm("Clear your answers and saved progress on every quiz?")) return; $$(".q").forEach(q => { q.classList.remove("shown"); $(".reveal", q).textContent = "Show answer"; const b = $(".opts", q); if (b) resetOpts(b); const t = $(".try", q); if (t) resetTry(t); }); $$(".quiz").forEach(updateScore); });
+
+/* ---------- saved progress (localStorage) ---------- */
+const STORE_KEY = "af1-final-review-progress-v1";
+function saveProgress(){
+  const data = {};
+  $$(".q[data-k]").forEach(q => {
+    const st = {}, box = $(".opts", q), tr = $(".try", q);
+    if (q.classList.contains("shown")) st.s = 1;
+    if (box) { if (box.dataset.first) st.f = box.dataset.first;
+      const picked = $$(".opt", box).filter(b => b.classList.contains("right") || b.classList.contains("wrong")).map(b => +b.dataset.i);
+      if (picked.length) st.p = picked; }
+    if (tr) { if (tr.dataset.first) st.f = tr.dataset.first; if (tr.dataset.checked) st.k = 1;
+      const vals = $$("input", tr).map(i => i.value); if (vals.some(v => v.trim())) st.v = vals; }
+    if (Object.keys(st).length) data[q.dataset.k] = st;
+  });
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch (e) {}
+}
+function loadProgress(){
+  let data; try { data = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch (e) { return; }
+  $$(".q[data-k]").forEach(q => {
+    const st = data[q.dataset.k]; if (!st) return;
+    const box = $(".opts", q), tr = $(".try", q);
+    if (box) { if (st.f) box.dataset.first = st.f;
+      (st.p || []).forEach(i => { const b = $(`.opt[data-i="${i}"]`, box); if (b) b.classList.add(i === +b.dataset.c ? "right" : "wrong"); });
+      if ((st.p || []).includes(+$(".opt", box).dataset.c)) $$(".opt", box).forEach(b => b.disabled = true); }
+    if (tr) { if (st.f) tr.dataset.first = st.f;
+      if (st.v) $$("input", tr).forEach((inp, i) => inp.value = st.v[i] ?? "");
+      if (st.k && st.v) checkTry(tr); }
+    q.classList.toggle("shown", !!st.s); $(".reveal", q).textContent = st.s ? "Hide answer" : "Show answer";
+    if (st.s && box) $$(".opt", box).forEach(b => { if (+b.dataset.i === +b.dataset.c) b.classList.add("right"); b.disabled = true; });
+  });
+  $$(".quiz").forEach(updateScore);
+}
+let saveTimer;
+const queueSave = () => { clearTimeout(saveTimer); saveTimer = setTimeout(saveProgress, 150); };
+["click", "input", "keydown"].forEach(ev => document.addEventListener(ev, queueSave));
 
 build();
+loadProgress();
 if (location.hash) { const t = document.querySelector(location.hash); if (t?.classList.contains("quiz")) toggleQuiz(t, true); }
 </script>
 </body>
