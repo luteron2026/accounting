@@ -114,17 +114,33 @@ table.grid td{border-bottom:1px solid var(--line)}
 table.mini{margin:8px 0;font-size:.9rem}
 table.mini th{font-size:.8rem;color:var(--muted);border-bottom:1px solid var(--line)}
 .tablewrap{overflow-x:auto}
+.try{margin:8px 0 6px;display:grid;gap:8px}
+.blanks{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end}
+.blank{display:flex;flex-direction:column;gap:3px;font-size:.84rem;color:var(--muted)}
+.try input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 9px;min-width:0}
+.try input:focus{border-color:var(--focus);outline:none}
+.blank input{width:10.5em;font-variant-numeric:tabular-nums}
+.try input.ok{border-color:var(--ok);background:var(--ok-bg)}
+.try input.bad{border-color:var(--bad);background:var(--bad-bg)}
+table.je.in td{padding:3px 4px}
+table.je.in input{width:100%}
+table.je.in input.amt{text-align:right;font-variant-numeric:tabular-nums}
+table.je.in tr.lab td{font-size:.78rem;font-weight:700;color:var(--muted);padding-top:10px;letter-spacing:.04em;text-transform:uppercase}
+.checkrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.check{border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:8px;padding:5px 16px;font-weight:600;cursor:pointer}
+.fb{font-size:.9rem;font-weight:600}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
 .hidden{display:none!important}
 footer{color:var(--muted);font-size:.85rem;padding:30px 0 50px;border-top:1px solid var(--line)}
 @media (max-width:600px){.qmeta{display:none}.qhead{padding:12px 14px}.qbody{padding:6px 14px 14px}.q.hl::before{left:-14px}}
-@media print{.bar,.qtools,.reveal{display:none!important}.qbody{display:block!important}.ans{display:block!important}.quiz{break-inside:avoid-page;box-shadow:none}body{background:#fff}}
+@media print{.bar,.qtools,.reveal,.try{display:none!important}.qbody{display:block!important}.ans{display:block!important}.quiz{break-inside:avoid-page;box-shadow:none}body{background:#fff}}
 </style>
 </head>
 <body>
 <header class="hero"><div class="wrap">
   <div class="eyebrow">Accounting Fundamentals 1 · Chapters 1–12</div>
   <h1>Final Exam Quiz Review</h1>
-  <p class="lede">Every class quiz, grouped by quiz, with the correct answer and a short explanation for each question. For multiple choice, tap an option to check yourself. For everything else, work it out first, then tap <b>Show answer</b>.</p>
+  <p class="lede">Every class quiz, grouped by quiz, with the correct answer and a short explanation for each question. For multiple choice, tap an option to check yourself. For numbers and journal entries, type your answer and tap <b>Check</b> to grade it. For everything else, work it out first, then tap <b>Show answer</b>.</p>
   <div class="exam">
     <h2>★ What the professor said is on the final</h2>
     <ul>
@@ -264,12 +280,14 @@ const QUIZZES = [
 ]},
 { id: "3.3", ch: 3, title: "Income Statement (Old 97 Automotive)", questions: [
   { q: "The adjusted trial balance of Old 97 Automotive Service Company on June 30 includes: Supplies $300; Accumulated Depreciation $9,500; Salaries Payable $1,550; Notes Payable $6,750; Service Revenue $22,100; Salaries and Wages Expense $8,750; Depreciation Expense $3,250; Supplies Expense $1,000; Rent Expense $400; Utilities Expense $350; Interest Expense $250. Prepare an income statement for the month of June.",
+    check: [["Total expenses", 14000], ["Net income", 8100]],
     a: T(["Old 97 Automotive — Income Statement, Month Ended June 30", "", ""], [["Service revenue", "", "$22,100"], ["Expenses:", "", ""], ["&nbsp;&nbsp;Salaries and wages expense", "$8,750", ""], ["&nbsp;&nbsp;Depreciation expense", "3,250", ""], ["&nbsp;&nbsp;Supplies expense", "1,000", ""], ["&nbsp;&nbsp;Rent expense", "400", ""], ["&nbsp;&nbsp;Utilities expense", "350", ""], ["&nbsp;&nbsp;Interest expense", "250", ""], ["Total expenses", "", "14,000"], ["<b>Net income</b>", "", "<b>$8,100</b>"]]),
     why: "Only revenues and expenses go on the income statement. Supplies, Accumulated Depreciation, Salaries Payable and Notes Payable are balance sheet accounts." },
 ]},
 /* ============================ CHAPTER 4 ============================ */
 { id: "4.1", ch: 4, title: "Worksheet (Lawn Butler)", questions: [
   { q: "Complete the partial worksheet for Lawn Butler for the month ended April 30. Adjusted trial balance — <b>Debits:</b> Cash 10,000; Accounts Receivable 15,000; Supplies 3,500; Prepaid Insurance 2,400; Prepaid Rent 600; Equipment 38,000; Owner's Drawing 1,800; Interest Expense 500; Salaries and Wages Expense 7,500; Supplies Expense 1,000; Rent Expense 2,200; Insurance Expense 1,600. <b>Credits:</b> Accum. Depreciation—Equip. 6,000; Notes Payable 18,000; Accounts Payable 15,000; Unearned Service Revenue 3,000; Salaries and Wages Payable 2,000; Interest Payable 100; Owner's Capital 20,500; Service Revenue 19,500. Totals 84,100 / 84,100. Extend each amount to the Income Statement or Balance Sheet columns and compute net income.",
+    check: [["Income Statement debit total (expenses)", 12800], ["Balance Sheet debit total", 71300], ["Balance Sheet credit total (before net income)", 64600], ["Net income", 6700]],
     a: T(["Column", "Debit", "Credit"], [["Income Statement (revenue 19,500; expenses 500 + 7,500 + 1,000 + 2,200 + 1,600)", "12,800", "19,500"], ["Net income", "6,700", ""], ["Income Statement totals", "19,500", "19,500"], ["Balance Sheet (assets + drawing / contra-asset, liabilities, capital)", "71,300", "64,600"], ["Net income", "", "6,700"], ["Balance Sheet totals", "71,300", "71,300"]]),
     why: "Revenues and expenses go to the Income Statement columns. Assets, Owner's Drawing (debit) and Accumulated Depreciation, liabilities and Owner's Capital (credits) go to the Balance Sheet columns. Net income ($19,500 − $12,800 = $6,700) is added to the smaller side of each pair so both pairs balance." },
 ]},
@@ -448,6 +466,7 @@ QUIZZES.push(
     "6. Errors: a. A check written this month to PharmCo for office supplies cleared the bank at the correct amount of $310 but was recorded by Hanlon at $130. b. The bank charged a $250 check of Atrin Company (bank's mistake) against Hanlon's account.<br>7. Deposit in transit on April 30 — $850",
   questions: [
   { q: "Prepare the April 30 bank reconciliation.",
+    check: [["Adjusted cash balance per bank", 17706], ["Adjusted cash balance per books", 17706]],
     a: T(["Hanlon Mowers — Bank Reconciliation, April 30", "", ""], [
       ["Cash balance per bank statement", "", "$22,312"], ["Add: Deposit in transit", "$850", ""], ["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Bank error — Atrin Co. check", "250", "1,100"], ["", "", "23,412"], ["Less: Outstanding checks", "", "5,706"], ["<b>Adjusted cash balance per bank</b>", "", "<b>$17,706</b>"],
       ["", "", ""],
@@ -623,6 +642,128 @@ const $$ = (s, el=document) => [...el.querySelectorAll(s)];
 const fmt = v => (v === "" || v == null) ? "" : (typeof v === "number" ? v.toLocaleString("en-US") : v);
 const slug = id => "q" + String(id).replace(/\W/g, "-");
 
+/* ---------- typed-answer grading ---------- */
+const GRADERS = [];
+const stripTags = s => String(s).replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ");
+const LABEL_RE = /^\s*([a-z]|\d+)[).]\s+/i;
+function parseNum(str){
+  let s = String(str).trim().toLowerCase(); if (!s) return NaN;
+  let neg = /^\(.*\)$/.test(s) || /^-/.test(s.replace(/^\$/, ""));
+  s = s.replace(/[$,\s%()]/g, "").replace(/^-/, "");
+  if (!/^\d*\.?\d+$|^\d+\.$/.test(s)) return NaN;
+  return (neg ? -1 : 1) * Number(s);
+}
+const close = (u, v) => Math.abs(u - v) <= (Number.isInteger(v) && Math.abs(v) >= 1000 ? 1 : 0.006);
+const MONTHS = ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
+function parseDate(str){
+  const s = String(str).trim().toLowerCase();
+  let m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2}|\d{4})$/);
+  if (m) return [+m[1], +m[2], +m[3] % 100];
+  m = s.match(/^([a-z]+)\.?\s+(\d{1,2}),?\s+(\d{2}|\d{4})$/);
+  if (m && MONTHS.includes(m[1].slice(0,3))) return [MONTHS.indexOf(m[1].slice(0,3)) + 1, +m[2], +m[3] % 100];
+  return null;
+}
+function blankSpec(raw){
+  const t = stripTags(raw).trim();
+  if (/^\$?-?[\d,]*\.?\d+%?$/.test(t)) return { kind: "num", v: parseNum(t), pct: t.endsWith("%"), show: t };
+  if (parseDate(t)) return { kind: "date", v: parseDate(t), show: t };
+  return null;
+}
+function blanksFromString(a){
+  const re = /<b>(.*?)<\/b>/g; let m, last = 0, out = [];
+  while ((m = re.exec(a))) {
+    const spec = blankSpec(m[1]); if (!spec) return null;
+    spec.label = stripTags(a.slice(last, m.index)).replace(/^[\s;,]+|[\s:;,]+$/g, "");
+    out.push(spec); last = re.lastIndex;
+  }
+  return out.length ? out : null;
+}
+function cleanAcct(name){ return stripTags(name).replace(LABEL_RE, "").replace(/\s*\([^)]*\)/g, "").trim(); }
+const WORD_ALIAS = { accum: "accumulated", dep: "depreciation", depr: "depreciation", exp: "expense", rev: "revenue", ar: "accounts receivable", ap: "accounts payable", cogs: "cost of goods sold", "&": "and" };
+const PHRASE_ALIAS = [["merchandise inventory", "inventory"], ["uncollectible account expense", "bad debt expense"], ["bank service charge expense", "bank charge expense"], ["bank fee expense", "bank charge expense"], ["bank fees expense", "bank charge expense"]];
+function normAcct(name){
+  let s = cleanAcct(name).toLowerCase().replace(/[’']/g, "").replace(/\//g, "").replace(/&/g, " and ").replace(/[—–\-]/g, " ").replace(/[^a-z0-9 ]/g, " ");
+  let w = s.split(/\s+/).filter(Boolean).map(x => WORD_ALIAS[x] || x).join(" ").split(" ").map(x => x.length > 3 ? x.replace(/s$/, "") : x);
+  s = w.join(" ");
+  PHRASE_ALIAS.forEach(([a, b]) => { if (s === normAcct.p(a)) s = normAcct.p(b); });
+  return s;
+}
+normAcct.p = s => s.split(" ").map(x => x.length > 3 ? x.replace(/s$/, "") : x).join(" ");
+function acctMatch(key, user){
+  if (!user) return false;
+  if (key === user) return true;
+  const ad = normAcct.p("accumulated depreciation");
+  return key.startsWith(ad) && user === ad;
+}
+function gradeSpec(q){
+  if (q.check) return { type: "blanks", blanks: q.check.map(([label, v]) => ({ label, kind: "num", v, pct: false, show: "$" + v.toLocaleString("en-US") })) };
+  const a = q.a;
+  if (typeof a === "string") { const b = blanksFromString(a); return b ? { type: "blanks", blanks: b } : null; }
+  const list = Array.isArray(a) ? a : [a];
+  if (list.length && list.every(x => x && x.je)) {
+    return { type: "je", entries: list.map(x => {
+      const m = stripTags(x.je[0][0]).match(LABEL_RE);
+      return { label: m ? m[0].trim() : "", lines: x.je.map(([n, d, c]) => ({ a: normAcct(n), dr: +d || 0, cr: +c || 0 })) };
+    }) };
+  }
+  return null;
+}
+function renderTry(g){
+  const id = GRADERS.push(g) - 1;
+  let h = `<div class="try" data-g="${id}">`;
+  if (g.type === "blanks") {
+    h += `<div class="blanks">${g.blanks.map(b => `<label class="blank"><span>${b.label || "Your answer"}</span><input type="text" inputmode="${b.kind === "num" ? "decimal" : "text"}" autocomplete="off" placeholder="${b.kind === "date" ? "m/d/yy" : b.pct ? "%" : "$"}"></label>`).join("")}</div>`;
+  } else {
+    h += `<div class="tablewrap"><table class="je in"><colgroup><col><col class="w"><col class="w"></colgroup><thead><tr><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr></thead><tbody>`;
+    g.entries.forEach((e, k) => {
+      if (g.entries.length > 1) h += `<tr class="lab"><td colspan="3">Entry ${k + 1}${/^[a-z]/i.test(e.label) ? " · " + e.label : ""}</td></tr>`;
+      e.lines.forEach(() => h += `<tr class="jr" data-e="${k}"><td><input class="acct" list="acctList" autocomplete="off" aria-label="Account"></td><td><input class="amt dr" inputmode="decimal" autocomplete="off" aria-label="Debit"></td><td><input class="amt cr" inputmode="decimal" autocomplete="off" aria-label="Credit"></td></tr>`);
+    });
+    h += `</tbody></table></div>`;
+  }
+  return h + `<div class="checkrow"><button class="check">Check</button><span class="fb" aria-live="polite"></span></div></div>`;
+}
+function setMark(inp, ok){ inp.classList.toggle("ok", ok === true); inp.classList.toggle("bad", ok === false); }
+function checkTry(box){
+  const g = GRADERS[+box.dataset.g], fb = $(".fb", box);
+  const inputs = $$("input", box);
+  if (inputs.every(i => !i.value.trim())) { fb.className = "fb"; fb.textContent = "Type your answer first."; return; }
+  let right = 0, total = 0, note = "";
+  if (g.type === "blanks") {
+    $$(".blank input", box).forEach((inp, k) => {
+      const b = g.blanks[k]; total++;
+      let ok;
+      if (b.kind === "date") { const d = parseDate(inp.value); ok = !!d && d.every((x, j) => x === b.v[j]); }
+      else { const u = parseNum(inp.value); ok = !isNaN(u) && (close(u, b.v) || (b.pct && close(u * 100, b.v))); }
+      setMark(inp, inp.value.trim() ? ok : false); if (ok) right++;
+    });
+  } else {
+    let unbalanced = false;
+    g.entries.forEach((e, k) => {
+      const used = new Set(); let dSum = 0, cSum = 0;
+      $$(`tr.jr[data-e="${k}"]`, box).forEach(tr => {
+        const [ai, di, ci] = $$("input", tr); total++;
+        const ua = normAcct(ai.value), ud = di.value.trim() ? parseNum(di.value) : 0, uc = ci.value.trim() ? parseNum(ci.value) : 0;
+        dSum += ud || 0; cSum += uc || 0;
+        if (!ai.value.trim() && !di.value.trim() && !ci.value.trim()) { [ai, di, ci].forEach(i => setMark(i, false)); return; }
+        const hit = e.lines.findIndex((l, j) => !used.has(j) && acctMatch(l.a, ua) && close(ud, l.dr) && close(uc, l.cr));
+        if (hit >= 0) { used.add(hit); right++; [ai, di, ci].forEach(i => setMark(i, true)); return; }
+        const acctOk = e.lines.some(l => acctMatch(l.a, ua));
+        setMark(ai, acctOk); setMark(di, false); setMark(ci, false);
+      });
+      if (Math.abs(dSum - cSum) > 0.006) unbalanced = true;
+    });
+    if (unbalanced) note = " Debits don't equal credits.";
+  }
+  const all = right === total;
+  fb.className = "fb " + (all ? "ok" : "bad");
+  fb.textContent = all ? "✓ Correct!" : `✗ ${right} of ${total} ${g.type === "je" ? "lines" : "answers"} right.${note}`;
+  if (!box.dataset.first) box.dataset.first = all ? "right" : "wrong";
+  if (all) { const q = box.closest(".q"); q.classList.add("shown"); $(".reveal", q).textContent = "Hide answer"; }
+  updateScore(box.closest(".quiz"));
+}
+function resetTry(box){ delete box.dataset.first; $$("input", box).forEach(i => { i.value = ""; setMark(i, null); }); const fb = $(".fb", box); fb.className = "fb"; fb.textContent = ""; }
+
 function renderAnswer(a){
   if (a == null) return "";
   if (Array.isArray(a)) {
@@ -650,7 +791,7 @@ function build(){
       const label = z.label || `Quiz ${z.id}`;
       const qTag = z.tag || null;
       const hasTopic = !!qTag || z.questions.some(q => q.tag);
-      const mcCount = z.questions.filter(q => q.opts).length;
+      const mcCount = z.questions.filter(q => q.opts || gradeSpec(q)).length;
       html += `<article class="quiz${z.final ? " final open" : ""}" id="${slug(z.id)}" data-final="${!!z.final}" data-topic="${hasTopic}">
         <div class="qhead" role="button" tabindex="0" aria-expanded="${!!z.final}">
           <span class="caret" aria-hidden="true">▶</span>
@@ -659,7 +800,7 @@ function build(){
           <span class="qmeta">${z.questions.length} question${z.questions.length>1?"s":""}</span>
         </div>
         <div class="qbody">
-          <div class="qtools">${mcCount ? `<span class="score" data-mc="${mcCount}">0 / ${mcCount} multiple choice right</span>` : `<span class="score"></span>`}
+          <div class="qtools">${mcCount ? `<span class="score" data-mc="${mcCount}">0 / ${mcCount} right on first try</span>` : `<span class="score"></span>`}
             <button class="ghost" data-act="show">Show all answers</button><button class="ghost" data-act="hide">Hide answers</button></div>
           ${z.intro ? `<div class="intro">${z.intro}</div>` : ""}`;
       let auto = 0;
@@ -673,6 +814,7 @@ function build(){
           html += `<button class="reveal">Show answer</button>`;
           html += `<div class="ans"><div class="lbl">Answer</div><div><b>${String.fromCharCode(65+q.c)}. ${q.opts[q.c]}</b></div><p class="why">${q.why||""}</p></div>`;
         } else {
+          const g = gradeSpec(q); if (g) html += renderTry(g);
           html += `<button class="reveal">Show answer</button><div class="ans"><div class="lbl">Answer</div>${renderAnswer(q.a)}${q.why?`<p class="why">${q.why}</p>`:""}</div>`;
         }
         html += `</div>`;
@@ -682,6 +824,9 @@ function build(){
     });
     html += `</section>`;
   });
+  const names = new Set();
+  QUIZZES.forEach(z => z.questions.forEach(q => { const list = Array.isArray(q.a) ? q.a : [q.a]; list.forEach(x => x && x.je && x.je.forEach(r => names.add(cleanAcct(r[0])))); }));
+  html += `<datalist id="acctList">${[...names].sort().map(n => `<option value="${n.replace(/"/g, "&quot;")}">`).join("")}</datalist>`;
   main.innerHTML = html;
 
   $("#chapNav").innerHTML = Object.keys(byCh).sort((a,b)=>a-b).map(ch=>`<a href="#ch${ch}">Ch ${ch}</a>`).join("");
@@ -690,8 +835,8 @@ function build(){
 
 function updateScore(quiz){
   const s = $(".score[data-mc]", quiz); if (!s) return;
-  const right = $$(".opts", quiz).filter(o => o.dataset.first === "right").length;
-  s.textContent = `${right} / ${s.dataset.mc} multiple choice right`;
+  const right = $$(".opts, .try", quiz).filter(o => o.dataset.first === "right").length;
+  s.textContent = `${right} / ${s.dataset.mc} right on first try`;
 }
 function toggleQuiz(quiz, open){
   const o = open ?? !quiz.classList.contains("open");
@@ -710,19 +855,23 @@ document.addEventListener("click", e => {
     updateScore(opt.closest(".quiz"));
     return;
   }
+  const ck = e.target.closest(".check"); if (ck) return checkTry(ck.closest(".try"));
   const rv = e.target.closest(".reveal");
   if (rv) { const q = rv.closest(".q"); const on = q.classList.toggle("shown"); rv.textContent = on ? "Hide answer" : "Show answer";
+    const tr = $(".try", q); if (on && tr && !tr.dataset.first) tr.dataset.first = "revealed";
     if (on) { const box = $(".opts", q); if (box) $$(".opt", box).forEach(b => { if (+b.dataset.i === +b.dataset.c) b.classList.add("right"); b.disabled = true; }); }
     return; }
   const act = e.target.closest("[data-act]");
   if (act) { const quiz = act.closest(".quiz"); const show = act.dataset.act === "show";
     $$(".q", quiz).forEach(q => { q.classList.toggle("shown", show); $(".reveal", q).textContent = show ? "Hide answer" : "Show answer";
-      const box = $(".opts", q); if (box) { if (show) $$(".opt", box).forEach(b => { if (+b.dataset.i === +b.dataset.c) b.classList.add("right"); b.disabled = true; }); else resetOpts(box); } });
+      const box = $(".opts", q); if (box) { if (show) $$(".opt", box).forEach(b => { if (+b.dataset.i === +b.dataset.c) b.classList.add("right"); b.disabled = true; }); else resetOpts(box); }
+      const tr = $(".try", q); if (tr) { if (show) { if (!tr.dataset.first) tr.dataset.first = "revealed"; } else resetTry(tr); } });
     updateScore(quiz); return; }
   const chip = e.target.closest(".chip");
   if (chip) { $$(".chip").forEach(c => c.setAttribute("aria-pressed", c === chip)); applyFilter(chip.dataset.f); }
 });
-document.addEventListener("keydown", e => { const head = e.target.closest?.(".qhead"); if (head && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggleQuiz(head.parentElement); } });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches?.(".try input")) { e.preventDefault(); return checkTry(e.target.closest(".try")); }
+  const head = e.target.closest?.(".qhead"); if (head && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggleQuiz(head.parentElement); } });
 
 function resetOpts(box){ delete box.dataset.first; $$(".opt", box).forEach(b => { b.classList.remove("right","wrong"); b.disabled = false; }); }
 
@@ -738,7 +887,7 @@ function applyFilter(f){
 }
 
 $("#expandAll").addEventListener("click", e => { const open = e.target.textContent === "Expand all"; $$(".quiz:not(.hidden)").forEach(z => toggleQuiz(z, open)); e.target.textContent = open ? "Collapse all" : "Expand all"; });
-$("#resetAll").addEventListener("click", () => { $$(".q").forEach(q => { q.classList.remove("shown"); $(".reveal", q).textContent = "Show answer"; const b = $(".opts", q); if (b) resetOpts(b); }); $$(".quiz").forEach(updateScore); });
+$("#resetAll").addEventListener("click", () => { $$(".q").forEach(q => { q.classList.remove("shown"); $(".reveal", q).textContent = "Show answer"; const b = $(".opts", q); if (b) resetOpts(b); const t = $(".try", q); if (t) resetTry(t); }); $$(".quiz").forEach(updateScore); });
 
 build();
 if (location.hash) { const t = document.querySelector(location.hash); if (t?.classList.contains("quiz")) toggleQuiz(t, true); }
