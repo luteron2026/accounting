@@ -1,1042 +1,747 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapters 9–10 Exam Practice · Receivables &amp; Plant Assets</title>
-<meta name="description" content="Three practice quizzes for the Chapter 9 (Receivables) and Chapter 10 (Plant Assets, Natural Resources, and Intangibles) accounting exam, with explanations and a results breakdown.">
+<title>Accounting Fundamentals 1 — Final Exam Quiz Review</title>
+<meta name="description" content="Every Accounting Fundamentals 1 quiz (Chapters 1–12) with answers and explanations, with the quizzes on the final highlighted.">
 <style>
 :root{
-  --bg:#f6f5f1; --card:#ffffff; --ink:#1d1d1b; --muted:#6a6863; --line:#e2dfd7;
-  --accent:#1f5f8b; --accent-soft:#e6eff6; --good:#23794a; --good-soft:#e5f3eb;
-  --bad:#b3372e; --bad-soft:#f9e8e6; --warn:#9a6a00; --warn-soft:#fbf1dc;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --paper:#f7f5f0; --card:#ffffff; --ink:#1c2230; --muted:#5d6577; --line:#e3dfd5;
+  --gold:#b7791f; --gold-bg:#fdf3dc; --gold-line:#e9c46a;
+  --teal:#0f766e; --teal-bg:#e3f4f1;
+  --plum:#7c3a8f; --plum-bg:#f3e8f7;
+  --ok:#1f7a3a; --ok-bg:#e5f4e9; --bad:#b42318; --bad-bg:#fdecea;
+  --focus:#2f5bea;
+  --shadow:0 1px 2px rgba(28,34,48,.06),0 4px 14px rgba(28,34,48,.05);
 }
-@media (prefers-color-scheme: dark){
-  :root{ --bg:#151513; --card:#1f1f1d; --ink:#eceae4; --muted:#a29f97; --line:#34332f;
-    --accent:#7db4dc; --accent-soft:#1d2c38; --good:#6cc391; --good-soft:#1a2e22;
-    --bad:#ec8a80; --bad-soft:#3a201d; --warn:#e5b65a; --warn-soft:#352b17; }
-}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#14171d; --card:#1c2029; --ink:#e8e6e1; --muted:#9aa1b0; --line:#2c313c;
+  --gold:#e9b44c; --gold-bg:#2c2416; --gold-line:#7a5b1d;
+  --teal:#4fc1b4; --teal-bg:#132a28; --plum:#c993d9; --plum-bg:#2a1d30;
+  --ok:#5fd07f; --ok-bg:#15291b; --bad:#ff8a7a; --bad-bg:#33191a; --focus:#7f9cff;
+  --shadow:none;
+}}
 *{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
-.wrap{max-width:820px;margin:0 auto;padding:20px 16px 60px}
-header.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-header.top h1{font-size:1.35rem;margin:0;letter-spacing:-.01em}
-header.top .sub{color:var(--muted);font-size:.9rem}
-button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px}
-button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
-@media (prefers-color-scheme: dark){ button.primary{color:#0e1a23} }
-button.link{border:none;background:none;color:var(--accent);padding:4px 0;text-decoration:underline}
-button:disabled{opacity:.45;cursor:not-allowed}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
-.grid{display:grid;gap:14px}
-@media(min-width:700px){.grid.three{grid-template-columns:repeat(2,1fr)}}
-.qcard h2{margin:0 0 6px;font-size:1.1rem}
-.qcard p{margin:0 0 12px;color:var(--muted);font-size:.92rem}
-.qcard .meta{font-size:.82rem;color:var(--muted);margin-bottom:12px}
-.best{font-size:.82rem;color:var(--good);font-weight:600;min-height:1.2em;margin-bottom:10px}
-.note{font-size:.88rem;color:var(--muted)}
-.note ul{margin:6px 0 0;padding-left:20px}
-.progress{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 16px}
-.progress>div{height:100%;background:var(--accent);transition:width .25s}
-.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.qnum{font-weight:700;font-size:1.05rem}
-.chip{display:inline-block;font-size:.75rem;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600}
-.pts{font-size:.82rem;color:var(--muted)}
-.prompt{font-size:1.02rem;margin:4px 0 16px}
-.prompt .facts{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:.95rem}
-.opts{display:grid;gap:8px}
-.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:11px 13px;cursor:pointer;background:var(--card);text-align:left;width:100%}
-.opt input{margin-top:4px;flex:none}
-.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
-.opt.right{border-color:var(--good);background:var(--good-soft)}
-.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
-.numrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.numrow input{font:inherit;font-family:var(--mono);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:200px}
-table.je{width:100%;border-collapse:collapse;font-size:.92rem}
-table.je th{font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}
-table.je td{padding:5px 4px;vertical-align:middle}
-table.je select, table.je input{font:inherit;font-size:.9rem;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
-table.je input{font-family:var(--mono);text-align:right}
-table.je td.amt{width:24%}
-table.je td.mark{width:26px;text-align:center;font-weight:700}
-tr.cr td.acct select{margin-left:18px;width:calc(100% - 18px)}
-.entrylabel{font-weight:600;font-size:.9rem;margin:14px 0 4px}
-.addline{margin-top:6px;font-size:.85rem;padding:6px 10px}
-.key{font-family:var(--mono);font-size:.88rem;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);margin:8px 0;overflow-x:auto}
-.key table{border-collapse:collapse;width:100%}
-.key td{padding:2px 8px;white-space:nowrap}
-.key td.n{text-align:right;width:90px}
-.key tr.c td.a{padding-left:32px}
-.key .lbl{font-family:inherit;font-weight:600;font-size:.82rem;color:var(--muted);padding:6px 8px 2px}
-.cls{display:grid;gap:8px}
-.clsrow{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
-.clsrow select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-width:72px}
-.clsrow.right{border-color:var(--good);background:var(--good-soft)}
-.clsrow.wrong{border-color:var(--bad);background:var(--bad-soft)}
-.legend{font-size:.85rem;color:var(--muted);margin-bottom:10px}
-.feedback{margin-top:18px;border-radius:12px;padding:14px 16px;border:1px solid}
-.feedback.good{background:var(--good-soft);border-color:var(--good)}
-.feedback.bad{background:var(--bad-soft);border-color:var(--bad)}
-.feedback.part{background:var(--warn-soft);border-color:var(--warn)}
-.feedback h3{margin:0 0 6px;font-size:1rem}
-.feedback .exp{font-size:.95rem}
-.feedback .exp p{margin:6px 0}
-.feedback .exp ul,.feedback .exp ol{margin:6px 0;padding-left:20px}
-.calc{font-family:var(--mono);font-size:.87rem;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:8px 0;white-space:pre;overflow-x:auto}
-.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
-.warnmsg{color:var(--bad);font-size:.88rem;margin-top:8px;min-height:1.2em}
-.scorebig{font-size:2.6rem;font-weight:800;letter-spacing:-.02em;line-height:1}
-.scoreline{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.grade{font-size:.95rem;color:var(--muted)}
-.bars{display:grid;gap:10px;margin-top:6px}
-.bar{display:grid;grid-template-columns:1fr 56px;gap:4px 10px;align-items:center;font-size:.9rem}
-.bar .track{grid-column:1/3;height:8px;background:var(--line);border-radius:6px;overflow:hidden}
-.bar .track div{height:100%}
-.bar .pct{text-align:right;font-weight:600;font-family:var(--mono);font-size:.85rem}
-.lvl-good{background:var(--good)} .lvl-mid{background:var(--warn)} .lvl-bad{background:var(--bad)}
-h2.sec{font-size:1.05rem;margin:0 0 10px}
-.fix{border-left:4px solid var(--bad);padding:8px 12px;margin:10px 0;background:var(--bg);border-radius:0 10px 10px 0}
-.fix.mid{border-left-color:var(--warn)}
-.fix h4{margin:0 0 4px;font-size:.95rem}
-.fix p{margin:4px 0;font-size:.9rem}
-.fix .missed{font-size:.82rem;color:var(--muted)}
-.wins li{margin:4px 0}
-details.rev{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--card)}
-details.rev summary{cursor:pointer;font-weight:600;font-size:.92rem}
-details.rev .exp{font-size:.92rem;margin-top:8px}
-footer{color:var(--muted);font-size:.8rem;margin-top:30px;text-align:center}
-.setup{border:1px solid var(--accent);background:var(--accent-soft);border-radius:10px;padding:10px 14px;margin:4px 0 14px;font-size:.93rem}
-.setuplbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;font-weight:700;color:var(--accent);margin-bottom:4px}
-.hidden{display:none !important}
-@media (max-width:600px){
-  .wrap{padding:14px 12px 50px}
-  .card{padding:16px 14px}
-  .calc{font-size:.74rem}
-  .key{font-size:.76rem;padding:8px}
-  .key td{padding:2px 4px;white-space:normal}
-  .key td.n{width:64px;white-space:nowrap}
-  .key tr.c td.a{padding-left:16px}
-  table.je thead{display:none}
-  table.je, table.je tbody{display:block}
-  table.je tbody tr{display:grid;grid-template-columns:1fr 1fr 22px;gap:6px;padding:8px 0;border-bottom:1px dashed var(--line)}
-  table.je td{padding:0}
-  table.je td.acct{grid-column:1/4}
-  table.je td.amt{width:auto}
-  table.je td.mark{align-self:center}
-  tr.cr td.acct select{margin-left:0;width:100%}
-  table.je input.dr::placeholder, table.je input.cr::placeholder{color:var(--muted);text-align:left}
-}
-
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:6px}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.hero{padding:44px 0 26px}
+.eyebrow{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-family:ui-serif,Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(1.9rem,4.5vw,2.7rem);line-height:1.15;margin:.3rem 0 .6rem;letter-spacing:-.01em}
+.lede{color:var(--muted);max-width:62ch;margin:0}
+.exam{margin-top:22px;background:var(--gold-bg);border:1px solid var(--gold-line);border-radius:14px;padding:18px 20px}
+.exam h2{margin:0 0 8px;font-size:1.02rem}
+.exam ul{margin:0;padding-left:1.15rem}
+.exam li{margin:.2rem 0}
+.finals{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.finals a{text-decoration:none;background:var(--card);border:1px solid var(--gold-line);color:var(--ink);padding:6px 12px;border-radius:999px;font-weight:600;font-size:.92rem}
+.finals a:hover{border-color:var(--gold)}
+/* sticky toolbar */
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-direction:column;gap:8px;padding-top:10px;padding-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:.88rem;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip.gold[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#fff}
+.chip.teal[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.chaps{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding-bottom:2px}
+.chaps::-webkit-scrollbar{display:none}
+.chaps a{text-decoration:none;font-size:.84rem;color:var(--muted);padding:3px 9px;border-radius:8px;white-space:nowrap}
+.chaps a:hover{background:var(--card);color:var(--ink)}
+.spacer{flex:1}
+.ghost{background:none;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:.86rem;cursor:pointer}
+.ghost:hover{background:var(--card)}
+/* chapters & quizzes */
+main{padding:10px 0 80px}
+.chapter{margin-top:34px}
+.chapter>h2{font-family:ui-serif,Georgia,serif;font-size:1.45rem;margin:0 0 12px;display:flex;align-items:baseline;gap:10px}
+.chapter>h2 small{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.8rem;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 16px;box-shadow:var(--shadow);overflow:hidden}
+.quiz.final{border:2px solid var(--gold);}
+.qhead{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;user-select:none}
+.quiz.final .qhead{background:var(--gold-bg)}
+.qnum{font-weight:800;font-size:1.05rem;min-width:3.2em}
+.qtitle{flex:1;font-weight:600}
+.qmeta{font-size:.82rem;color:var(--muted);white-space:nowrap}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:2px 7px;vertical-align:middle;white-space:nowrap}
+.badge.final{background:var(--gold);color:#fff}
+.badge.adj{background:var(--teal-bg);color:var(--teal)}
+.badge.inv{background:var(--plum-bg);color:var(--plum)}
+.caret{display:inline-block;transition:transform .2s;color:var(--muted)}
+.quiz.open .caret{transform:rotate(90deg)}
+.qbody{display:none;border-top:1px solid var(--line);padding:6px 18px 16px}
+.quiz.open .qbody{display:block}
+.qtools{display:flex;gap:8px;justify-content:flex-end;padding:8px 0 2px;flex-wrap:wrap;align-items:center}
+.qtools .score{margin-right:auto;font-size:.86rem;color:var(--muted)}
+.intro{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;font-size:.95rem}
+.note{font-size:.85rem;color:var(--muted);font-style:italic;margin:8px 0 0}
+.q{padding:14px 0;border-bottom:1px dashed var(--line)}
+.q:last-child{border-bottom:0}
+.q.hl{position:relative}
+.q.hl::before{content:"";position:absolute;left:-18px;top:12px;bottom:12px;width:4px;border-radius:0 4px 4px 0;background:var(--teal)}
+.q.hl.inv::before{background:var(--plum)}
+.qtext{margin:0 0 8px}
+.qtext .n{font-weight:700;margin-right:6px}
+.opts{display:grid;gap:6px;margin:8px 0}
+.opt{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.opt:hover{border-color:var(--muted)}
+.opt .L{font-weight:700;color:var(--muted);min-width:1.2em}
+.opt.right{background:var(--ok-bg);border-color:var(--ok)}
+.opt.right .L{color:var(--ok)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.opt.wrong .L{color:var(--bad)}
+.opt[disabled]{cursor:default}
+.reveal{border:0;background:none;color:var(--focus);font-weight:600;cursor:pointer;padding:4px 0}
+.ans{display:none;margin-top:8px;border-left:3px solid var(--ok);background:var(--ok-bg);border-radius:0 10px 10px 0;padding:10px 14px}
+.q.shown .ans{display:block}
+.ans .why{margin:.4rem 0 0;color:var(--ink)}
+.ans .lbl{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ok)}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:6px 0;font-size:.93rem;max-width:100%}
+td,th{padding:3px 10px;text-align:left;vertical-align:top}
+td.num{text-align:right;min-width:6.5em}
+table.je{width:100%;max-width:560px;table-layout:fixed}
+table.je col.w{width:6.5em}
+table.je th{font-size:.75rem;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line)}
+table.je th.num{text-align:right}
+table.je td.cr{padding-left:2.2em}
+table.je tr.gap td{height:10px;padding:0}
+table.grid th{border-bottom:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+table.grid td{border-bottom:1px solid var(--line)}
+table.mini{margin:8px 0;font-size:.9rem}
+table.mini th{font-size:.8rem;color:var(--muted);border-bottom:1px solid var(--line)}
+.tablewrap{overflow-x:auto}
+.hidden{display:none!important}
+footer{color:var(--muted);font-size:.85rem;padding:30px 0 50px;border-top:1px solid var(--line)}
+@media (max-width:600px){.qmeta{display:none}.qhead{padding:12px 14px}.qbody{padding:6px 14px 14px}.q.hl::before{left:-14px}}
+@media print{.bar,.qtools,.reveal{display:none!important}.qbody{display:block!important}.ans{display:block!important}.quiz{break-inside:avoid-page;box-shadow:none}body{background:#fff}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <h1>Chapters 9–10 Exam Practice</h1>
-    <span class="sub">Receivables · Plant Assets · Natural Resources · Intangibles</span>
-  </header>
-  <main id="app"></main>
-  <footer>
-    Built from the Chapter 9 (slides 1–61) and Chapter 10 (slides 1–65) class slides and the 9.1–9.3 and 10.1–10.2 quizzes. Quiz 4 reuses those quiz questions word for word (Quiz 10.1 Q1 and Quiz 10.3 weren't in the uploaded files).<br>
-    Not covered (marked off the exam): receivables turnover and days in receivables, MACRS, and plant asset exchanges (Appendix 10A).
-  </footer>
-</div>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Accounting Fundamentals 1 · Chapters 1–12</div>
+  <h1>Final Exam Quiz Review</h1>
+  <p class="lede">Every class quiz, grouped by quiz, with the correct answer and a short explanation for each question. For multiple choice, tap an option to check yourself. For everything else, work it out first, then tap <b>Show answer</b>.</p>
+  <div class="exam">
+    <h2>★ What the professor said is on the final</h2>
+    <ul>
+      <li><b>Quizzes 6.2, 8.2, 10.2 and 12.1</b>: these are outlined in gold below.</li>
+      <li><b>20 multiple choice</b> from any chapter, similar to the quiz questions</li>
+      <li><b>34 matching</b></li>
+      <li>Extra weight on <span class="badge adj">Adjusting entries</span> and <span class="badge inv">Inventory</span>: those questions are tagged and marked with a colored bar.</li>
+    </ul>
+    <div class="finals" id="finalLinks"></div>
+  </div>
+</div></header>
+
+<nav class="bar" aria-label="Filters and chapters"><div class="wrap">
+  <div class="row" role="group" aria-label="Filter">
+    <button class="chip" data-f="all" aria-pressed="true">All quizzes</button>
+    <button class="chip gold" data-f="final" aria-pressed="false">★ Final quizzes only</button>
+    <button class="chip teal" data-f="topic" aria-pressed="false">Adjusting &amp; inventory</button>
+    <span class="spacer"></span>
+    <button class="ghost" id="expandAll">Expand all</button>
+    <button class="ghost" id="resetAll">Reset</button>
+  </div>
+  <div class="row chaps" id="chapNav"></div>
+</div></nav>
+
+<main class="wrap" id="main"></main>
+
+<footer class="wrap">Answers were checked against the quiz answer keys and recalculated. A few questions that weren't captured are noted on their quiz. If you spot a mistake, tell whoever shared this page.</footer>
 
 <script>
-/* ===================== TOPICS ===================== */
-const TOPICS = {
-  ar:   {ch:9,  name:"Recording A/R: sales, returns & discounts",
-         tip:"Sale on account: Dr A/R, Cr Sales Revenue. Return or allowance: Dr Sales Returns and Allowances, Cr A/R. When the customer pays within the discount window, take the discount on the balance <b>after</b> returns: Dr Cash, Dr Sales Discounts, Cr A/R for the full remaining balance.",
-         slides:"Ch 9 slides 5–10 (Patagonia, Wilton/Bates)"},
-  allow:{ch:9,  name:"Allowance vs. direct write-off",
-         tip:"The allowance method is GAAP: it matches bad debt expense to the period of the sale and reports A/R at cash (net) realizable value. Direct write-off (Dr Bad Debt Expense, Cr A/R) is <b>not GAAP</b> because it has no matching and doesn't show A/R at net realizable value. Allowance for Doubtful Accounts is a <b>contra-asset</b>.",
-         slides:"Ch 9 slides 11–15, 25–27"},
-  est:  {ch:9,  name:"Estimating bad debts (% of sales vs. % of receivables)",
-         tip:"<b>% of sales</b> (income statement focus): expense = rate × net credit sales, and you <b>ignore</b> the existing allowance balance. <b>% of receivables / aging</b> (balance sheet focus): the estimate is the <b>target ending balance</b>, so the entry = target − existing credit balance, or target + existing <b>debit</b> balance.",
-         slides:"Ch 9 slides 32–39 (Gonzalez, aging, Brule)"},
-  wo:   {ch:9,  name:"Write-offs, recoveries & net realizable value",
-         tip:"Write-off under the allowance method: Dr Allowance, Cr A/R. No expense is recorded, and cash (net) realizable value doesn't change, because both accounts drop by the same amount. Recovery takes two entries: (1) Dr A/R, Cr Allowance to reinstate the account, then (2) Dr Cash, Cr A/R to record the collection.",
-         slides:"Ch 9 slides 22–24, 29–31 (R. A. Ware)"},
-  dispose:{ch:9, name:"Selling receivables & credit card sales",
-         tip:"Factoring: Dr Cash for the amount received, Dr Service Charge Expense for the fee (% × receivables sold), Cr A/R for the full amount sold. National credit card sales are recorded like cash sales: Dr Cash, Dr Service Charge Expense, Cr Sales Revenue. The card issuer, not the retailer, handles collection and absorbs bad debts.",
-         slides:"Ch 9 slides 40–45 (Kell, Karen Kerr Music)"},
-  nrdates:{ch:9, name:"Notes: maturity dates & interest",
-         tip:"Interest = Face × Annual rate × Time (months/12, or days/360). To count days to maturity, <b>omit the issue date and include the due date</b>. Subtract the issue date from the days in that month, then add whole months until you reach the term.",
-         slides:"Ch 9 slides 47–52 (Gambit/Leonard)"},
-  nrentries:{ch:9, name:"Notes: honor, accrual & dishonor entries",
-         tip:"Receive a note for an overdue account: Dr N/R, Cr A/R. <b>Honor</b>: Dr Cash for face + interest, Cr N/R, Cr Interest Revenue (and Cr Interest Receivable for any interest already accrued). <b>Dishonor, collection expected</b>: Dr A/R for face + interest. <b>Dishonor, no hope</b>: Dr Allowance, Cr N/R, with <b>no</b> interest revenue.",
-         slides:"Ch 9 slides 54–59 (Wolder/Higley), Quiz 9.3"},
-  cost: {ch:10, name:"Plant asset cost & classification",
-         tip:"Cost = everything needed to acquire the asset and get it ready for its intended use. <b>Land</b> includes the price, closing costs, broker's fees, back taxes assumed, and razing net of salvage. <b>Land improvements</b> are parking lots, driveways, fences, landscaping, and sprinklers. <b>Buildings</b> include architect's fees, permits, excavation, and interest on construction loans. <b>Equipment</b> includes sales tax, freight, transit insurance, and installation. Licenses and annual insurance are operating costs, so expense them. Ordinary repairs are expensed, while additions and improvements are debited to the asset.",
-         slides:"Ch 10 slides 4–16 (Hayes, Lenard, Drummond), Quiz 10.1"},
-  depc: {ch:10, name:"Depreciation concepts",
-         tip:"Depreciation is <b>cost allocation, not valuation</b>. It applies to land improvements, buildings, and equipment, but <b>not land</b>. The three factors are cost, useful life, and salvage value. Management chooses the method. Depreciation stops when book value equals salvage value. A fully depreciated asset still in use stays on the books with no more depreciation.",
-         slides:"Ch 10 slides 17–19, 30, 38"},
-  sl:   {ch:10, name:"Straight-line & units-of-activity",
-         tip:"Straight-line: (Cost − Salvage) ÷ Life, times months/12 in a partial year. Units-of-activity: (Cost − Salvage) ÷ Total units gives a rate per unit, which you multiply by the units used this year.",
-         slides:"Ch 10 slides 20–26"},
-  ddb:  {ch:10, name:"Double-declining-balance",
-         tip:"Rate = 2 × (1 ÷ life). Multiply the rate by the <b>beginning book value</b>, which is cost in year 1, and <b>do not subtract salvage</b>. In a partial first year, multiply by months/12. Next year's base is cost − all depreciation so far. Never depreciate below salvage.",
-         slides:"Ch 10 slides 27–29, Quiz 10.2 (Braden)"},
-  rev:  {ch:10, name:"Revised depreciation",
-         tip:"A change in estimate affects only current and future years, so you never correct prior years. Steps: (1) book value at the change date = cost − accumulated depreciation, (2) subtract the <b>new</b> salvage value, (3) divide by the <b>remaining</b> life. Remaining life = new total life − years already used. Check: years used + years left = new total life.",
-         slides:"Ch 10 slides 32–35 (Arcadia), Quiz 10.2 (Arvil)"},
-  disp: {ch:10, name:"Retirements & sales of plant assets",
-         tip:"First record depreciation up to the date of disposal. Then remove the asset: Dr Accumulated Depreciation (full balance), Cr the asset (original cost). Compare proceeds with book value: proceeds above book value give a <b>gain</b> (credit), and proceeds below give a <b>loss</b> (debit). Gains and losses go under Other revenues/expenses.",
-         slides:"Ch 10 slides 36–45 (Hobart, Sunset, Wright, Overland)"},
-  intang:{ch:10, name:"Natural resources & intangibles",
-         tip:"Depletion: (Cost − Salvage) ÷ total units = rate per unit, times units extracted. Dr Inventory, Cr the natural resource directly. Limited-life intangibles are amortized with a credit straight to the asset. Patents use the shorter of the 20-year legal life or the useful life. R&D is always expensed. Legal fees to register or successfully defend a patent are capitalized. Trademarks and goodwill are not amortized. Goodwill is recorded only when an entire business is purchased. A copyright lasts the creator's life + 70 years.",
-         slides:"Ch 10 slides 46–60 (Lane Coal, National Labs)"},
-  pres: {ch:10, name:"Presentation & asset turnover",
-         tip:"Asset turnover = Net sales ÷ Average total assets, where the average is (beginning + ending) ÷ 2. Net income is a distractor. Intangibles are shown separately from PP&E. On the income statement, bad debt and service charge expense are selling expenses, while interest revenue goes under Other revenues and gains.",
-         slides:"Ch 9 slide 61, Ch 10 slides 61–65 (P&G, Paramour)"}
-};
+// Entry helper: rows of [account, debit, credit]; credits are indented automatically.
+const J = (...rows) => ({ je: rows });
+const T = (head, rows) => ({ table: { head, rows } });
 
-/* ===================== ACCOUNT LISTS ===================== */
-const ACCTS = {
- ch9:["Accounts Payable","Accounts Receivable","Allowance for Doubtful Accounts","Bad Debt Expense","Cash","Interest Expense","Interest Receivable","Interest Revenue","Notes Payable","Notes Receivable","Sales Discounts","Sales Returns and Allowances","Sales Revenue","Service Charge Expense","Service Revenue"],
- ch10:["Accumulated Depreciation—Buildings","Accumulated Depreciation—Equipment","Amortization Expense","Buildings","Cash","Depreciation Expense","Equipment","Gain on Disposal of Plant Assets","Goodwill","Insurance Expense","Inventory","Land","Land Improvements","License Expense","Loss on Disposal of Plant Assets","Maintenance and Repair Expense","Natural Resource (Mine)","Notes Payable","Patents","Prepaid Insurance","Research and Development Expense"]
-};
-/* Entry line shorthand: [account, +amount = debit / −amount = credit] */
-
-/* ===================== QUIZZES ===================== */
 const QUIZZES = [
-{ id:"q1", title:"Practice Quiz 1", sub:"Core entries & concepts",
-  blurb:"The basics from both chapters: A/R entries, the allowance method, factoring, plant asset cost, the three depreciation methods, and a first look at disposals and intangibles.",
-  questions:[
-  {t:"mc", topic:"allow", pts:1, q:"Allowance for Doubtful Accounts is presented as a",
-   opts:["contra asset on the balance sheet.","addition to Accounts Receivable on the balance sheet.","operating expense on the income statement.","deduction from Sales on the income statement."], a:0,
-   exp:`<p>The allowance is a <b>contra-asset</b>. It carries a credit balance and is subtracted from Accounts Receivable on the balance sheet, so A/R shows at cash (net) realizable value. On slide 14, that's $500 − $25 = $475.</p><p>It isn't an expense. Bad Debt Expense is the income-statement account. It also isn't a deduction from sales, because that's what Sales Returns and Allowances and Sales Discounts do.</p>`},
-
-  {t:"je", topic:"ar", pts:2, accts:"ch9", q:`<div class="facts">April 3: Harmon Co. sold merchandise on account to Delgado Company for $2,500, terms 2/10, n/30.</div>Record the sale on Harmon's books (exclude the COGS/inventory entry).`,
-   entries:[[["Accounts Receivable",2500],["Sales Revenue",-2500]]],
-   exp:`<p>A sale on account creates a receivable. A/R (an asset) increases with a debit, and Sales Revenue increases with a credit.</p><p>The terms 2/10, n/30 don't affect this entry. The discount is only recorded if the customer actually pays within 10 days.</p>`},
-
-  {t:"je", topic:"ar", pts:2, accts:"ch9", q:`<div class="facts">April 6: Delgado returned merchandise with a sales price of $300.</div>Record the return on Harmon's books.`,
-   entries:[[["Sales Returns and Allowances",300],["Accounts Receivable",-300]]],
-   exp:`<p>Sales Returns and Allowances is a contra-revenue account, so it's debited to reduce net sales. The customer now owes less, so A/R is credited.</p><p>This matches slide 6 (Urban Outfitters returns $100 to Patagonia).</p>`},
-
-  {t:"je", topic:"ar", pts:2, accts:"ch9", q:`<div class="facts">April 12: Harmon receives payment from Delgado for the balance due.</div>Record the collection on Harmon's books.`,
-   entries:[[["Cash",2156],["Sales Discounts",44],["Accounts Receivable",-2200]]],
-   exp:`<p>April 12 is within 10 days of April 3, so Delgado takes the 2% discount. The discount is on the balance <b>after</b> the return.</p><div class="calc">Balance due   = 2,500 − 300 = 2,200
-Discount      = 2,200 × 2%  = 44
-Cash received = 2,200 − 44  = 2,156</div><p>A/R is credited for the full 2,200, because the whole balance is settled. This is the same pattern as Patagonia (882 / 18 / 900) and Wilton (46,560 / 1,440 / 48,000).</p>`},
-
-  {t:"mc", topic:"allow", pts:1, q:"Which of the following methods of accounting for uncollectible accounts is inconsistent with the proper application of expense recognition (matching)?",
-   opts:["Direct write-off method","Percentage-of-sales basis","Percentage-of-receivables basis","Aging of receivables method"], a:0,
-   exp:`<p>The <b>direct write-off method</b> records bad debt expense only when a specific account is written off, which is often in a later period than the sale. Revenue and the related expense end up in different periods, so there's no matching. It's not GAAP.</p><p>The other three are all ways of <i>estimating</i> under the allowance method, which records the expense in the same period as the sale.</p>`},
-
-  {t:"je", topic:"est", pts:2, accts:"ch9", q:`<div class="facts">Kessler Co. uses the percentage-of-sales basis. Net credit sales for the year were $640,000, and Kessler estimates that 1.5% will be uncollectible. Before adjustment, Allowance for Doubtful Accounts has a $1,900 <b>credit</b> balance.</div>Prepare the December 31 adjusting entry.`,
-   entries:[[["Bad Debt Expense",9600],["Allowance for Doubtful Accounts",-9600]]],
-   exp:`<div class="calc">640,000 × 1.5% = 9,600</div><p>Under <b>percentage of sales</b>, the calculation gives the <b>expense</b> directly, and the adjusting entry <b>disregards the existing balance</b> in the allowance (slide 35). The $1,900 credit balance is a distractor. After the entry, the allowance is 1,900 + 9,600 = 11,500, but you never needed that number.</p>`},
-
-  {t:"num", topic:"est", pts:2, prefix:"$", q:`<div class="facts">At year-end, Accounts Receivable is $48,000 and Allowance for Doubtful Accounts has a <b>$1,100 debit balance</b> (before adjustment). The company estimates that 5% of receivables will be uncollectible.</div>What amount of Bad Debt Expense should be recorded in the adjusting entry?`,
-   a:3500,
-   exp:`<p>The percentage-of-receivables basis gives the <b>target ending balance</b> of the allowance, not the expense.</p><div class="calc">Target allowance    = 48,000 × 5%   = 2,400 credit
-Current balance     = 1,100 DEBIT  (the account is "below zero")
-Adjustment needed   = 2,400 + 1,100 = 3,500</div><p>A debit balance means more bad debts were written off than were estimated, so you have to make up that shortfall and then build up to the target. With a <b>credit</b> balance you'd subtract instead, as with Brule: 3,000 − 2,000 = 1,000.</p>`},
-
-  {t:"je", topic:"wo", pts:2, accts:"ch9", q:`<div class="facts">February 9: The vice-president of finance authorizes a write-off of the $750 balance owed by T. Nolan. The company uses the allowance method.</div>Record the write-off.`,
-   entries:[[["Allowance for Doubtful Accounts",750],["Accounts Receivable",-750]]],
-   exp:`<p>Under the allowance method, the expense was already recorded when you estimated bad debts. Writing off a specific account just uses up part of the allowance: Dr Allowance, Cr A/R.</p><p><b>Common trap:</b> Dr Bad Debt Expense, Cr A/R is the <i>direct write-off</i> method, which isn't GAAP. If a problem says the company uses the allowance method, or doesn't specify, debit the allowance.</p>`},
-
-  {t:"mc", topic:"wo", pts:1, q:"Under the allowance method, writing off a specific uncollectible account",
-   opts:["does not change cash (net) realizable value.","decreases cash (net) realizable value by the same amount.","increases bad debt expense for the period.","decreases total current assets reported."], a:0,
-   exp:`<p>Both A/R and the Allowance go down by the same amount, so net A/R doesn't change. On slide 30, Hampson writes off $500:</p><div class="calc">Before: 200,000 − 12,000 = 188,000
-After:  199,500 − 11,500 = 188,000</div><p>No expense is recorded, because the expense was recognized back when the estimate was made. Total current assets don't change either.</p>`},
-
-  {t:"je", topic:"dispose", pts:2, accts:"ch9", q:`<div class="facts">Lindell Co. sells $80,000 of accounts receivable to Crest Factors for cash less a 2% service charge.</div>Record the sale.`,
-   entries:[[["Cash",78400],["Service Charge Expense",1600],["Accounts Receivable",-80000]]],
-   exp:`<div class="calc">Service charge = 80,000 × 2% = 1,600
-Cash received  = 80,000 − 1,600 = 78,400</div><p>The factor's fee is <b>Service Charge Expense</b>, which is reported as a selling expense. A/R is credited for the <b>full</b> $80,000 because all of those receivables now belong to the factor. This is the same setup as Gwinn Cycle on Quiz 9.3 (291,000 / 9,000 / 300,000).</p>`},
-
-  {t:"mc", topic:"cost", pts:1, q:"Which of the following is NOT a characteristic of plant assets?",
-   opts:["They are intended for sale to customers.","They have physical substance.","They are used in the operations of the business.","They are expected to be useful for several years."], a:0,
-   exp:`<p>Plant assets (PP&amp;E) have physical substance, are <b>used</b> in operations, and last for several years. Something held <b>for sale</b> to customers is inventory, not a plant asset (slide 2).</p>`},
-
-  {t:"num", topic:"cost", pts:2, prefix:"$", q:`<div class="facts">Kendrick Company acquires real estate at a cash price of $250,000. The property contains an old building that is razed at a cost of $14,000, and the salvaged materials are sold for $3,500. Additional costs: attorney's fees $2,200, real estate broker's commission $12,000, and accrued property taxes assumed by Kendrick $1,800.</div>Determine the amount to be reported as the cost of the land.`,
-   a:276500,
-   exp:`<div class="calc">Cash price                        250,000
-Net razing cost (14,000 − 3,500)   10,500
-Attorney's fees                     2,200
-Broker's commission                12,000
-Accrued property taxes assumed      1,800
-Cost of land                      276,500</div><p>Every cost needed to get the land ready for use goes into Land, including tearing down the old building <b>net of salvage</b> and back taxes the buyer takes on. This follows the Hayes Company example on slides 6–7. The entry would be Dr Land 276,500, Cr Cash 276,500.</p>`},
-
-  {t:"mc", topic:"cost", pts:1, q:"The cost of paving a parking lot and driveways for a new office building should be debited to",
-   opts:["Land Improvements","Land","Buildings","Maintenance and Repair Expense"], a:0,
-   exp:`<p>Parking lots, driveways, fences, landscaping, and underground sprinklers are <b>Land Improvements</b> (slide 8). They have limited useful lives, so they're depreciated, unlike Land. On Quiz 10.1 (Randall), the $70,000 parking lot and walkways were Land Improvements, separate from the $647,000 of Land.</p>`},
-
-  {t:"je", topic:"cost", pts:2, accts:"ch10", q:`<div class="facts">Ostrander Company purchases a delivery truck at a cash price of $31,000. Related expenditures are sales taxes $1,860, painting and lettering $650, a motor vehicle license $120, and a three-year accident insurance policy $2,400. All costs are paid in cash.</div>Prepare the journal entry to record these costs.`,
-   entries:[[["Equipment",33510],["License Expense",120],["Prepaid Insurance",2400],["Cash",-36030]]],
-   exp:`<div class="calc">Equipment = 31,000 + 1,860 + 650 = 33,510
-Total cash = 33,510 + 120 + 2,400 = 36,030</div><ul><li>Cash price, sales tax, and painting/lettering are needed to get the truck ready for use, so they go to <b>Equipment</b>.</li><li>The license is an annual <b>operating cost</b> → License Expense.</li><li>The <b>three-year</b> insurance policy covers future periods → <b>Prepaid Insurance</b>, an asset that's expensed over time. This matches the Lenard Company entry on slide 12. A one-year policy (Drummond, slide 16) is treated as an operating cost.</li></ul>`},
-
-  {t:"num", topic:"sl", pts:2, prefix:"$", q:`<div class="facts">On <b>April 1, 2026</b>, Ellison Co. purchased a machine for $86,000. It has an estimated salvage value of $6,000 and a useful life of 8 years. Ellison uses the straight-line method and has a December 31 year-end.</div>Compute depreciation expense for 2026.`,
-   a:7500,
-   exp:`<div class="calc">Depreciable cost = 86,000 − 6,000 = 80,000
-Annual depreciation = 80,000 ÷ 8 = 10,000
-2026 (Apr 1 – Dec 31 = 9 months) = 10,000 × 9/12 = 7,500</div><p>Partial year: count the months the asset was owned in the first year. This follows the delivery truck on slide 22, which was bought April 1 and used 9/12 of the year.</p>`},
-
-  {t:"num", topic:"sl", pts:2, prefix:"$", q:`<div class="facts">Ruiz Delivery buys a truck for $58,000 with an estimated salvage value of $4,000. The truck is expected to be driven 180,000 miles over its life. In its first year, it is driven 33,000 miles.</div>Using the units-of-activity method, compute first-year depreciation.`,
-   a:9900,
-   exp:`<div class="calc">Depreciable cost = 58,000 − 4,000 = 54,000
-Cost per mile    = 54,000 ÷ 180,000 = $0.30
-Year 1           = 0.30 × 33,000 = 9,900</div><p>Units-of-activity subtracts salvage first, like straight-line, but expense follows actual usage. Compare slides 25–26 ($12,000 ÷ 100,000 = $0.12 per mile).</p>`},
-
-  {t:"num", topic:"ddb", pts:2, prefix:"$", q:`<div class="facts">On January 1, 2026, Moreno Co. bought equipment for $120,000 with a $12,000 salvage value and a 5-year useful life. Moreno uses the double-declining-balance method.</div>Compute depreciation expense for <b>2027</b>.`,
-   a:28800,
-   exp:`<div class="calc">Rate = 2 × (1/5) = 40%
-2026: 120,000 × 40% = 48,000   → Book value 72,000
-2027:  72,000 × 40% = 28,800   → Book value 43,200</div><p>For DDB, multiply the rate by <b>book value</b> and <b>ignore salvage</b> in the calculation. Salvage only matters as a floor, since you can't depreciate below $12,000. The most common mistake is using 108,000 (cost − salvage) as the base. Compare Quiz 10.2 Q2, which went 400,000 → 160,000 → 96,000.</p>`},
-
-  {t:"mc", topic:"depc", pts:1, q:"Depreciation is best described as a process of",
-   opts:["cost allocation, not asset valuation.","asset valuation based on market value.","accumulating cash to replace the asset.","recording declines in an asset's fair value."], a:0,
-   exp:`<p>Slide 17: depreciation allocates an asset's cost to expense over its useful life in a rational and systematic way. It's <b>cost allocation, not valuation</b>. Book value isn't meant to equal market value, and accumulated depreciation is not a cash fund.</p>`},
-
-  {t:"je", topic:"disp", pts:2, accts:"ch10", q:`<div class="facts">Pruitt Enterprises retires its computers, which cost $24,000. Accumulated depreciation on these computers is $24,000.</div>Prepare the entry to record this retirement.`,
-   entries:[[["Accumulated Depreciation—Equipment",24000],["Equipment",-24000]]],
-   exp:`<p>A retirement brings in no cash. To remove the asset, debit Accumulated Depreciation for its full balance and credit the asset for its original cost. The asset is fully depreciated, so book value is $0 and there's no gain or loss. This is the same as Hobart Enterprises on slide 38.</p><p>If accumulated depreciation were less than cost, the difference would be a <b>Loss on Disposal</b> (Sunset Company, slide 39).</p>`},
-
-  {t:"je", topic:"intang", pts:2, accts:"ch10", q:`<div class="facts">On January 2, Calder Labs purchases a patent for $90,000. The patent has 20 years of legal life remaining, but Calder estimates its useful life at 12 years.</div>Prepare the December 31 entry to record one year of amortization.`,
-   entries:[[["Amortization Expense",7500],["Patents",-7500]]],
-   exp:`<div class="calc">Amortize over the SHORTER of legal life (20) or useful life (12) → 12 years
-90,000 ÷ 12 = 7,500</div><p>For intangibles, credit the asset (Patents) directly. There's no contra account like accumulated depreciation (slides 51 and 53, National Labs).</p>`},
-
-  {t:"mc", topic:"intang", pts:1, q:"Goodwill",
-   opts:["is recorded only when an entire business is purchased.","is amortized over its estimated useful life.","is recorded whenever a company builds a strong reputation.","is expensed in the period it is internally developed."], a:0,
-   exp:`<p>Goodwill is the excess of the purchase price over the fair value of the net assets acquired. It's <b>only recorded when an entire business is purchased</b> (slide 57), and it is <b>not amortized</b>. Goodwill that a company builds up internally is never put on the books.</p>`},
-
-  {t:"num", topic:"pres", pts:2, dec:2, suffix:"times", q:`<div class="facts">Hollis Company reported net sales of $630,000 for 2026. Total assets were $680,000 on January 1, 2026 and $720,000 on December 31, 2026.</div>Compute Hollis's asset turnover for 2026 (round to two decimals).`,
-   a:0.90, tol:0.006,
-   exp:`<div class="calc">Average total assets = (680,000 + 720,000) ÷ 2 = 700,000
-Asset turnover       = 630,000 ÷ 700,000 = 0.90 times</div><p>Each dollar of assets produced $0.90 of sales. Higher is better, because it means assets are being used more efficiently. Use the <b>average</b> of beginning and ending total assets (slides 64–65).</p>`}
-  ]},
-
-{ id:"q2", title:"Practice Quiz 2", sub:"Notes receivable & partial years",
-  blurb:"Going deeper: credit cards, a full notes receivable sequence (receive, honor, dishonor), accruing interest, building vs. land costs, partial-year DDB, a sale with a loss, R&D, and depletion.",
-  questions:[
-  {t:"mc", topic:"dispose", pts:1, q:"When customers make purchases with a national credit card such as Visa, the retailer",
-   opts:["is not involved in the collection process.","absorbs any losses from uncollectible accounts.","is responsible for maintaining customer accounts.","records an account receivable from each customer."], a:0,
-   exp:`<p>With a national card, the <b>card issuer</b> checks the customer's credit, keeps the customer accounts, collects, and absorbs bad debts. The retailer gets cash quickly, minus a fee (slide 45). That's why credit card sales are recorded like <b>cash sales</b>. This question is a near-copy of Quiz 9.3 Q1.</p>`},
-
-  {t:"je", topic:"dispose", pts:2, accts:"ch9", q:`<div class="facts">Rivera Music recognized Visa credit card sales totaling $6,500. Visa charges a 3% service fee. (Assume Visa paid Rivera in cash.)</div>Record the sale on Rivera's books.`,
-   entries:[[["Cash",6305],["Service Charge Expense",195],["Sales Revenue",-6500]]],
-   exp:`<div class="calc">Fee  = 6,500 × 3% = 195
-Cash = 6,500 − 195 = 6,305</div><p>Revenue is the full sales price, $6,500, and the fee is a separate expense. Don't credit A/R, because no receivable was ever recorded. Same setup as Gwinn/MasterCard on Quiz 9.3 and Karen Kerr Music on slide 44.</p>`},
-
-  {t:"mc", topic:"nrdates", pts:1, q:"Calhoun Company signs a promissory note to Wilma Company. To Calhoun (the maker), the note is a",
-   opts:["note payable.","note receivable.","account receivable.","contra-asset account."], a:0,
-   exp:`<p>Slide 48: to the <b>payee</b> (lender), the note is a note <b>receivable</b>. To the <b>maker</b> (borrower), it's a note <b>payable</b>. Calhoun promised to pay, so it owes the money.</p>`},
-
-  {t:"mc", topic:"nrdates", pts:1, q:"A 90-day note dated April 12 has a maturity date of",
-   opts:["July 10","July 11","July 12","July 13"], a:1,
-   exp:`<p>Omit the issue date and include the due date:</p><div class="calc">April (30 − 12)  18    running total 18
-May              31    running total 49
-June             30    running total 79
-July             11  → 90 days ✔   Maturity: July 11</div><p>The usual mistakes are counting April 12 itself (giving July 10) or adding an extra day. Build the running total and stop when you reach 90.</p>`},
-
-  {t:"num", topic:"nrdates", pts:2, prefix:"$", q:`Compute the interest on a $7,200, 60-day, 9% note. (Use a 360-day year.)`,
-   a:108,
-   exp:`<div class="calc">7,200 × 9% × 60/360 = 108</div><p>The rate on a note is always an <b>annual</b> rate, so multiply by the fraction of a year: days/360 or months/12. Compare slide 50: $730 × 12% × 120/360 = $29.20.</p>`},
-
-  {t:"je", topic:"nrentries", pts:2, accts:"ch9", q:`<div class="facts">Mar. 1: Kowalski Company received a 6%, 8-month, $30,000 note dated March 1 from a customer whose account balance was in default.</div>Record the receipt of the note.`,
-   entries:[[["Notes Receivable",30000],["Accounts Receivable",-30000]]],
-   exp:`<p>The customer's open account is replaced by a formal note. One receivable becomes another: Dr Notes Receivable, Cr Accounts Receivable. No interest has been earned yet. This is Quiz 9.3 Q4 (Lourenco) with new numbers.</p>`},
-
-  {t:"je", topic:"nrentries", pts:2, accts:"ch9", q:`<div class="facts">Nov. 1: The Kowalski note is honored (i.e., paid), and no interest had been accrued. (Calculate interest on a monthly basis.)</div>Record the collection.`,
-   entries:[[["Cash",31200],["Notes Receivable",-30000],["Interest Revenue",-1200]]],
-   exp:`<div class="calc">Interest = 30,000 × 6% × 8/12 = 1,200
-Cash     = 30,000 + 1,200 = 31,200</div><p>Honoring means the maker pays face value plus interest. Remove the note at face value and record the full 8 months of interest as revenue.</p>`},
-
-  {t:"je", topic:"nrentries", pts:2, accts:"ch9", q:`<div class="facts">Nov. 1: Assume instead that the Kowalski note is <b>dishonored</b> by the customer and there <u>is hope of future collection</u>. (Include the interest revenue.)</div>Record the dishonor.`,
-   entries:[[["Accounts Receivable",31200],["Notes Receivable",-30000],["Interest Revenue",-1200]]],
-   exp:`<p>The note is no longer negotiable once it's past due. Kowalski still expects to collect, though, so it moves the <b>full amount owed (face + interest)</b> back into Accounts Receivable.</p><div class="calc">Dr A/R 31,200 · Cr N/R 30,000 · Cr Interest Revenue 1,200</div><p>This is the same as the "honor" entry, except A/R replaces Cash (Wolder, slide 59; Quiz 9.3 Q6).</p>`},
-
-  {t:"je", topic:"nrentries", pts:2, accts:"ch9", q:`<div class="facts">Nov. 1: Assume instead that the Kowalski note is dishonored and there is <u>no hope of future collection</u>.</div>Record the write-off.`,
-   entries:[[["Allowance for Doubtful Accounts",30000],["Notes Receivable",-30000]]],
-   exp:`<p>With no hope of collection, write the note off against the allowance. <b>Do not record interest revenue</b>, because it will never be collected (slide 59; Quiz 9.3 Q7). It's the same write-off pattern as for accounts receivable: Dr Allowance, Cr the receivable.</p>`},
-
-  {t:"je", topic:"nrentries", pts:2, accts:"ch9", q:`<div class="facts">On August 1, Ashby Co. lends $18,000 to Dunmore Co., accepting a 6-month, 8% interest note. Ashby prepares financial statements on December 31.</div>Prepare Ashby's December 31 adjusting entry.`,
-   entries:[[["Interest Receivable",600],["Interest Revenue",-600]]],
-   exp:`<div class="calc">Aug 1 → Dec 31 = 5 months
-18,000 × 8% × 5/12 = 600</div><p>Interest has been earned but not received, so accrue it: Dr Interest Receivable, Cr Interest Revenue. No cash has moved yet, so <b>don't use Cash</b> (Wolder, slide 57).</p>`},
-
-  {t:"je", topic:"nrentries", pts:2, accts:"ch9", q:`<div class="facts">Continuing: On February 1 (the maturity date), Dunmore honors the note. Ashby accrued interest on December 31 as above.</div>Record Ashby's collection of the note on February 1.`,
-   entries:[[["Cash",18720],["Notes Receivable",-18000],["Interest Receivable",-600],["Interest Revenue",-120]]],
-   exp:`<div class="calc">Total interest   = 18,000 × 8% × 6/12 = 720
-Already accrued  = 600 (Aug–Dec) → clear Interest Receivable
-Earned in Jan    = 18,000 × 8% × 1/12 = 120 → Interest Revenue
-Cash             = 18,000 + 720 = 18,720</div><p>This follows Wolder on slide 58 (10,375 = 10,000 + 300 receivable + 75 revenue). Don't record the full 720 as revenue again, because 600 of it was already recognized last year.</p>`},
-
-  {t:"mc", topic:"pres", pts:1, q:"On the income statement, bad debt expense and service charge expense are reported as",
-   opts:["selling expenses.","other expenses and losses.","contra-revenue accounts.","part of cost of goods sold."], a:0,
-   exp:`<p>Slide 61: report bad debt expense and service charge expense as <b>selling expenses</b>. Interest revenue goes under "Other revenues and gains." Sales Returns and Allowances and Sales Discounts are the contra-revenue accounts.</p>`},
-
-  {t:"je", topic:"cost", pts:2, accts:"ch10", q:`<div class="facts">Ridgeway Company purchased land and an office building on March 1 for a combined cash price of $900,000. On the seller's books, the land had a cost of $300,000 and the building had a book value of $450,000. On March 1, the land and building had fair values of $360,000 and $540,000, respectively.</div>Prepare the correct entry for the acquisition.`,
-   entries:[[["Land",360000],["Buildings",540000],["Cash",-900000]]],
-   exp:`<p>Record assets at <b>historical cost</b>, which is what <i>this</i> buyer paid on the date of purchase. The $900,000 is split between land and building using their fair values on March 1.</p><p>The seller's cost and book value don't matter to the buyer, and there's no "gain on purchase." Buildings are recorded at cost with <b>no</b> accumulated depreciation carried over. This is Quiz 10.2 Q4 (Mellies) with new numbers.</p>`},
-
-  {t:"num", topic:"cost", pts:2, prefix:"$", q:`<div class="facts">Tolliver Company bought real estate, on which there was an old building, for $450,000. It had the old building razed at a net cost of $25,000. Attorneys were paid $5,000 in connection with the land purchase, and $4,000 was paid for permits and zoning variances for the new office building. Tolliver paid $38,000 in architect's fees, $22,000 for excavation of the basement, $1,250,000 for construction of the new building, and $18,000 of interest on the construction loan during construction. $45,000 was paid for a parking lot and walkways.</div>For how much should the new office building be recorded?`,
-   a:1332000,
-   exp:`<div class="calc">Permits/zoning           4,000
-Architect's fees        38,000
-Excavation              22,000
-Construction         1,250,000
-Construction interest   18,000
-Buildings            1,332,000</div><p>Land = 450,000 + 25,000 + 5,000 = 480,000. The razing and the land attorney go to land, because the old building is torn down. Land Improvements = 45,000. Interest on a construction loan during construction goes into the building's cost (Quiz 10.1 Q6). This follows the Randall setup from Quiz 10.1.</p>`},
-
-  {t:"num", topic:"cost", pts:2, prefix:"$", q:`Using the same Tolliver Company facts, for how much should the <b>land</b> be recorded?`,
-   a:480000,
-   exp:`<div class="calc">Purchase price          450,000
-Razing old building      25,000
-Attorney (land purchase)  5,000
-Land                    480,000</div><p>The old building was bought only to be torn down, so its price and the razing cost are both part of getting the <b>land</b> ready. Permits for the new building belong to Buildings, and the parking lot is a Land Improvement.</p>`},
-
-  {t:"num", topic:"ddb", pts:2, prefix:"$", q:`<div class="facts">Hartwell Company bought equipment on <b>October 1, 2026</b> at a total cost of $160,000. The equipment has an estimated useful life of 4 years and a salvage value of $16,000. Hartwell uses the double-declining-balance method.</div>Compute depreciation for <b>2026</b>.`,
-   a:20000,
-   exp:`<div class="calc">Straight-line rate = 1/4 = 25% → DDB rate = 50%
-2026: 160,000 × 50% × 3/12 (Oct–Dec) = 20,000
-Ending book value = 160,000 − 20,000 = 140,000</div><p>Start from the <b>full cost</b>, without subtracting salvage, and multiply by the fraction of the year the asset was owned. This is the Braden problem from Quiz 10.2 Q6, which used 300,000 × 50% × 6/12 = 75,000.</p>`},
-
-  {t:"num", topic:"ddb", pts:2, prefix:"$", q:`Continuing with Hartwell: compute DDB depreciation for <b>2027</b>.`,
-   a:70000,
-   exp:`<div class="calc">Beginning book value 2027 = 160,000 − 20,000 = 140,000
-2027: 140,000 × 50% × 12/12 = 70,000</div><p>After the first partial year, use a <b>full</b> year on the new, lower book value. A common mistake is to restart from cost (80,000) or to subtract salvage (72,000). Braden: 225,000 × 50% = 112,500.</p>`},
-
-  {t:"je", topic:"disp", pts:2, accts:"ch10", q:`<div class="facts">On July 1, 2026, Pendleton Company sells equipment for $21,000 cash. The equipment originally cost $75,000. As of January 1, 2026, it had accumulated depreciation of $48,000. Depreciation for the first six months of 2026 is $5,000.</div>Prepare the journal entry to record depreciation expense up to the date of sale.`,
-   entries:[[["Depreciation Expense",5000],["Accumulated Depreciation—Equipment",-5000]]],
-   exp:`<p>Always <b>bring depreciation up to the date of disposal first</b> (slide 36; Wright on slide 41). This updates accumulated depreciation to 48,000 + 5,000 = 53,000 before you work out the gain or loss.</p>`},
-
-  {t:"je", topic:"disp", pts:2, accts:"ch10", q:`Continuing with Pendleton: record the <b>sale</b> of the equipment on July 1 for $21,000 cash.`,
-   entries:[[["Cash",21000],["Accumulated Depreciation—Equipment",53000],["Loss on Disposal of Plant Assets",1000],["Equipment",-75000]]],
-   exp:`<div class="calc">Accumulated depreciation = 48,000 + 5,000 = 53,000
-Book value               = 75,000 − 53,000 = 22,000
-Proceeds                 = 21,000
-Loss                     = 22,000 − 21,000 = 1,000</div><p>Proceeds are <b>less than</b> book value, so there's a loss, which is a debit. Remove the full cost (Cr Equipment 75,000) and the full updated accumulated depreciation (Dr 53,000). Check that debits equal credits: 21,000 + 53,000 + 1,000 = 75,000 ✔.</p>`},
-
-  {t:"mc", topic:"intang", pts:1, q:"Morrow Tech spent $140,000 on research and development that led to a new patent. It also paid $9,000 in legal fees to register the patent. What amount should be debited to Patents?",
-   opts:["$9,000","$140,000","$149,000","$0"], a:0,
-   exp:`<p><b>All R&amp;D costs are expensed when incurred</b> (slide 58). That's conservatism, because R&amp;D doesn't guarantee a patent. <b>Legal fees to register</b> a patent are capitalized to the Patent account (slide 52, marked "on exam"). So only $9,000 goes to Patents, and the $140,000 is Research and Development Expense.</p>`},
-
-  {t:"mc", topic:"intang", pts:1, q:"Legal fees incurred in successfully defending a patent that the company already owns should be",
-   opts:["capitalized to Patents and amortized.","expensed immediately as legal expense.","charged to Research and Development Expense.","debited to Goodwill and never amortized."], a:0,
-   exp:`<p>Slide 52 (marked "question on exam"): legal fees for <b>successfully defending</b> a patent, or for registering one, are <b>capitalized</b> to the Patent account and amortized over the remaining life.</p>`},
-
-  {t:"je", topic:"intang", pts:2, accts:"ch10", q:`<div class="facts">Pike Mining invests $8,400,000 in a mine estimated to have 2,100,000 tons of ore and no salvage value. In the first year, Pike extracts and sells 300,000 tons.</div>Prepare the journal entry to record depletion for the year.`,
-   entries:[[["Inventory",1200000],["Natural Resource (Mine)",-1200000]]],
-   exp:`<div class="calc">Depletion per ton = (8,400,000 − 0) ÷ 2,100,000 = $4.00
-Depletion         = 4.00 × 300,000 = 1,200,000</div><p>Depletion uses the units-of-activity method. Following slide 49 (Lane Coal), debit <b>Inventory</b>, because the extracted ore will be sold, and credit the natural resource directly. Most companies don't use a contra account for depletion.</p>`},
-
-  {t:"mc", topic:"depc", pts:1, q:"Which of the following plant assets is NOT depreciated?",
-   opts:["Land","Land improvements","Buildings","Equipment"], a:0,
-   exp:`<p>Land has an unlimited useful life, so it's <b>not depreciated</b> (slide 17, "not land" circled). Land improvements, buildings, and equipment all wear out and are depreciated.</p>`},
-
-  {t:"mc", topic:"depc", pts:1, q:"A plant asset is fully depreciated but is still being used by the company. The company should",
-   opts:["keep it on the books with no more depreciation.","keep recording depreciation until it is retired.","remove the asset and its depreciation from the books.","write the asset back up to its current market value."], a:0,
-   exp:`<p>Slide 38: if a fully depreciated asset is still useful, it stays in the accounting records, with its cost and equal accumulated depreciation, but <b>no additional depreciation</b> is recorded. Depreciation stops when book value reaches salvage value.</p>`},
-
-  {t:"mc", topic:"allow", pts:1, q:"Warden Co. uses the direct write-off method. On December 12 it writes off M. E. Doran's $400 balance as uncollectible. Warden's entry is",
-   opts:["Dr Bad Debt Expense 400; Cr Accounts Receivable 400","Dr Allowance for Doubtful Accounts 400; Cr Accounts Receivable 400","Dr Accounts Receivable 400; Cr Bad Debt Expense 400","Dr Bad Debt Expense 400; Cr Allowance for D.A. 400"], a:0,
-   exp:`<p>Under <b>direct write-off</b>, there's no allowance, so the expense is recorded at the time of the write-off: Dr Bad Debt Expense, Cr A/R (slide 25). This method is <b>not GAAP</b>. If the problem uses the allowance method, the write-off is Dr Allowance, Cr A/R instead. Read which method the problem gives.</p>`}
-  ]},
-
-{ id:"q3", title:"Practice Quiz 3", sub:"Mixed exam simulation",
-  blurb:"A mixed set like the exam: aging with a debit balance, recoveries, NRV after a write-off, maturity dates, classifying costs, both styles of revised depreciation, gains and losses on disposal, intangibles, and asset turnover.",
-  questions:[
-  {t:"mc", topic:"allow", pts:1, q:"When the allowance method of recognizing bad debts expense is used, the entry to recognize that expense",
-   opts:["decreases current assets.","increases net income.","has no effect on current assets.","decreases the amount customers owe."], a:0,
-   exp:`<p>Dr Bad Debt Expense, Cr Allowance for Doubtful Accounts. The allowance is a contra-asset, so crediting it <b>lowers net A/R and current assets</b>. The expense lowers net income. Customers still legally owe the full amount, so A/R itself doesn't change (Quiz 9.2 Q1).</p>`},
-
-  {t:"mc", topic:"ar", pts:1, q:"Which of the following is an example of an \"other\" (nontrade) receivable?",
-   opts:["Loans made to company officers","Amounts owed by customers on account","Written promises received from customers","Credit card sales made to customers"], a:0,
-   exp:`<p>Slide 2 has three types: <b>accounts receivable</b> (customers on account, usually 30–60 days), <b>notes receivable</b> (written promises, with interest), and <b>other receivables</b>. Other receivables are nontrade items such as interest, loans to officers, advances to employees, and income taxes refundable.</p>`},
-
-  {t:"mc", topic:"est", pts:1, q:"Under the percentage-of-sales basis, the adjusting entry to record bad debts",
-   opts:["disregards the existing balance in the allowance.","brings the allowance to a target ending balance.","is based on an aging schedule of customer balances.","emphasizes balance sheet relationships."], a:0,
-   exp:`<p>Percentage of sales has an <b>income statement</b> focus, matching expense to sales. You compute the expense directly and <b>ignore</b> whatever is already in the allowance (slide 35).</p><p>The other three options describe <b>percentage of receivables / aging</b>, which has a balance sheet focus and targets an ending allowance balance.</p>`},
-
-  {t:"je", topic:"est", pts:2, accts:"ch9", q:`<div class="facts">Bronx Company uses the aging method and estimates that $11,400 of receivables will be uncollectible. Before adjustment, Allowance for Doubtful Accounts has a <b>$3,600 credit</b> balance.</div>Prepare the adjusting entry.`,
-   entries:[[["Bad Debt Expense",7800],["Allowance for Doubtful Accounts",-7800]]],
-   exp:`<div class="calc">Target ending allowance   11,400 credit
-Existing balance          (3,600) credit
-Adjustment                 7,800</div><p>Aging gives the <b>required ending balance</b>, so the entry only covers the gap. This is the Quiz 9.2 Q3 setup (8,000 − 5,000 = 3,000) and slide 38 (2,228 − 528 = 1,700).</p>`},
-
-  {t:"num", topic:"est", pts:2, prefix:"$", q:`Same facts as the previous question (aging estimate of $11,400), except the allowance has a <b>$900 debit</b> balance before adjustment. What is the amount of the adjusting entry?`,
-   a:12300,
-   exp:`<div class="calc">Target ending allowance  11,400 credit
-Existing DEBIT balance  +   900
-Adjustment              12,300</div><p>A debit balance means the allowance is below zero, so you add it back. After the entry: −900 + 12,300 = 11,400 credit ✔. This "debit balance trap" is a favorite exam twist.</p>`},
-
-  {t:"je", topic:"wo", pts:2, accts:"ch9", labels:["Oct. 5 — Entry 1","Oct. 5 — Entry 2"], q:`<div class="facts">Last March, Halvorsen Co. wrote off R. Fenwick's $1,350 balance as uncollectible (allowance method). On October 5, Fenwick pays the entire $1,350 that had been written off.</div>Record the appropriate entries (2 JEs).`,
-   entries:[[["Accounts Receivable",1350],["Allowance for Doubtful Accounts",-1350]],[["Cash",1350],["Accounts Receivable",-1350]]],
-   exp:`<p><b>Entry 1</b> reverses the write-off. It reinstates the receivable so the customer's record shows they paid: Dr A/R, Cr Allowance.</p><p><b>Entry 2</b> records the cash collection in the normal way: Dr Cash, Cr A/R.</p><p>Neither entry touches Bad Debt Expense. This is the same as R. A. Ware (slide 31) and Smith Co. (Quiz 9.2 Q6).</p>`},
-
-  {t:"num", topic:"wo", pts:2, prefix:"$", q:`<div class="facts">After year-end adjustments, Corwin Co. has Accounts Receivable of $210,000 and Allowance for Doubtful Accounts of $14,000. The company then writes off a $2,500 account as uncollectible.</div>What is the cash (net) realizable value of receivables <b>after</b> the write-off?`,
-   a:196000,
-   exp:`<div class="calc">Before: 210,000 − 14,000 = 196,000
-After:  207,500 − 11,500 = 196,000</div><p>A write-off reduces A/R and the Allowance by the same amount, so <b>net realizable value doesn't change</b>. If you answered 193,500, you subtracted the write-off a second time.</p>`},
-
-  {t:"mc", topic:"nrdates", pts:1, q:"A $5,000, 120-day note dated June 18 matures on",
-   opts:["October 14","October 15","October 16","October 18"], a:2,
-   exp:`<div class="calc">June (30 − 18)  12   running total  12
-July            31   running total  43
-August          31   running total  74
-September       30   running total 104
-October         16 → 120 ✔   Maturity: October 16</div><p>Watch the month lengths: July and August both have 31 days, and September has 30. Omit the issue date and include the due date.</p>`},
-
-  {t:"num", topic:"nrdates", pts:2, prefix:"$", q:`The $5,000, 120-day note dated June 18 carries an interest rate of 9%. How much interest will be due at maturity? (Use a 360-day year.)`,
-   a:150,
-   exp:`<div class="calc">5,000 × 9% × 120/360 = 150</div><p>At maturity, the maker pays 5,000 + 150 = 5,150.</p>`},
-
-  {t:"cls", topic:"cost", ptsEach:1,
-   q:"Indicate whether each of the following expenditures should be classified as Land (L), Land Improvements (LI), Buildings (B), Equipment (E), or none of these (X).",
-   choices:[["L","Land"],["LI","Land Improvements"],["B","Buildings"],["E","Equipment"],["X","None of these"]],
-   items:[["Sales tax paid on a new machine","E"],["Landscaping and underground sprinklers","LI"],["Architect's fees for a new office building","B"],["Annual insurance premium on a delivery truck","X"],["Cost of razing an old building on newly purchased land","L"],["Freight charges to ship new equipment","E"],["Interest on a building construction loan (during construction)","B"]],
-   exp:`<ul><li><b>Sales tax on machine → E</b>: part of the cost to acquire equipment.</li><li><b>Landscaping and sprinklers → LI</b>: limited-life improvements to land.</li><li><b>Architect's fees → B</b>: a construction cost (slide 9).</li><li><b>Annual truck insurance → X</b>: an operating cost, so expense it (Drummond, slide 16).</li><li><b>Razing an old building → L</b>: gets the land ready for use.</li><li><b>Freight on equipment → E</b>: needed to get the asset in place.</li><li><b>Construction loan interest → B</b>: Quiz 10.1 Q6.</li></ul><p>Test: is it needed to get <i>this</i> asset ready for its intended use? If yes, capitalize it to that asset. If it's a recurring cost of running the business, it's X.</p>`},
-
-  {t:"mc", topic:"cost", pts:1, q:"Garner Freight replaces the engine in one of its delivery trucks, which increases the truck's useful life by three years. The cost should be debited to",
-   opts:["Equipment","Maintenance and Repair Expense","Prepaid Expenses","Loss on Disposal of Plant Assets"], a:0,
-   exp:`<p>Slide 13: <b>additions and improvements</b> increase operating efficiency, productive capacity, or useful life. They're <b>capital expenditures</b>, so you debit the plant asset (Equipment).</p><p><b>Ordinary repairs</b> only maintain the asset. They're revenue expenditures, debited to Maintenance and Repair Expense.</p>`},
-
-  {t:"num", topic:"rev", pts:2, prefix:"$", q:`<div class="facts">Benton Company bought machinery on January 1, 2019 at a cost of $360,000. The machinery had an estimated life of 12 years and a salvage value of $24,000. In January 2026, Benton estimates that the machinery will have a life of only <b>4 more years</b> and a $16,000 salvage value. Benton uses straight-line depreciation.</div>Compute the revised annual depreciation for 2026.`,
-   a:37000,
-   exp:`<div class="calc">Old annual depreciation = (360,000 − 24,000) ÷ 12 = 28,000
-Years used (1/1/19 – 12/31/25) = 7
-Accumulated depreciation = 28,000 × 7 = 196,000
-Book value 1/1/26 = 360,000 − 196,000 = 164,000
-New depreciable base = 164,000 − 16,000 = 148,000
-Revised depreciation = 148,000 ÷ 4 = 37,000</div><p>Here the problem gives the <b>remaining</b> life directly ("4 more years"), so divide by 4. This follows Arvil on Quiz 10.2 Q5.</p>`},
-
-  {t:"num", topic:"rev", pts:2, prefix:"$", q:`<div class="facts">Castillo Co. purchased equipment for $250,000, estimated to have a useful life of 8 years and a salvage value of $10,000. Depreciation has been recorded for 3 years on a straight-line basis. At the beginning of year 4, it is determined that the <b>total estimated life</b> should be 10 years, with a salvage value of $6,000 at the end of that time.</div>Calculate depreciation expense for year 4.`,
-   a:22000,
-   exp:`<div class="calc">Old annual depreciation = (250,000 − 10,000) ÷ 8 = 30,000
-Accumulated (3 years)   = 90,000
-Book value              = 250,000 − 90,000 = 160,000
-New depreciable base    = 160,000 − 6,000 = 154,000
-Remaining life          = 10 total − 3 used = 7 years
-Revised depreciation    = 154,000 ÷ 7 = 22,000</div><p>The wording matters. "Total estimated life should be 10 years" means 10 <b>in total</b>, so remaining = 10 − 3 = 7. Check: 3 used + 7 left = 10 ✔. Dividing by 10 (the new total) or by 8 (the original life) is the classic mistake. This is the Arcadia setup from slides 33–35.</p>`},
-
-  {t:"mc", topic:"rev", pts:1, q:"When a company revises the useful life of a plant asset, the journal entry to correct prior years' depreciation is",
-   opts:["none; it is a change in estimate.","a debit to Accumulated Depreciation.","a debit to Retained Earnings.","a credit to Depreciation Expense."], a:0,
-   exp:`<p>Slide 32–33: a revision is a <b>change in estimate</b>, not an error. It affects only the current and future periods. There's <b>no</b> entry to change prior years. Your slide note says "don't go back and change, only change for the future."</p>`},
-
-  {t:"je", topic:"disp", pts:2, accts:"ch10", q:`<div class="facts">Overton Trucking has an old truck that cost $42,000, and it has accumulated depreciation of $27,500 on this truck. Overton decides to sell the truck for $16,000 cash.</div>What entry would Overton make to record the sale?`,
-   entries:[[["Cash",16000],["Accumulated Depreciation—Equipment",27500],["Equipment",-42000],["Gain on Disposal of Plant Assets",-1500]]],
-   exp:`<div class="calc">Book value = 42,000 − 27,500 = 14,500
-Proceeds   = 16,000
-Gain       = 16,000 − 14,500 = 1,500</div><p>Proceeds are <b>above</b> book value, so there's a <b>gain</b>, which is a credit. Debits 16,000 + 27,500 = 43,500, and credits 42,000 + 1,500 = 43,500 ✔. This is the Overland "Do It! 3" format.</p>`},
-
-  {t:"je", topic:"disp", pts:2, accts:"ch10", q:`<div class="facts">Sunridge Company discards delivery equipment that cost $26,000 and has accumulated depreciation of $21,000. No cash is received.</div>Prepare the journal entry.`,
-   entries:[[["Accumulated Depreciation—Equipment",21000],["Loss on Disposal of Plant Assets",5000],["Equipment",-26000]]],
-   exp:`<div class="calc">Book value = 26,000 − 21,000 = 5,000 → nothing received → Loss 5,000</div><p>When an asset that isn't fully depreciated is retired, the remaining book value becomes a loss. This is Sunset Company on slide 39.</p>`},
-
-  {t:"mc", topic:"disp", pts:1, q:"A loss on disposal of plant assets is reported in the",
-   opts:["\"Other expenses and losses\" section of the income statement.","selling and operating expenses section of the income statement.","property, plant, and equipment section of the balance sheet.","cost of goods sold section of the income statement."], a:0,
-   exp:`<p>Slide 39: companies report a loss on disposal in the <b>"Other expenses and losses"</b> section of the income statement. A gain would go under "Other revenues and gains."</p>`},
-
-  {t:"num", topic:"ddb", pts:2, prefix:"$", q:`<div class="facts">Lyle Company bought equipment on <b>July 1, 2026</b> at a total cost of $90,000. The equipment has an estimated useful life of 5 years and a salvage value of $10,000. Lyle uses the double-declining-balance method.</div>Compute depreciation for <b>2027</b>.`,
-   a:28800,
-   exp:`<div class="calc">DDB rate = 2 × 1/5 = 40%
-2026: 90,000 × 40% × 6/12 = 18,000   → Book value 72,000
-2027: 72,000 × 40% × 12/12 = 28,800</div><p>Use a partial year only in the first year. In 2027, use the full rate on the book value after 2026. Salvage isn't used in the calculation.</p>`},
-
-  {t:"je", topic:"intang", pts:2, accts:"ch10", q:`<div class="facts">On July 1, Fulton Labs purchases a patent at a cost of $96,000. Fulton estimates the useful life of the patent to be 8 years.</div>Prepare the journal entry to record the first six months of amortization expense on December 31.`,
-   entries:[[["Amortization Expense",6000],["Patents",-6000]]],
-   exp:`<div class="calc">Annual = 96,000 ÷ 8 = 12,000
-Six months = 12,000 ÷ 2 = 6,000</div><p>Credit <b>Patents</b> directly, with no contra account (National Labs, slide 53: 7,500 ÷ 2 = 3,750).</p>`},
-
-  {t:"mc", topic:"intang", pts:1, q:"The cost of a purchased patent should be amortized over",
-   opts:["the shorter of its legal life or useful life.","the longer of its 20-year legal life or its useful life.","the life of the inventor plus 70 years.","an indefinite period, so it is never amortized."], a:0,
-   exp:`<p>Slide 52 (marked "question on exam"): capitalize the cost of purchasing a patent and amortize it over its 20-year legal life <b>or</b> its useful life, <b>whichever is shorter</b>. Life plus 70 years is the rule for copyrights. Trademarks and goodwill are the ones that aren't amortized.</p>`},
-
-  {t:"mc", topic:"intang", pts:1, q:"Trademarks and trade names",
-   opts:["are not amortized, since their life is indefinite.","are amortized over a 20-year legal life, like patents.","are amortized over the creator's life plus 70 years.","are expensed as incurred, the same as R&D costs."], a:0,
-   exp:`<p>Slide 55: trademarks get legal protection for an indefinite number of 10-year renewal periods. Acquisition costs are <b>capitalized</b>, and there's <b>no amortization</b>, because the life is indefinite.</p>`},
-
-  {t:"mc", topic:"pres", pts:1, q:"On the balance sheet, intangible assets are usually",
-   opts:["shown separately from property, plant, and equipment.","combined with plant assets under property, plant, and equipment.","netted against accumulated depreciation on plant assets.","reported with current assets such as cash and receivables."], a:0,
-   exp:`<p>Slide 61: plant assets and natural resources are usually combined under "Property, plant, and equipment." Intangible assets are shown <b>separately</b>, as in the Artex balance sheet on slide 62.</p>`},
-
-  {t:"num", topic:"pres", pts:2, dec:2, suffix:"times", q:`<div class="facts">Paxton Company reported net income of $210,000 and net sales of $552,500 for 20X5. It had total assets of $610,000 on January 1, 20X5, and total assets of $690,000 on December 31, 20X5.</div>Determine Paxton's asset turnover for 20X5 (round to two decimals).`,
-   a:0.85, tol:0.006,
-   exp:`<div class="calc">Average total assets = (610,000 + 690,000) ÷ 2 = 650,000
-Asset turnover       = 552,500 ÷ 650,000 = 0.85 times</div><p><b>Net income is a distractor.</b> Asset turnover uses <b>net sales</b>. This matches the Paramour "Do It! 5," which your slide marks for the exam.</p>`}
-  ]},
-{ id:"q4", title:"Practice Quiz 4", sub:"Actual quiz questions (9.1–10.2)",
-  blurb:"Every question from Quizzes 9.1, 9.2, 9.3, 10.1, and 10.2, with the original wording and numbers, in case the exam reuses them exactly.",
-  questions:[
-  /* ---------- Quiz 9.1 ---------- */
-  {t:"mc", src:"Quiz 9.1 Q1", topic:"allow", pts:2, q:"Allowance for Doubtful Accounts is presented as a (2pts):",
-   opts:["addition to Accounts Receivable on the balance sheet.","operating expense on the income statement.","contra asset on the balance sheet.","deduction from Sales on the income statement."], a:2,
-   exp:`<p>The allowance is a <b>contra-asset</b>. It has a credit balance and is subtracted from A/R, so receivables show at cash (net) realizable value. Bad Debt Expense is the income-statement account. Sales Returns and Allowances and Sales Discounts are the deductions from sales.</p>`},
-  {t:"je", src:"Quiz 9.1 Q2", topic:"ar", pts:2, accts:"ch9", q:`Record the following transactions for Glenn Company (just do the journal entries for Sales Revenue and Accounts Receivable; do not do journal entries for inventory and COGS):<div class="facts">On March 12, Glenn Co. sold merchandise on account to Anderson Company for $1,000; terms 2/10, n/30. (2pts)</div>`,
-   entries:[[["Accounts Receivable",1000],["Sales Revenue",-1000]]],
-   exp:`<p>A sale on account: Dr A/R, Cr Sales Revenue. The terms only matter if Anderson pays within 10 days.</p>`},
-  {t:"je", src:"Quiz 9.1 Q3", topic:"ar", pts:3, accts:"ch9", q:`<div class="facts">On March 16, Glenn Co. granted Anderson Co. a sales allowance and reduced the cost of the merchandise by $100 because some of the goods were slightly damaged. (3pts)</div>`,
-   entries:[[["Sales Returns and Allowances",100],["Accounts Receivable",-100]]],
-   exp:`<p>An allowance reduces what the customer owes: Dr Sales Returns and Allowances (contra-revenue), Cr A/R. Anderson now owes $900.</p>`},
-  {t:"je", src:"Quiz 9.1 Q4", topic:"ar", pts:3, accts:"ch9", q:`<div class="facts">On March 22, Anderson Co. paid the account in full. (3pts)</div>`,
-   entries:[[["Cash",882],["Sales Discounts",18],["Accounts Receivable",-900]]],
-   exp:`<div class="calc">Balance = 1,000 − 100 = 900
-Discount = 900 × 2% = 18 (March 22 is within 10 days of March 12)
-Cash = 900 − 18 = 882</div><p>The key's note: Sales Discounts = $900 A/R × 2.0% = $18. Take the discount on the balance <b>after</b> the allowance.</p>`},
-
-  /* ---------- Quiz 9.2 ---------- */
-  {t:"mc", src:"Quiz 9.2 Q1", topic:"allow", pts:1, q:"When the allowance method of recognizing bad debts expense is used, the entry to recognize that expense",
-   opts:["decreases the amount customers owe the company.","increases net income.","decreases current assets.","has no effect on current assets."], a:2,
-   exp:`<p>Dr Bad Debt Expense, Cr Allowance. Crediting the contra-asset lowers net A/R, so <b>current assets decrease</b>. Net income goes down, not up. Customers still owe the full amount, so A/R itself is unchanged.</p>`},
-  {t:"mc", src:"Quiz 9.2 Q2", topic:"allow", pts:1, q:"Which of the following methods and bases of accounting for uncollectible accounts receivable is inconsistent with the proper application of expense recognition?",
-   opts:["Percentage of sales basis.","Direct write-off method.","Aging of receivables allowance method.","Percentage of receivables basis."], a:1,
-   exp:`<p>The key's note: you want to set up an Allowance for Doubtful Accounts first and then write off the A/R, because that better matches revenues and expenses. <b>Direct write-off</b> records the expense only when an account goes bad, which is often a later period than the sale. There's no matching, so it isn't GAAP.</p>`},
-  {t:"je", src:"Quiz 9.2 Q3", topic:"est", pts:2, accts:"ch9", q:`<div class="facts">Bronx Company's Allowance for Doubtful Accounts has a <b>$5,000 credit balance</b> before adjustment.</div>If Bronx uses the aging method and estimates that $8,000 of receivables will be uncollectible, prepare the adjusting entry.`,
-   entries:[[["Bad Debt Expense",3000],["Allowance for Doubtful Accounts",-3000]]],
-   exp:`<div class="calc">Target allowance 8,000 − existing credit balance 5,000 = 3,000</div><p>Aging gives the <b>ending balance</b> the allowance needs, so you record only the difference. The key: ($8,000 − $5,000 All for DA).</p><p class="note">The Bronx facts block isn't in your screenshots. The $5,000 credit balance comes from the answer key.</p>`},
-  {t:"je", src:"Quiz 9.2 Q4", topic:"est", pts:2, accts:"ch9", q:`<div class="facts">Bronx Company had credit sales of $930,000 and $30,000 of sales returns and allowances (net credit sales of $900,000).</div>If Bronx estimates uncollectibles at 2% of net credit sales, prepare the appropriate adjusting entry.`,
-   entries:[[["Bad Debt Expense",18000],["Allowance for Doubtful Accounts",-18000]]],
-   exp:`<div class="calc">Net credit sales = 930,000 − 30,000 = 900,000
-900,000 × 2% = 18,000</div><p>Under percentage of sales, the calculation <b>is the expense</b>. Ignore the $5,000 already in the allowance.</p><p class="note">Rebuilt from your worked answer (930,000 − 30,000 = 900,000). Check the original wording for what the $30,000 was.</p>`},
-  {t:"je", src:"Quiz 9.2 Q5", topic:"wo", pts:2, accts:"ch9", q:`Assume that on September 17, 2027 the specific account of Smith Co. with a balance of $1,200 is deemed uncollectible. Record the write-off.`,
-   entries:[[["Allowance for Doubtful Accounts",1200],["Accounts Receivable",-1200]]],
-   exp:`<p>Allowance method write-off: Dr Allowance, Cr A/R. There's no new expense, and net realizable value doesn't change.</p>`},
-  {t:"je", src:"Quiz 9.2 Q6", topic:"wo", pts:2, accts:"ch9", labels:["Oct. 5 — Entry 1","Oct. 5 — Entry 2"], q:`Assume that on October 5, 2027, Smith Co. pays their entire balance, previously written off in the prior journal entry (Q5). Record the appropriate entries (2 JE's).`,
-   entries:[[["Accounts Receivable",1200],["Allowance for Doubtful Accounts",-1200]],[["Cash",1200],["Accounts Receivable",-1200]]],
-   exp:`<p>From the key: (1) <b>reestablish</b> the A/R that was previously written off (Dr A/R, Cr Allowance), then (2) <b>record the cash received</b> and reduce the A/R balance for the customer (Dr Cash, Cr A/R).</p>`},
-
-  /* ---------- Quiz 9.3 ---------- */
-  {t:"mc", src:"Quiz 9.3 Q1", topic:"dispose", pts:1, q:"When customers make purchases with a national credit card, the retailer (1pt)",
-   opts:["receives cash equal to the full price of the merchandise sold from the credit card company.","absorbs any losses from uncollectible accounts.","is responsible for maintaining customer accounts.","is not involved in the collection process."], a:3,
-   exp:`<p>The card issuer maintains the accounts, collects, and absorbs the losses. The retailer receives cash <b>minus a fee</b>, not the full price. So the retailer is <b>not involved in the collection process</b>.</p>`},
-  {t:"je", src:"Quiz 9.3 Q2", topic:"dispose", pts:1, accts:"ch9", q:`Gwinn Cycle sells $300,000 of accounts receivable to RT, Inc. for cash less a 3% service charge. Record the sale. (1pt)`,
-   entries:[[["Cash",291000],["Service Charge Expense",9000],["Accounts Receivable",-300000]]],
-   exp:`<div class="calc">Service charge = 300,000 × 3.0% = 9,000
-Cash = 300,000 − 9,000 = 291,000</div>`},
-  {t:"je", src:"Quiz 9.3 Q3", topic:"dispose", pts:2, accts:"ch9", q:`Gwinn Cycle recognized MasterCard credit card sales totaling $4,000. A 2% service fee is charged by MasterCard. Record the sale on the books of Gwinn Cycle. (assume MasterCard paid Gwinn Cycle in cash) (2pts)`,
-   entries:[[["Cash",3920],["Service Charge Expense",80],["Sales Revenue",-4000]]],
-   exp:`<div class="calc">Service Charge Expense = 4,000 × 2.0% = 80
-Cash = 4,000 − 80 = 3,920</div><p>Credit card sales are recorded like cash sales. Revenue is the full $4,000.</p>`},
-  {t:"je", src:"Quiz 9.3 Q4", topic:"nrentries", pts:1, accts:"ch9", q:`<div class="facts">Mar. 1 — Lourenco Company received a 8%, 9-month $40,000 note dated March 1 from a customer whose account balance was in default. (1pt)</div>`,
-   entries:[[["Notes Receivable",40000],["Accounts Receivable",-40000]]],
-   exp:`<p>The note replaces the overdue account: Dr Notes Receivable, Cr Accounts Receivable.</p>`},
-  {t:"je", src:"Quiz 9.3 Q5", topic:"nrentries", pts:2, accts:"ch9", q:`<div class="facts">Dec. 1 — The note is honored (i.e. paid) and no interest had been accrued (<u>calculate interest on a monthly basis, not on a daily basis</u>). (2pts)</div>`,
-   entries:[[["Cash",42400],["Notes Receivable",-40000],["Interest Revenue",-2400]]],
-   exp:`<div class="calc">Interest Revenue = $40,000 × .08 × 9/12 = 2,400
-Cash = 40,000 + 2,400 = 42,400</div>`},
-  {t:"je", src:"Quiz 9.3 Q6", topic:"nrentries", pts:2, accts:"ch9", q:`<div class="facts">Dec. 1 — Assume instead that the note is dishonored by the customer and <u>there is hope of future collection</u> (include the interest revenue). (2pts)</div>`,
-   entries:[[["Accounts Receivable",42400],["Notes Receivable",-40000],["Interest Revenue",-2400]]],
-   exp:`<p>Collection is still expected, so the full amount owed (face + interest) moves back to Accounts Receivable. The interest is $40,000 × .08 × 9/12 = $2,400.</p>`},
-  {t:"je", src:"Quiz 9.3 Q7", topic:"nrentries", pts:1, accts:"ch9", q:`<div class="facts">Dec. 1 — Assume instead that the note is dishonored and there is <u>no hope of future collection</u>. (1pt)</div>`,
-   entries:[[["Allowance for Doubtful Accounts",40000],["Notes Receivable",-40000]]],
-   exp:`<p>Write the note off against the allowance. From the key: <b>do not record the interest revenue</b>, because it will not be collected.</p>`},
-
-  /* ---------- Quiz 10.1 ---------- */
-  {t:"mc", src:"Quiz 10.1 Q2", topic:"cost", pts:2, q:"Randall Company bought real estate, on which there was an old office building, for $600,000. It paid $50,000 in cash as a down payment and signed an 7.0% mortgage for the remainder. It immediately had the old building razed at a net cost of $40,000. Attorneys were paid $7,000 in connection with the land purchase and an additional $6,000 in connection with permits and zoning variances necessary for Randall's new office building. $35,000 was paid for excavation for the basement of the new building, $1,800,000 was paid for construction of the new building, and $70,000 was paid for a parking lot and necessary walkways and driveways. For how much should the new office building be recorded? (2pts)",
-   opts:["$2,558,000.","$1,958,000.","$1,911,000.","$1,841,000."], a:3,
-   exp:`<div class="calc">Permits/Zoning           6,000
-Excavation              35,000
-Building Construction 1,800,000
-Building              1,841,000</div><p>Recap from the key: Land 647,000 · Building 1,841,000 · Land Improvements 70,000 · Total 2,558,000. The old building is torn down, so its cost isn't a separate PP&amp;E item, and the 7% mortgage doesn't change any cost.</p>`},
-  {t:"mc", src:"Quiz 10.1 Q3", topic:"cost", pts:2, q:"Using the same Randall Company facts: For how much should the land be recorded? (2 pts)",
-   opts:["$647,000.","$600,000.","$640,000.","$606,000."], a:0,
-   exp:`<div class="calc">Purchase price  600,000  (demolishing the existing building)
-Demolition cost  40,000  (do not include the building as a separate PP&E item; it will be demolished)
-Attorney fees     7,000  (fees relate to the land purchase)
-Land            647,000</div>`},
-  {t:"cls", src:"Quiz 10.1 Q4–Q9", topic:"cost", ptsEach:1,
-   q:"Indicate whether each of the following expenditures should be classified as:",
-   choices:[["L","Land"],["LI","Land Improvements"],["B","Buildings"],["E","Equipment"],["X","None of these"]],
-   items:[["Electricity used by a machine","X"],["Excavation costs for a new basement","B"],["Interest on building construction loan","B"],["Cost to install a machine","E"],["Fences","LI"],["Unpaid (past) property taxes assumed","L"]],
-   exp:`<ul><li><b>Electricity used by a machine → X</b>: an operating cost, not needed to get the machine ready for use (key's note).</li><li><b>Excavation for a new basement → B</b></li><li><b>Interest on a building construction loan → B</b></li><li><b>Cost to install a machine → E</b></li><li><b>Fences → LI</b></li><li><b>Unpaid (past) property taxes assumed → L</b></li></ul><p class="note">Quiz 10.1 Q1 wasn't in your screenshots, so it isn't included.</p>`},
-
-  /* ---------- Quiz 10.2 ---------- */
-  {t:"nums", src:"Quiz 10.2 Q1", topic:"sl", pts:2, q:`<div class="facts">Equipment purchased at the start of 2026: total purchase cost $400,000, salvage value $40,000, useful life 5 years, estimated total activity 800,000 units (150,000 units used in 2026 and 100,000 in 2027).</div>Compute annual depreciation expense for 2026 and 2027.<br><b>1. Straight-Line (2pts):</b>`,
-   parts:[["2026",72000],["2027",72000]],
-   exp:`<div class="calc">Total Purchase Cost   400,000
-Salvage Value         (40,000)
-Depreciable Value     360,000
-Depr / yr             20%  (5 years)
-Depreciation / year    72,000</div><p class="note">The problem's facts block isn't in your screenshots. These facts come from the answer key tables.</p>`},
-  {t:"nums", src:"Quiz 10.2 Q2", topic:"ddb", pts:2, q:`Same equipment. <b>2. Double-Declining-Balance (2pts):</b>`,
-   parts:[["2026",160000],["2027",96000]],
-   exp:`<div class="calc">Depr / yr 40% (2x Straight-line)
-             Rate  Beg Book Value  Depr Exp  End Book Value
-Depr Year 1  40%       400,000     160,000      240,000
-Depr Year 2  40%       240,000      96,000      144,000</div><p>The rate is applied to <b>book value</b>, starting from the full 400,000 cost with no salvage subtracted.</p>`},
-  {t:"nums", src:"Quiz 10.2 Q3", topic:"sl", pts:2, q:`Same equipment. <b>3. Units-of-Activity (2pts):</b>`,
-   parts:[["2026",67500],["2027",45000]],
-   exp:`<div class="calc">Depreciable Value 360,000 ÷ 800,000 units = 0.45 / unit
-Depr Year 1  0.45 × 150,000 = 67,500
-Depr Year 2  0.45 × 100,000 = 45,000</div>`},
-  {t:"je", src:"Quiz 10.2 Q4", topic:"cost", pts:1, accts:"ch10", q:`Mellies Company purchased land and an office building on March 1 for a combined cash price of $1,800,000. The land had a cost of $1,000,000 and the building had a book value of $900,000 on the <u>seller's books</u>.<br><br>The land and building had fair values of $1,100,000 and $700,000, respectively on March 1 (date of purchase). Mellies made the following incorrect entry at acquisition (2pts):<div class="facts" style="font-family:var(--mono);font-size:.85rem;white-space:pre">Land                          1,000,000
-Buildings                     1,500,000
-   Gain on Purchase                       100,000
-   Accumulated Depreciation – Buildings   600,000
-   Cash                                 1,800,000</div><b>Prepare the correct entry for the acquisition that Mellies should have recorded. (1pt)</b>`,
-   entries:[[["Land",1100000],["Buildings",700000],["Cash",-1800000]]],
-   exp:`<p>From the key: <b>always record purchases of assets at historical cost</b> (i.e., purchase price) on the date of acquisition. The seller's cost and book value don't matter. There's no gain on a purchase, and no accumulated depreciation carries over.</p>`},
-  {t:"num", src:"Quiz 10.2 Q5", topic:"rev", pts:2, prefix:"$", q:`Arvil Company bought machinery on January 1, 2020 at a cost of $500,000. The machinery had an estimated life of 10 years and salvage value of $30,000. In January 2027, Arvil estimates that the machinery will have a life of only 5 more years and a $20,000 salvage value. Arvil uses straight-line depreciation. Compute the revised annual depreciation for 2027.`,
-   a:30200,
-   exp:`<div class="calc">Prior Depr                                New Depr
-Cost             500,000                  Book Value 1/1/27   171,000
-Salvage Value    (30,000)                 New Salvage Value   (20,000)
-Depr Value       470,000                  Depr Value          151,000
-Useful Life (yrs)     10                  Useful Life (yrs)         5
-Depr per Year     47,000 (470,000/10)     Depr per Year        30,200
-# of Years Used        7 (1/1/20–12/31/26)                (151,000 / 5yrs)
-Accumulated Depr 329,000 (47,000 × 7)
-Book Value 12/31/26 171,000 (500,000 − 329,000)</div><p>"5 more years" is the <b>remaining</b> life, so divide by 5.</p>`},
-  {t:"nums", src:"Quiz 10.2 Q6", topic:"ddb", pts:1, q:`Braden Company bought equipment on <u>July 1, 2026</u> at a total cost of $300,000. The equipment has an estimated useful life of 4 years and salvage value of $50,000. Braden uses the double-declining-balance method of depreciation. Compute depreciation for 2026 and 2027.`,
-   parts:[["2026",75000],["2027",112500]],
-   exp:`<div class="calc">                       2026 Depr            2027 Depr
-Beg Book Value          300,000              225,000
-Depr Rate (25% × 2)       50.0%                50.0%  Double the straight-line rate
-Time Period                 50% 6mo/12mo        100%  (12 months)
-Depr Exp                 75,000              112,500
-Ending Book Value       225,000 (300K−75K)   112,500 (225K−112.5K)</div><p>This was the one missed on the actual quiz (87,500 / 106,250). The fix: multiply by <b>book value</b> (300,000, not 300,000 − 50,000), prorate only the first year (6/12), and use a full year on 225,000 in 2027.</p>`}
-  ]}
+/* ============================ CHAPTER 1 ============================ */
+{ id: "1.1", ch: 1, title: "Accounting in Action", questions: [
+  { q: "Accountants refer to an economic event as a",
+    opts: ["purchase.", "change in ownership.", "sale.", "transaction."], c: 3,
+    why: "Any economic event that is recorded in the accounting system is called a transaction." },
+  { q: "The accounting process is correctly sequenced as",
+    opts: ["identification, communication, recording.", "communication, recording, identification.", "recording, communication, identification.", "identification, recording, communication."], c: 3,
+    why: "First identify the economic events, then record them, then communicate the results in financial statements." },
+  { q: "Which of the following would <b>not</b> be considered internal users of accounting data for a company?",
+    opts: ["Salesmen of the company.", "The controller of a company.", "The president of a company.", "Creditors of a company."], c: 3,
+    why: "Internal users manage the business (officers, managers, employees). Creditors are outside the company, so they are external users." },
+  { q: "True or false: Transactions that can be measured in dollars and cents are recorded in the financial information system.",
+    opts: ["True", "False"], c: 0,
+    why: "Only events that can be measured in money (the monetary unit assumption) get recorded." },
+  { q: "Bookkeeping differs from accounting in that bookkeeping primarily involves which part of the accounting process?",
+    opts: ["Identification.", "Recording.", "Communication.", "Analysis."], c: 1,
+    why: "Bookkeeping is the recording step only. Accounting covers identifying, recording and communicating." },
+]},
+{ id: "1.2", ch: 1, title: "The Accounting Equation", questions: [
+  { q: "Which ledger account should management examine in order to determine the amounts due from customers?",
+    opts: ["Accounts Payable", "Accounts Receivable", "Supplies", "Service Revenue"], c: 1,
+    why: "Accounts Receivable is what customers owe the company. Accounts Payable is what the company owes." },
+  { q: "If total liabilities increased by $40,000 and owner's equity increased by $16,000 during a period of time, then total assets must change by what amount and direction during that same period?",
+    opts: ["$24,000 increase", "$40,000 increase", "$56,000 increase", "$56,000 decrease"], c: 2,
+    why: "Assets = Liabilities + Owner's Equity, so the change in assets = +$40,000 + $16,000 = <b>$56,000 increase</b>." },
+  { q: "Penny Sales Co. has total assets of $140,000 and total liabilities of $54,000. What is owner's equity?",
+    a: "<b>$86,000</b>", why: "Owner's Equity = Assets − Liabilities = $140,000 − $54,000." },
+  { q: "The Virtual Sun Center has total assets of $252,000 and owner's equity of $100,000. What are total liabilities?",
+    a: "<b>$152,000</b>", why: "Liabilities = Assets − Owner's Equity = $252,000 − $100,000." },
+  { q: "Columbia River Restaurant has total liabilities of $50,000 and owner's equity of $80,000. What are total assets?",
+    a: "<b>$130,000</b>", why: "Assets = Liabilities + Owner's Equity = $50,000 + $80,000." },
+  { q: "Classify each item as an Asset, Liability, or Owner's Equity: Accounts receivable, Accounts payable, Owner's Capital, Utilities expense, Equipment.",
+    a: T(["Item", "Classification"], [["Accounts receivable", "Asset"], ["Accounts payable", "Liability"], ["Owner's Capital", "Owner's equity"], ["Utilities expense", "Owner's equity (expenses reduce equity)"], ["Equipment", "Asset"]]),
+    why: "Expenses are not liabilities. They are decreases in owner's equity, so they classify under owner's equity." },
+]},
+/* ============================ CHAPTER 2 ============================ */
+{ id: "2.1", ch: 2, title: "The Recording Process", intro: "<b>Questions 1–2:</b> Foxes Service Shop started the year with total assets of $320,000 and total liabilities of $240,000. During the year, the business recorded $630,000 in revenues, $450,000 in expenses, and owner drawings of $60,000.", questions: [
+  { q: "The net income reported by Foxes Service Shop for the year was",
+    opts: ["$270,000", "$180,000", "$200,000", "$140,000"], c: 1,
+    why: "Net income = Revenues − Expenses = $630,000 − $450,000 = $180,000. Drawings are not an expense, so they don't affect net income." },
+  { q: "Owner's equity at the end of the year was:",
+    opts: ["$200,000", "$480,000", "$370,000", "$310,000"], c: 0,
+    why: "Beginning equity = $320,000 − $240,000 = $80,000. Ending equity = $80,000 + $180,000 net income − $60,000 drawings = <b>$200,000</b>." },
+  { q: "Mirah Company has the following at December 31: Revenues $340,000; Owner's Capital (1/1) $140,000; Equipment $80,000; Expenses $240,000; Cash $90,000; Owner's Drawings $20,000; Supplies $20,000; Accounts payable $40,000; Accounts receivable $70,000. Mirah's assets on December 31 are",
+    opts: ["$190,000", "$260,000", "$480,000", "$360,000"], c: 1,
+    why: "Assets only: Equipment $80,000 + Cash $90,000 + Supplies $20,000 + Accounts receivable $70,000 = $260,000." },
+  { q: "Which one of the following is <b>not</b> a part of an account?",
+    opts: ["Trial balance", "Title", "Debit side", "Credit side"], c: 0,
+    why: "An account (a T-account) has a title, a debit side and a credit side. A trial balance is a separate list of all accounts." },
+  { q: "Credits",
+    opts: ["increase both assets and liabilities.", "increase assets and decrease liabilities.", "decrease both assets and liabilities.", "decrease assets and increase liabilities."], c: 3,
+    why: "Assets have normal debit balances, so a credit decreases them. Liabilities have normal credit balances, so a credit increases them." },
+]},
+{ id: "2.2", ch: 2, title: "Debits, Credits & Journal Entries", questions: [
+  { q: "True or false: At a minimum, a journal entry requires at least one debit to an account and one credit to an account.",
+    opts: ["True", "False"], c: 0, why: "Double-entry: every entry has at least one debit and one credit, and total debits = total credits." },
+  { q: "For each account, give the effect of a debit, the effect of a credit, and the normal balance: Accounts Receivable, Service Revenue, Owner's Capital, Owner's Drawings, Accounts Payable.",
+    a: T(["Account", "Debit", "Credit", "Normal balance"], [["Accounts Receivable", "+ increase", "− decrease", "Debit"], ["Service Revenue", "− decrease", "+ increase", "Credit"], ["Owner's Capital", "− decrease", "+ increase", "Credit"], ["Owner's Drawings", "+ increase", "− decrease", "Debit"], ["Accounts Payable", "− decrease", "+ increase", "Credit"]]),
+    why: "Assets, drawings and expenses increase with debits. Liabilities, owner's capital and revenues increase with credits." },
+  { q: "Journalize the following transactions for Tanaka Company for June, the company's first month of operations (omit explanations):<br>a) Purchased equipment on account for $9,800<br>b) Billed customers $5,600 for services performed<br>c) Made payment of $2,400 on account for equipment purchased earlier in the month<br>d) Collected $3,900 on customer accounts",
+    a: [J(["a) Equipment", 9800, ""], ["Accounts Payable", "", 9800]), J(["b) Accounts Receivable", 5600, ""], ["Service Revenue", "", 5600]), J(["c) Accounts Payable", 2400, ""], ["Cash", "", 2400]), J(["d) Cash", 3900, ""], ["Accounts Receivable", "", 3900])],
+    why: "\"On account\" means a payable (buying) or a receivable (billing). Paying or collecting later clears that payable or receivable instead of creating new revenue or expense." },
+]},
+/* ============================ CHAPTER 3 ============================ */
+{ id: "3.1", ch: 3, title: "Adjusting the Accounts", questions: [
+  { q: "An accounting time period that is one year in length, but does not begin on January 1, is referred to as",
+    opts: ["a fiscal year.", "an interim period.", "a reporting period.", "the time period assumption."], c: 0,
+    why: "A fiscal year is any 12-month accounting period. A calendar year is the special case that starts January 1." },
+  { q: "The revenue recognition principle dictates that revenue should be recognized in the accounting records",
+    opts: ["when cash is received.", "at the end of the month.", "in the period that income taxes are paid.", "when the performance obligation is satisfied."], c: 3,
+    why: "Revenue is recorded when it is earned (the service is performed), not when cash comes in." },
+  { q: "The expense recognition principle matches",
+    opts: ["creditors with businesses.", "expenses with revenues.", "assets with liabilities.", "customers with businesses."], c: 1,
+    why: "Expenses are recorded in the same period as the revenues they helped earn (\"let expenses follow revenues\")." },
+  { q: "Orange County Shop follows the revenue recognition principle. It services a bicycle on July 31. The customer picks up the bike on August 1 and mails the payment on August 5. Orange County receives the check on August 6. When should Orange County show that the revenue was recognized?",
+    opts: ["August 5", "August 6", "August 1", "July 31"], c: 3,
+    why: "The service was performed on July 31, so the revenue is earned then. Pickup and payment dates don't matter." },
+  { q: "A company spends $20 million dollars for an office building. Over what period should the cost be written off?",
+    opts: ["All in the first year.", "Over the useful life of the building.", "After $20 million in revenue is recognized.", "When the $20 million is expended in cash."], c: 1,
+    why: "Expense recognition: the building helps earn revenue for many years, so its cost is depreciated over its useful life." },
+  { q: "The balance in the supplies account on June 1 was $5,000, supplies purchased during June were $3,000, and the ending supplies on hand at June 30 were $3,500. The amount to be used for the appropriate adjusting entry is",
+    opts: ["$4,000", "$11,500", "$6,500", "$4,500"], c: 3, tag: "adj",
+    why: "Supplies used = $5,000 + $3,000 − $3,500 = $4,500. Entry: Dr Supplies Expense $4,500, Cr Supplies $4,500." },
+  { q: "Accumulated Depreciation is",
+    opts: ["an owner's equity account.", "a contra asset account.", "a liability account.", "an expense account."], c: 1,
+    why: "It reduces the related asset on the balance sheet, so it's a contra asset with a normal credit balance." },
+  { q: "The balance in the Prepaid Rent account before adjustment at the end of the year is $24,000, which represents three months' rent paid on December 1. The adjusting entry required on December 31 is to",
+    opts: ["debit Rent Expense, $16,000; credit Prepaid Rent, $16,000.", "debit Prepaid Rent, $8,000; credit Rent Expense, $8,000.", "debit Rent Expense, $8,000; credit Prepaid Rent, $8,000.", "debit Prepaid Rent, $16,000; credit Rent Expense, $16,000."], c: 2, tag: "adj",
+    why: "$24,000 ÷ 3 months = $8,000 per month. One month (December) has been used up." },
+  { q: "Grand Slam Company purchased equipment for $9,600 in January. The company expects to use the equipment for 4 years with no salvage value. Monthly depreciation expense on the asset is",
+    opts: ["$2,400", "$200", "$9,600", "$0"], c: 1, tag: "adj",
+    why: "$9,600 ÷ 48 months (4 years × 12) = $200 per month." },
+  { q: "Failure to prepare an adjusting entry at the end of the period to record an accrued expense (e.g., salaries and wages) would cause",
+    opts: ["an understatement of expenses and an understatement of liabilities.", "net income to be understated.", "an understatement of assets and an overstatement of liabilities.", "an overstatement of expenses and an overstatement of liabilities."], c: 0, tag: "adj",
+    why: "The missing entry is Dr Salaries and Wages Expense, Cr Salaries and Wages Payable. Without it, both the expense and the liability are too low (and net income is too high)." },
+]},
+{ id: "3.2", ch: 3, title: "Adjusting Entries (Kidman Company)",
+  intro: "Kidman Company prepares monthly financial statements. Selected September 30 trial balance amounts <i>before</i> September adjustments: Accounts Receivable $0; Supplies $3,200; Prepaid Insurance $4,200; Equipment $16,200; Accumulated Depreciation—Equipment $1,000; Unearned Rent Revenue $1,200.<br>Additional information:<br>1. A physical count of supplies revealed $1,400 on hand on September 30.<br>2. A two-year insurance policy was purchased on June 1 for $3,600.<br>3. Equipment depreciates $3,300 per year.<br>4. Rent received in advance that remains unearned at September 30 is $700.<br>5. The company performed services worth $1,000 that were not billed to clients this month.",
+  questions: [
+  { q: "Prepare the five adjusting entries Kidman Company should make on September 30 (adjustments for June–August are already done; record September only).", tag: "adj",
+    a: [J(["1. Supplies Expense", 1800, ""], ["Supplies", "", 1800]), J(["2. Insurance Expense", 150, ""], ["Prepaid Insurance", "", 150]), J(["3. Depreciation Expense", 275, ""], ["Accumulated Depreciation—Equipment", "", 275]), J(["4. Unearned Rent Revenue", 500, ""], ["Rent Revenue", "", 500]), J(["5. Accounts Receivable", 1000, ""], ["Service Revenue", "", 1000])],
+    why: "1) $3,200 − $1,400 on hand = $1,800 used. 2) $3,600 ÷ 24 months = $150 per month. 3) $3,300 ÷ 12 = $275. 4) $1,200 − $700 still unearned = $500 earned. 5) Accrued revenue: no cash yet, so debit Accounts Receivable (not Cash)." },
+]},
+{ id: "3.3", ch: 3, title: "Income Statement (Old 97 Automotive)", questions: [
+  { q: "The adjusted trial balance of Old 97 Automotive Service Company on June 30 includes: Supplies $300; Accumulated Depreciation $9,500; Salaries Payable $1,550; Notes Payable $6,750; Service Revenue $22,100; Salaries and Wages Expense $8,750; Depreciation Expense $3,250; Supplies Expense $1,000; Rent Expense $400; Utilities Expense $350; Interest Expense $250. Prepare an income statement for the month of June.",
+    a: T(["Old 97 Automotive — Income Statement, Month Ended June 30", "", ""], [["Service revenue", "", "$22,100"], ["Expenses:", "", ""], ["&nbsp;&nbsp;Salaries and wages expense", "$8,750", ""], ["&nbsp;&nbsp;Depreciation expense", "3,250", ""], ["&nbsp;&nbsp;Supplies expense", "1,000", ""], ["&nbsp;&nbsp;Rent expense", "400", ""], ["&nbsp;&nbsp;Utilities expense", "350", ""], ["&nbsp;&nbsp;Interest expense", "250", ""], ["Total expenses", "", "14,000"], ["<b>Net income</b>", "", "<b>$8,100</b>"]]),
+    why: "Only revenues and expenses go on the income statement. Supplies, Accumulated Depreciation, Salaries Payable and Notes Payable are balance sheet accounts." },
+]},
+/* ============================ CHAPTER 4 ============================ */
+{ id: "4.1", ch: 4, title: "Worksheet (Lawn Butler)", questions: [
+  { q: "Complete the partial worksheet for Lawn Butler for the month ended April 30. Adjusted trial balance — <b>Debits:</b> Cash 10,000; Accounts Receivable 15,000; Supplies 3,500; Prepaid Insurance 2,400; Prepaid Rent 600; Equipment 38,000; Owner's Drawing 1,800; Interest Expense 500; Salaries and Wages Expense 7,500; Supplies Expense 1,000; Rent Expense 2,200; Insurance Expense 1,600. <b>Credits:</b> Accum. Depreciation—Equip. 6,000; Notes Payable 18,000; Accounts Payable 15,000; Unearned Service Revenue 3,000; Salaries and Wages Payable 2,000; Interest Payable 100; Owner's Capital 20,500; Service Revenue 19,500. Totals 84,100 / 84,100. Extend each amount to the Income Statement or Balance Sheet columns and compute net income.",
+    a: T(["Column", "Debit", "Credit"], [["Income Statement (revenue 19,500; expenses 500 + 7,500 + 1,000 + 2,200 + 1,600)", "12,800", "19,500"], ["Net income", "6,700", ""], ["Income Statement totals", "19,500", "19,500"], ["Balance Sheet (assets + drawing / contra-asset, liabilities, capital)", "71,300", "64,600"], ["Net income", "", "6,700"], ["Balance Sheet totals", "71,300", "71,300"]]),
+    why: "Revenues and expenses go to the Income Statement columns. Assets, Owner's Drawing (debit) and Accumulated Depreciation, liabilities and Owner's Capital (credits) go to the Balance Sheet columns. Net income ($19,500 − $12,800 = $6,700) is added to the smaller side of each pair so both pairs balance." },
+]},
+{ id: "4.2", ch: 4, title: "Accrual Effects & Correcting Entries", questions: [
+  { q: "A law firm received $5,000 cash for legal services to be rendered in the future. The full amount was credited to Unearned Service Revenue. If the services have been rendered by the end of the period and no adjusting entry is made, this would cause:",
+    opts: ["revenues to be understated.", "expenses to be overstated.", "net income to be overstated.", "liabilities to be understated."], c: 0, tag: "adj",
+    why: "The missing entry is Dr Unearned Service Revenue, Cr Service Revenue. Without it, revenue is too low and the liability is too high." },
+  { q: "Bricker Corp recorded a payment of cash on account to a creditor by debiting Accounts Receivable $100 and crediting Cash $100. Which of the following is the correcting entry?",
+    opts: ["Debit Accounts Payable $100 and credit Cash $100.", "Debit Cash $100 and credit Accounts Receivable $100.", "Debit Accounts Receivable $100 and credit Accounts Payable $100.", "Debit Accounts Payable $100 and credit Accounts Receivable $100."], c: 3,
+    why: "The Cash credit was right. The debit should have gone to Accounts Payable, so move it: debit Accounts Payable and credit (remove) Accounts Receivable." },
+  { q: "Stately Decor signed a $36,000 six-month note payable on September 1 that bears interest at 5%. How much total interest should be accrued on this note at December 31 (9/1 to 12/31)?",
+    a: "<b>$600</b>", tag: "adj",
+    why: "$36,000 × 5% = $1,800 per year = $150 per month × 4 months (Sept–Dec) = $600. Entry: Dr Interest Expense $600, Cr Interest Payable $600." },
+  { q: "Prepare the correcting entry: A payment on account of $720 was debited to Accounts Payable $270 and credited to Cash $270.",
+    a: J(["Accounts Payable", 450, ""], ["Cash", "", 450]),
+    why: "The accounts were right but the amount was $450 too small ($720 − $270). Record the difference." },
+  { q: "Prepare the correcting entry: The collection of Accounts Receivable of $570 was recorded as a debit to Cash $570 and a credit to Service Revenue $570.",
+    a: J(["Service Revenue", 570, ""], ["Accounts Receivable", "", 570]),
+    why: "Cash was right. The credit should have reduced Accounts Receivable, not created revenue, so take it out of Service Revenue and put it on Accounts Receivable." },
+]},
+/* ============================ CHAPTER 5 ============================ */
+{ id: "5.1", ch: 5, title: "Merchandising Operations", questions: [
+  { q: "After gross profit is calculated, operating expenses are deducted to determine",
+    opts: ["gross margin.", "net income.", "gross profit on sales.", "net margin."], c: 1,
+    why: "Net sales − COGS = gross profit. Gross profit − operating expenses = net income (income from operations)." },
+  { q: "Under a perpetual inventory system, acquisition of merchandise by the purchaser is debited to the",
+    opts: ["Inventory account.", "Purchases account.", "Supplies account.", "Cost of Goods Sold account."], c: 0,
+    why: "Perpetual systems record purchases directly in Inventory. (Periodic systems use a Purchases account.)" },
+  { q: "If a purchaser using a perpetual system agrees to freight terms of FOB shipping point, then the",
+    opts: ["Inventory account will be increased.", "Inventory account will not be affected.", "seller will bear the freight cost.", "carrier will bear the freight cost."], c: 0,
+    why: "FOB shipping point: the buyer owns the goods once they ship and pays the freight. Freight-in is part of the cost of the goods, so the buyer debits Inventory." },
+  { q: "Magic Carpet Company uses a perpetual system. Record: Magic purchased $49,000 of merchandise on account.",
+    a: J(["Inventory", 49000, ""], ["Accounts Payable", "", 49000]), why: "Perpetual purchase on account: debit Inventory, credit Accounts Payable." },
+  { q: "Magic Carpet Company (perpetual): Returned $4,000 of damaged merchandise for credit.",
+    a: J(["Accounts Payable", 4000, ""], ["Inventory", "", 4000]), why: "A purchase return reduces what you owe and removes the goods from Inventory." },
+]},
+{ id: "5.2", ch: 5, title: "Merchandising Entries (Tune Toys)",
+  intro: "Tune Toys uses a perpetual inventory system. Accounts available: Cash, Accounts Receivable, Notes Receivable, Inventory, Supplies, Land, Accounts Payable, Sales Returns and Allowances, Sales Discounts, Sales Revenue, Cost of Goods Sold, Freight-Out. Prepare the November entries.",
+  questions: [
+  { q: "Nov. 2 — Purchased merchandise from Kiser Co. on account for $3,000, terms 1/10, n/30.",
+    a: J(["Inventory", 3000, ""], ["Accounts Payable", "", 3000]), why: "Purchase on account at the full invoice price. The discount is only recorded if paid within 10 days." },
+  { q: "Nov. 6 — Sold merchandise to H. Jones on account for $1,600, terms 2/10, n/30. H. Jones will pay $50 freight costs to the freight company. The merchandise sold cost $900.",
+    a: [J(["Accounts Receivable", 1600, ""], ["Sales Revenue", "", 1600]), J(["Cost of Goods Sold", 900, ""], ["Inventory", "", 900])],
+    why: "Perpetual sales need two entries: the sale at selling price and the cost entry at cost. The buyer pays the freight, so the seller records nothing for it." },
+  { q: "Nov. 8 — Accepted a sales return of defective merchandise from H. Jones; credit granted was $150. The returned merchandise cost $75.",
+    a: [J(["Sales Returns and Allowances", 150, ""], ["Accounts Receivable", "", 150]), J(["Inventory", 75, ""], ["Cost of Goods Sold", "", 75])],
+    why: "Reverse the sale at selling price through the contra-revenue account, and put the goods back into Inventory at cost (this quiz's key records the $75 cost)." },
+  { q: "Nov. 11 — Purchased merchandise from Ace Hardware on account for $4,000; terms 3/10, n/30.",
+    a: J(["Inventory", 4000, ""], ["Accounts Payable", "", 4000]), why: "Same pattern as the Nov. 2 purchase." },
+  { q: "Nov. 12 — Paid freight of $250 on the shipment from Kiser Co. per the shipping terms.",
+    a: J(["Inventory", 250, ""], ["Cash", "", 250]), why: "The buyer pays freight-in, and it becomes part of the cost of the inventory." },
+  { q: "Nov. 15 — Received payment in full from H. Jones (for goods sold on Nov. 6).",
+    a: J(["Cash", 1421, ""], ["Sales Discounts", 29, ""], ["Accounts Receivable", "", 1450]),
+    why: "Balance owed = $1,600 − $150 return = $1,450. Paid within 10 days, so the discount is 2% × $1,450 = $29. Cash = $1,421. Compute the discount <b>after</b> subtracting returns." },
+  { q: "Nov. 19 — Paid Kiser Co. in full (see Nov. 2 transaction).",
+    a: J(["Accounts Payable", 3000, ""], ["Cash", "", 3000]),
+    why: "Nov. 2 → Nov. 19 is 17 days, outside the 10-day discount window, so the full $3,000 is paid." },
+  { q: "Nov. 20 — Paid Ace Hardware in full (see Nov. 11 transaction).",
+    a: J(["Accounts Payable", 4000, ""], ["Inventory", "", 120], ["Cash", "", 3880]),
+    why: "Nov. 11 → Nov. 20 is 9 days, inside the window. Discount = 3% × $4,000 = $120, which reduces Inventory (the buyer's goods cost less)." },
+]},
+{ id: "5.3", ch: 5, title: "Discounts, Freight & Closing Accounts", questions: [
+  { q: "Compute the amount of cash remitted by the customer on February 21:<br>Feb. 14 — Sale on credit, terms 1/15, n/30 — $24,000<br>Feb. 19 — Allowance granted due to some items being damaged — $1,200<br>Feb. 21 — Payment in full received from customer — $?",
+    a: "<b>$22,572</b>", why: "$24,000 − $1,200 = $22,800 owed. Paid within 15 days: discount = 1% × $22,800 = $228. Cash = $22,800 − $228 = $22,572." },
+  { q: "Which statement is true concerning the Freight-Out account?",
+    a: "<b>Its normal balance is a debit.</b>",
+    why: "Freight-Out is the seller's delivery expense (an operating expense), so like all expenses it has a normal debit balance. It is not recorded by the buyer and is not part of inventory." },
+  ...[
+    ["Interest Expense", 1, "Expenses have debit balances, so they are closed with a credit."],
+    ["Freight-Out", 1, "Freight-Out is an operating expense, so it is closed with a credit."],
+    ["Owner's Capital", 2, "Owner's Capital is a permanent account. It receives the closing entries but is not closed."],
+    ["Inventory", 2, "Inventory is an asset, a permanent (balance sheet) account."],
+    ["Sales Returns and Allowances", 1, "A contra-revenue with a debit balance, so it is closed with a credit."],
+    ["Owner's Drawing", 1, "Drawing has a debit balance and is closed with Dr Owner's Capital, Cr Owner's Drawing."],
+    ["Cost of Goods Sold", 1, "COGS has a debit balance, so it is closed with a credit."],
+    ["Sales Discounts", 1, "A contra-revenue with a debit balance, so it is closed with a credit."],
+    ["Sales Revenue", 0, "Revenues have credit balances, so they are closed with a debit."],
+    ["Accumulated Depreciation—Equipment", 2, "A contra asset is a permanent balance sheet account."],
+  ].map(([acct, c, why]) => ({ q: `Designate whether the account is closed at year end and, if so, whether the closing entry requires a debit or credit: <b>${acct}</b>`, opts: ["Closed — closing entry is a debit", "Closed — closing entry is a credit", "Not closed"], c, why })),
+]},
+/* ============================ CHAPTER 6 ============================ */
+{ id: "6.1", ch: 6, title: "Inventories", tag: "inv", note: "Question 1 of this quiz wasn't captured.", questions: [
+  { n: 2, q: "Title Products' inventory purchases for its first year: Jan. 1 — 6,000 units at $7.00; May 14 — 8,200 units at $6.00; Oct. 30 — 7,800 units at $5.00. A physical inventory on December 31 shows 4,000 units on hand. Under the FIFO method, how much is the December 31 inventory balance?",
+    opts: ["$20,000", "$28,000", "$24,000", "$23,680"], c: 0, tag: "inv",
+    why: "FIFO sells the oldest units first, so the 4,000 units left are the newest: 4,000 × $5.00 = $20,000." },
+  { n: 3, q: "In a manufacturing business, inventory that is ready for sale is called",
+    opts: ["finished goods inventory.", "store supplies inventory.", "raw materials inventory.", "work in process inventory."], c: 0, tag: "inv",
+    why: "Manufacturers have three inventories: raw materials → work in process → finished goods (ready to sell)." },
+  { n: 4, q: "Which of the following should be included in the physical inventory of a company?",
+    opts: ["None of the available choices are correct.", "Goods in transit to another company shipped FOB shipping point.", "Goods in transit from another company shipped FOB shipping point."], c: 2, tag: "inv",
+    why: "With FOB shipping point, legal title passes to the buyer when the goods ship, so the buyer includes goods in transit <i>to</i> it." },
+  { n: 5, q: "A physical count shows Greeley Company has inventory worth $325,000 at December 31. The count did not consider: (1) Walker Consignment has goods costing $47,000 on its sales floor that belong to Greeley and are being sold on consignment (selling price $75,000). (2) Greeley purchased $22,000 of goods shipped December 27, FOB destination, to be received January 3. Determine the correct inventory Greeley should report.",
+    opts: ["$372,000", "$347,000", "$325,000", "$387,000"], c: 0, tag: "inv",
+    why: "Add the consigned goods at <b>cost</b> ($47,000), because Greeley (the consignor) still owns them. The FOB destination goods aren't Greeley's until they arrive. $325,000 + $47,000 = $372,000." },
+  { n: 6, q: "Cost of goods sold is computed from the following equation:",
+    opts: ["sales + gross profit − ending inventory + beginning inventory.", "beginning inventory − cost of goods purchased + ending inventory.", "sales − cost of goods purchased + beginning inventory − ending inventory.", "beginning inventory + cost of goods purchased − ending inventory."], c: 3, tag: "inv",
+    why: "Beginning inventory + purchases = goods available for sale; subtract what's left (ending inventory) to get what was sold." },
+]},
+{ id: "6.2", ch: 6, title: "Inventory Costing (Smith Co.)", final: true, tag: "inv",
+  intro: "Smith Co. uses a <b>periodic</b> inventory system. Its beginning inventory on May 1 was 400 units of Product A at $7.10 per unit. During May:<br>" +
+    "<table class='mini'><tr><th colspan=2>Purchases</th><th colspan=2>Sales</th></tr><tr><td>May 6</td><td>275 units at $7.60</td><td>May 4</td><td>250 units</td></tr><tr><td>May 14</td><td>425 units at $8.75</td><td>May 8</td><td>325 units</td></tr><tr><td>May 21</td><td>200 units at $11.25</td><td>May 22</td><td>375 units</td></tr><tr><td>May 28</td><td>400 units at $12.10</td><td>May 24</td><td>400 units</td></tr></table>" +
+    "Compute the May 31 ending inventory and May cost of goods sold (round to the nearest dollar), with supporting calculations.",
+  questions: [
+  { q: "(a) <b>Average cost</b>: Ending inventory = $____; Cost of goods sold = $____", tag: "inv",
+    a: "Ending inventory <b>$3,241</b>; Cost of goods sold <b>$12,498</b>",
+    why: "Goods available: 400 + 1,300 = 1,700 units costing $2,840 + $2,090 + $3,719 + $2,250 + $4,840 = $15,739. Units sold = 1,350, so 350 units remain. Average cost = $15,739 ÷ 1,700 = $9.26 per unit. Ending inventory = 350 × $9.26 = $3,241. COGS = $15,739 − $3,241 = $12,498." },
+  { q: "(b) <b>FIFO</b>: Ending inventory = $____; Cost of goods sold = $____", tag: "inv",
+    a: "Ending inventory <b>$4,235</b>; Cost of goods sold <b>$11,504</b>",
+    why: "FIFO sells the oldest first, so the 350 units left come from the newest layer (May 28 at $12.10): 350 × $12.10 = $4,235. COGS = $15,739 − $4,235 = $11,504." },
+  { q: "(c) <b>LIFO</b>: Ending inventory = $____; Cost of goods sold = $____", tag: "inv",
+    a: "Ending inventory <b>$2,485</b>; Cost of goods sold <b>$13,254</b>",
+    why: "LIFO sells the newest first, so the 350 units left come from the oldest layer (beginning inventory at $7.10): 350 × $7.10 = $2,485. COGS = $15,739 − $2,485 = $13,254. Sanity check with rising prices: ending inventory FIFO > Average > LIFO." },
+]},
 ];
 
+QUIZZES.push(
+/* ============================ CHAPTER 7 ============================ */
+{ id: "7.1", ch: 7, title: "Accounting Information Systems", questions: [
+  { q: "The balance of a control account in the general ledger:",
+    a: "<b>Must equal the composite (total) balance of the individual accounts in the related subsidiary ledger.</b>",
+    why: "Example: Accounts Receivable (control) = the sum of every customer's account in the A/R subsidiary ledger." },
+  { q: "A sales journal is used to record:",
+    a: "<b>Only credit sales of merchandise.</b>",
+    why: "Cash sales go in the cash receipts journal. Sales returns go in the general journal." },
+  ...[
+    ["Recorded adjusting entries", 0, "Adjusting (and closing) entries always go in the general journal."],
+    ["Sold merchandise to customer on account", 1, "Credit sales of merchandise go in the sales journal."],
+    ["Received cash on account from customer", 2, "Any cash coming in is recorded in the cash receipts journal."],
+    ["Purchased merchandise for resale on account", 3, "Credit purchases of merchandise go in the (one-column) purchases journal."],
+    ["Paid shipping charges on merchandise purchased on account", 4, "Any cash going out is recorded in the cash payments journal."],
+    ["Customer returned merchandise sold on account", 0, "The sales journal is only for sales on account. Returns go in the general journal."],
+    ["Owner withdrew cash for personal use", 4, "Cash is paid out, so it goes in the cash payments journal."],
+    ["Purchased equipment on account", 0, "The purchases journal is only for merchandise. Equipment bought on account goes in the general journal."],
+  ].map(([t, c, why]) => ({ q: `Which journal records this transaction? <b>${t}</b>`, opts: ["General Journal", "Sales Journal", "Cash Receipts Journal", "Purchases Journal", "Cash Payments Journal"], c, why })),
+]},
+{ id: "7M", label: "Ch 7 Matching", ch: 7, title: "Matching Quiz (Terms & Special Journals)", questions: [
+  ...[
+    ["The accounting system should accommodate a variety of users and changing information needs.", 2, "Flexibility: the system adapts as users and needs change."],
+    ["An account in the general ledger that controls a subsidiary ledger.", 0, "That's the definition of a control account."],
+    ["A group of accounts with a common characteristic.", 4, "A subsidiary ledger groups accounts with a common characteristic (e.g., all customers). Don't confuse it with a special journal."],
+    ["Information must be understandable, relevant, reliable, timely, and accurate.", 5, "These are the qualities of useful information: usefulness."],
+    ["Used to record similar types of transactions.", 3, "A special journal (sales, purchases, cash receipts, cash payments) records one type of transaction."],
+  ].map(([t, c, why]) => ({ q: `Match the term: <b>${t}</b>`, opts: ["Control account", "Cost effectiveness", "Flexibility", "Special journal", "Subsidiary ledger", "Usefulness"], c, why })),
+  ...[
+    ["Accounts Payable—Dr.", 3, "Paying suppliers is a cash payment, so A/P Dr. is a column in the cash payments journal."],
+    ["Other Accounts—Cr.", 2, "Cash receipts journal: Cash is debited, so its catch-all \"Other Accounts\" column is a credit column."],
+    ["Sales Discounts—Dr.", 2, "Sales discounts are taken when customers pay, so the column is in the cash receipts journal."],
+    ["Accounts Receivable—Dr.", 0, "Credit sales debit A/R, so the column is in the sales journal."],
+    ["Inventory—Dr.", 1, "The one-column purchases journal debits Inventory and credits Accounts Payable."],
+  ].map(([t, c, why]) => ({ q: `Which special journal would include this column heading? <b>${t}</b>`, opts: ["S — Sales journal", "P — One-column purchases journal", "CR — Cash receipts journal", "CP — Cash payments journal"], c, why })),
+]},
+/* ============================ CHAPTER 8 ============================ */
+{ id: "8.1", ch: 8, title: "Internal Control", questions: [
+  { q: "The use of a cash register for cash receipts is an example of the internal control principle of",
+    opts: ["segregation of duties.", "documentation procedures.", "physical controls.", "independent internal verification."], c: 2,
+    why: "Cash registers, safes and vaults are physical controls. (Cash register <i>tapes</i> are documentation, so read the wording carefully.)" },
+  { q: "The objectives of internal control are to",
+    opts: ["safeguard assets and enhance the accuracy and reliability of the accounting records.", "prevent unintentional errors and irregularities.", "comply with the Sarbanes-Oxley Act.", "safeguard assets and prevent fraud 100%."], c: 0,
+    why: "Internal control has two goals: safeguard assets and make the accounting records accurate and reliable. No system can prevent all fraud." },
+  ...[
+    ["Only the treasurer should be authorized to sign checks.", 0, "Assigning a specific person to a task is establishment of responsibility."],
+    ["All personnel who handle cash should be bonded.", 5, "Bonding, background checks and required vacations are human resource controls."],
+    ["Blank checks should be stored in a safe, and access should be restricted.", 3, "Safes and limited access are physical controls."],
+    ["Each check should be compared with approved invoices before being issued.", 4, "Comparing one record against another is independent internal verification."],
+    ["The duties of approving an item for payment and paying the item should be performed by different individuals.", 1, "Splitting related duties between people is segregation of duties."],
+    ["All checks should be pre-numbered.", 2, "Pre-numbered documents are documentation procedures."],
+    ["Cash register tapes should be used for over-the-counter receipts.", 2, "Register tapes are documents, so this is a documentation procedure."],
+    ["Daily cash counts should be made by cashier department supervisors.", 4, "A supervisor checking the cashiers' work is independent internal verification."],
+  ].map(([t, c, why]) => ({ q: `Match the internal control principle: <b>${t}</b>`, opts: ["Establishment of responsibility", "Segregation of duties", "Documentation procedures", "Physical controls", "Independent internal verification", "Human resource controls"], c, why })),
+]},
+{ id: "8.2", ch: 8, title: "Bank Reconciliation (Hanlon Mowers)", final: true,
+  intro: "Given the information below, prepare (1) a bank reconciliation in proper format and (2) the necessary journal entries for April for Hanlon Mowers.<br>" +
+    "1. Balance per bank on April 30 — $22,312<br>2. Balance per books on April 30 — $18,751<br>3. Total outstanding checks at April 30 — $5,706<br>" +
+    "4. Debit memoranda (bank statement): a. NSF check from Watts Co. — $950; b. Printing company checks — $30; c. Debit and credit card fees — $1,425<br>" +
+    "5. Credit memorandum: electronic receipt for collection of an account receivable — $1,540<br>" +
+    "6. Errors: a. A check written this month to PharmCo for office supplies cleared the bank at the correct amount of $310 but was recorded by Hanlon at $130. b. The bank charged a $250 check of Atrin Company (bank's mistake) against Hanlon's account.<br>7. Deposit in transit on April 30 — $850",
+  questions: [
+  { q: "Prepare the April 30 bank reconciliation.",
+    a: T(["Hanlon Mowers — Bank Reconciliation, April 30", "", ""], [
+      ["Cash balance per bank statement", "", "$22,312"], ["Add: Deposit in transit", "$850", ""], ["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Bank error — Atrin Co. check", "250", "1,100"], ["", "", "23,412"], ["Less: Outstanding checks", "", "5,706"], ["<b>Adjusted cash balance per bank</b>", "", "<b>$17,706</b>"],
+      ["", "", ""],
+      ["Cash balance per books", "", "$18,751"], ["Add: Electronic collection of A/R", "", "1,540"], ["", "", "20,291"], ["Less: NSF check (Watts Co.)", "$950", ""], ["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Check printing charge", "30", ""], ["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Debit and credit card fees", "1,425", ""], ["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Error — PharmCo check ($310 − $130)", "180", "2,585"], ["<b>Adjusted cash balance per books</b>", "", "<b>$17,706</b>"]]),
+    why: "Bank side: things the bank doesn't know yet (deposits in transit, outstanding checks) and bank errors. Book side: things the company learns from the statement (NSF checks, fees, collections) and company errors. Both sides must end at the same adjusted balance." },
+  { q: "Prepare the necessary journal entries.",
+    a: [J(["Accounts Receivable (Watts Co. NSF check)", 950, ""], ["Cash", "", 950]), J(["Bank Charge Expense ($30 + $1,425)", 1455, ""], ["Cash", "", 1455]), J(["Cash", 1540, ""], ["Accounts Receivable", "", 1540]), J(["Supplies", 180, ""], ["Cash", "", 180])],
+    why: "Only <b>book-side</b> items get journal entries. Bank-side items (deposit in transit, outstanding checks, the bank's error) are fixed by the bank, not by the company." },
+]},
+/* ============================ CHAPTER 9 ============================ */
+{ id: "9.1", ch: 9, title: "Receivables Basics", questions: [
+  { q: "Allowance for Doubtful Accounts is presented as a(n):",
+    opts: ["addition to Accounts Receivable on the balance sheet.", "operating expense on the income statement.", "contra asset on the balance sheet.", "deduction from Sales on the income statement."], c: 2,
+    why: "It is subtracted from Accounts Receivable to show net (cash) realizable value. Bad Debt Expense is the income statement item." },
+  { q: "Glenn Company (record Sales Revenue and Accounts Receivable only, no inventory/COGS entries): On March 12, Glenn Co. sold merchandise on account to Anderson Company for $1,000; terms 2/10, n/30.",
+    a: J(["Accounts Receivable", 1000, ""], ["Sales Revenue", "", 1000]), why: "Record the sale at the full invoice price." },
+  { q: "On March 16, Glenn Co. granted Anderson Co. a sales allowance and reduced the cost of the merchandise by $100 because some of the goods were slightly damaged.",
+    a: J(["Sales Returns and Allowances", 100, ""], ["Accounts Receivable", "", 100]), why: "An allowance reduces what the customer owes through the contra-revenue account. The customer keeps the goods, so there's no inventory entry." },
+  { q: "On March 22, Anderson Co. paid the account in full.",
+    a: J(["Cash", 882, ""], ["Sales Discounts", 18, ""], ["Accounts Receivable", "", 900]),
+    why: "Balance = $1,000 − $100 = $900. March 12 → 22 is 10 days, within the discount period: 2% × $900 = $18. Cash = $882." },
+]},
+{ id: "9.2", ch: 9, title: "Allowance Method", intro: "<b>Questions 3–4:</b> Before adjustment, Bronx Company's Allowance for Doubtful Accounts has a <b>$5,000 credit</b> balance. Net credit sales for the year were $900,000.", questions: [
+  { q: "When the allowance method of recognizing bad debts expense is used, the entry to recognize that expense",
+    opts: ["decreases the amount customers owe the company.", "increases net income.", "decreases current assets.", "has no effect on current assets."], c: 2, tag: "adj",
+    why: "Dr Bad Debt Expense, Cr Allowance for Doubtful Accounts. The allowance is a contra asset, so crediting it lowers net receivables (a current asset). Customers' balances don't change." },
+  { q: "Which of the following methods and bases of accounting for uncollectible accounts receivable is inconsistent with the proper application of expense recognition?",
+    opts: ["Percentage-of-sales basis.", "Direct write-off method.", "Aging of receivables (allowance method).", "Percentage-of-receivables basis."], c: 1,
+    why: "The direct write-off method records the expense when an account goes bad, often in a later period than the sale. That fails to match the expense with the revenue." },
+  { q: "If Bronx uses the aging method and estimates that $8,000 of receivables will be uncollectible, prepare the adjusting entry.", tag: "adj",
+    a: J(["Bad Debt Expense", 3000, ""], ["Allowance for Doubtful Accounts", "", 3000]),
+    why: "The aging method gives the <b>target ending balance</b> of the allowance. It already has $5,000 credit, so add $8,000 − $5,000 = $3,000. (With a <i>debit</i> balance you would add it instead.)" },
+  { q: "If Bronx estimates uncollectibles at 2% of net credit sales, prepare the adjusting entry.", tag: "adj",
+    a: J(["Bad Debt Expense", 18000, ""], ["Allowance for Doubtful Accounts", "", 18000]),
+    why: "The percentage-of-sales method calculates the <b>expense</b> directly and ignores the existing allowance balance: 2% × $900,000 = $18,000." },
+  { q: "On September 17, 2027 the specific account of Smith Co. with a balance of $1,200 is deemed uncollectible. Record the write-off.",
+    a: J(["Allowance for Doubtful Accounts", 1200, ""], ["Accounts Receivable", "", 1200]),
+    why: "Under the allowance method a write-off records no new expense. It uses up part of the allowance, and net realizable value doesn't change." },
+  { q: "On October 5, 2027, Smith Co. pays its entire balance, previously written off. Record the appropriate entries (2 JEs).",
+    a: [J(["Accounts Receivable", 1200, ""], ["Allowance for Doubtful Accounts", "", 1200]), J(["Cash", 1200, ""], ["Accounts Receivable", "", 1200])],
+    why: "First reverse the write-off to put the receivable back. Then record the collection as usual." },
+]},
+{ id: "9.3", ch: 9, title: "Credit Cards, Factoring & Notes", questions: [
+  { q: "When customers make purchases with a national credit card, the retailer",
+    opts: ["receives cash equal to the full price of the merchandise sold from the credit card company.", "absorbs any losses from uncollectible accounts.", "is responsible for maintaining customer accounts.", "is not involved in the collection process."], c: 3,
+    why: "The card company collects from the customer and takes the bad-debt risk. The retailer receives cash minus a service fee." },
+  { q: "Gwinn Cycle sells $300,000 of accounts receivable to RT, Inc. for cash less a 3% service charge. Record the sale.",
+    a: J(["Cash", 291000, ""], ["Service Charge Expense", 9000, ""], ["Accounts Receivable", "", 300000]), why: "Fee = 3% × $300,000 = $9,000. Cash = $291,000. The receivables are gone." },
+  { q: "Gwinn Cycle recognized MasterCard credit card sales totaling $4,000. A 2% service fee is charged by MasterCard. Record the sale (MasterCard paid in cash).",
+    a: J(["Cash", 3920, ""], ["Service Charge Expense", 80, ""], ["Sales Revenue", "", 4000]), why: "Revenue is the full $4,000. The 2% fee ($80) is an expense, and Cash receives the rest." },
+  { q: "Mar. 1 — Lourenco Company received an 8%, 9-month, $40,000 note dated March 1 from a customer whose account balance was in default.",
+    a: J(["Notes Receivable", 40000, ""], ["Accounts Receivable", "", 40000]), why: "The note replaces the overdue account receivable." },
+  { q: "Dec. 1 — The note is honored (paid) and no interest had been accrued (calculate interest monthly).",
+    a: J(["Cash", 42400, ""], ["Notes Receivable", "", 40000], ["Interest Revenue", "", 2400]), why: "Interest = $40,000 × 8% × 9/12 = $2,400." },
+  { q: "Dec. 1 — Assume instead that the note is dishonored and there is hope of future collection (include the interest revenue).",
+    a: J(["Accounts Receivable", 42400, ""], ["Notes Receivable", "", 40000], ["Interest Revenue", "", 2400]), why: "With hope of collection, move the full amount owed (principal + interest) back to Accounts Receivable." },
+  { q: "Dec. 1 — Assume instead that the note is dishonored and there is no hope of future collection.",
+    a: J(["Allowance for Doubtful Accounts", 40000, ""], ["Notes Receivable", "", 40000]), why: "Write it off against the allowance. Don't record interest revenue that will never be collected." },
+]},
+/* ============================ CHAPTER 10 ============================ */
+{ id: "10.1", ch: 10, title: "Plant Asset Cost", note: "Question 1 of this quiz wasn't captured.",
+  intro: "<b>Questions 2–3:</b> Randall Company bought real estate, on which there was an old office building, for $600,000. It paid $50,000 cash down and signed a 7% mortgage for the rest. It immediately had the old building razed at a net cost of $40,000. Attorneys were paid $7,000 in connection with the land purchase and an additional $6,000 for permits and zoning variances needed for the new office building. $35,000 was paid for excavation of the new building's basement, $1,800,000 for construction of the new building, and $70,000 for a parking lot and walkways/driveways.",
+  questions: [
+  { n: 2, q: "For how much should the new office building be recorded?", a: "<b>$1,841,000</b>",
+    why: "Construction $1,800,000 + basement excavation $35,000 + building permits/zoning $6,000. Razing the <i>old</i> building is a land cost, and the parking lot is a land improvement." },
+  { n: 3, q: "For how much should the land be recorded?", a: "<b>$647,000</b>",
+    why: "Purchase price $600,000 + net cost to raze the old building $40,000 + attorney fees for the land purchase $7,000. (How it was financed doesn't change the cost.)" },
+  ...[
+    [4, "Electricity used by a machine", 4, "It's an operating cost, not needed to get the machine ready for use, so it's an expense (none of these)."],
+    [5, "Excavation costs for a new basement", 2, "Digging the building's basement is part of the building's cost."],
+    [6, "Interest on building construction loan", 2, "Interest during construction is capitalized as part of the building."],
+    [7, "Cost to install a machine", 3, "Installation is needed to get equipment ready for use, so it's part of Equipment."],
+    [8, "Fences", 1, "Fences wear out and are depreciated, so they're land improvements."],
+    [9, "Unpaid (past) property taxes assumed", 0, "Back taxes the buyer takes on are part of the land's cost."],
+  ].map(([n, t, c, why]) => ({ n, q: `Classify the expenditure: <b>${t}</b>`, opts: ["L — Land", "LI — Land Improvements", "B — Buildings", "E — Equipment", "X — None of these"], c, why })),
+]},
+{ id: "10.2", ch: 10, title: "Depreciation Methods", final: true,
+  intro: "<b>Questions 1–3:</b> Equipment was purchased on January 1, 2026 for $400,000. It has a $40,000 salvage value and a 5-year useful life, and is expected to produce 800,000 units over its life: 150,000 units in 2026 and 100,000 units in 2027. Compute annual depreciation expense for 2026 and 2027 under each method.",
+  questions: [
+  { q: "Straight-line: 2026 = $____; 2027 = $____", a: "2026 <b>$72,000</b>; 2027 <b>$72,000</b>",
+    why: "($400,000 − $40,000) ÷ 5 years = $72,000 per year, the same every year." },
+  { q: "Double-declining-balance: 2026 = $____; 2027 = $____", a: "2026 <b>$160,000</b>; 2027 <b>$96,000</b>",
+    why: "Rate = 2 × (1/5) = 40%, applied to <b>book value</b> (ignore salvage until the end). 2026: $400,000 × 40% = $160,000. 2027: ($400,000 − $160,000) × 40% = $96,000." },
+  { q: "Units-of-activity: 2026 = $____; 2027 = $____", a: "2026 <b>$67,500</b>; 2027 <b>$45,000</b>",
+    why: "Depreciation per unit = $360,000 ÷ 800,000 = $0.45. 2026: 150,000 × $0.45 = $67,500. 2027: 100,000 × $0.45 = $45,000." },
+  { q: "Mellies Company purchased land and an office building on March 1 for a combined cash price of $1,800,000. The land had a cost of $1,000,000 and the building a book value of $900,000 on the seller's books. Fair values on March 1 were $1,100,000 (land) and $700,000 (building). Mellies made this incorrect entry: Dr Land 1,000,000; Dr Buildings 1,500,000; Cr Gain on Purchase 100,000; Cr Accumulated Depreciation—Buildings 600,000; Cr Cash 1,800,000. Prepare the correct entry.",
+    a: J(["Land", 1100000, ""], ["Buildings", 700000, ""], ["Cash", "", 1800000]),
+    why: "Record the assets at the buyer's historical cost, the $1,800,000 paid, split by fair values. The seller's cost, book value and accumulated depreciation don't matter, and buying assets never creates a gain." },
+  { q: "Arvil Company bought machinery on January 1, 2020 at a cost of $500,000. It had an estimated life of 10 years and salvage value of $30,000. In January 2027, Arvil estimates the machinery will last only 5 more years with a $20,000 salvage value. Arvil uses straight-line. Compute the revised annual depreciation for 2027.",
+    a: "<b>$30,200</b>",
+    why: "Old depreciation: ($500,000 − $30,000) ÷ 10 = $47,000 × 7 years (2020–2026) = $329,000. Book value = $171,000. Revised: ($171,000 − $20,000) ÷ <b>5 remaining years</b> = $30,200." },
+  { q: "Braden Company bought equipment on July 1, 2026 at a total cost of $300,000. It has a 4-year useful life and $50,000 salvage value. Braden uses double-declining-balance. Compute depreciation for 2026 and 2027.",
+    a: "2026 <b>$75,000</b>; 2027 <b>$112,500</b>",
+    why: "Rate = 2 × 25% = 50%. 2026 (half year, July–Dec): $300,000 × 50% × 6/12 = $75,000. 2027 (full year): ($300,000 − $75,000) × 50% = $112,500." },
+]},
+/* ============================ CHAPTER 11 ============================ */
+{ id: "11.1", ch: 11, title: "Current Liabilities & Notes Payable", questions: [
+  { q: "Dollar Saver regularly makes payments to a state government for the sales taxes resulting from its sales to customers. These sales taxes",
+    opts: ["should appear on Dollar Saver's income statement as an expense.", "are based upon a company's gross profit in most states.", "are collected by Dollar Saver as an agent for the state's taxing authority.", "are reported as liabilities once they have been paid."], c: 2,
+    why: "The company only collects sales tax for the state. It's a liability (Sales Taxes Payable) until remitted, never an expense." },
+  { q: "ShinerBox Monthly sells subscriptions on an annual basis and publishes six times a year. It sells 8,000 subscriptions in January at $12 each. What entry records the sale of the subscriptions?",
+    a: J(["Cash", 96000, ""], ["Unearned Subscription Revenue", "", 96000]),
+    why: "Cash is received before the magazines are delivered, so it's a liability (unearned revenue), earned as each issue is published." },
+  { q: "Short-term notes payable (principal and interest paid at maturity). <b>Case 1:</b> $50,000, 6%, given 7/1/26, repaid 6/30/27. Find interest payable at 12/31/26 and 2027 interest expense.", tag: "adj",
+    a: "Interest payable 12/31/26 <b>$1,500</b>; 2027 interest expense <b>$1,500</b>",
+    why: "$50,000 × 6% = $3,000 per year. 2026: July–Dec = 6/12 × $3,000 = $1,500 accrued. 2027: Jan–June = $1,500." },
+  { q: "<b>Case 2:</b> $140,000, 9%, given 9/1/25, repaid 8/31/26. Find interest payable at 12/31/26 and 2027 interest expense.", tag: "adj",
+    a: "Interest payable 12/31/26 <b>$0</b>; 2027 interest expense <b>$0</b>",
+    why: "The note was paid off on 8/31/26, so it didn't exist at 12/31/26 or during 2027." },
+  { q: "<b>Case 3:</b> $100,000, 8%, repaid 12/31/27; interest payable at 12/31/26 = $0; 2027 interest expense = $8,000. When was the note given?", tag: "adj",
+    a: "Note given <b>1/1/27</b>",
+    why: "$100,000 × 8% = $8,000 is a full year of interest, all in 2027, and nothing was accrued at 12/31/26. So the note started 1/1/27." },
+  { q: "<b>Case 4:</b> $36,000, given 2/1/26, repaid 1/31/27; interest payable at 12/31/26 = $3,300. Find the interest rate and 2027 interest expense.", tag: "adj",
+    a: "Interest rate <b>10%</b>; 2027 interest expense <b>$300</b>",
+    why: "$3,300 ÷ 11 months (Feb–Dec) = $300 per month = $3,600 per year. $3,600 ÷ $36,000 = 10%. 2027 has one month (January) = $300." },
+  { q: "<b>Case 5:</b> 8%, given 4/1/26, repaid 3/31/27; 2027 interest expense = $1,800. Find the note principal and interest payable at 12/31/26.", tag: "adj",
+    a: "Principal <b>$90,000</b>; interest payable 12/31/26 <b>$5,400</b>",
+    why: "$1,800 ÷ 3 months (Jan–Mar 2027) = $600 per month = $7,200 per year. $7,200 ÷ 8% = $90,000. 2026 accrual: 9 months (Apr–Dec) × $600 = $5,400." },
+]},
+{ id: "11.2", ch: 11, title: "Warranties & Payroll", questions: [
+  { q: "Taylor Electric began operations in 2027 and provides a one-year warranty on the curling irons it sells. Taylor estimates that 4,000 of the 100,000 curling irons sold in 2027 will be returned for repairs costing $6 per unit. The cost of repairing curling irons presented for service in 2027 was $18,000. Which of the following will Taylor report?",
+    opts: ["Warranty expense of $24,000 for 2027.", "Warranty expense of $18,000 for 2027.", "Estimated warranty liability of $42,000 on December 31, 2027.", "No warranty obligation on December 31, 2027, since this is only a contingent liability."], c: 0,
+    why: "Expense is the full estimate in the year of sale: 4,000 × $6 = $24,000. The liability at year end is $24,000 − $18,000 used = $6,000." },
+  { q: "The tax that is paid equally by the employer and employee is the",
+    opts: ["federal income tax.", "FICA tax.", "federal unemployment tax.", "state unemployment tax."], c: 1,
+    why: "FICA: the employee pays 7.65% and the employer matches 7.65% (up to the wage cap for Social Security)." },
+  { q: "Matt Ward worked 50 hours this week, in excess of 8 hours each day. His regular hourly wage is $14. What are Matt's gross wages for the week if the company complies with the Fair Labor Standards Act (overtime at 1.5 × base rate)?",
+    opts: ["$700", "$770", "$560", "$1,050"], c: 1,
+    why: "40 regular hours × $14 = $560, plus 10 overtime hours × $21 = $210, for $770." },
+  { q: "Homer Bates is paid weekly and worked 10 hours per day Monday through Friday. His regular wage rate is $13.00 per hour. How much is his gross pay for the week?",
+    a: "<b>$715</b>", why: "50 hours total: 40 × $13 = $520, plus 10 overtime hours × $19.50 = $195, for $715." },
+  { q: "Wallace earns a monthly salary of $8,000. How much should be deducted from Wallace's November salary for FICA taxes?",
+    a: "<b>$612</b>", why: "$8,000 × 7.65% (6.2% Social Security + 1.45% Medicare) = $612. His $96,000 annual pay is under the Social Security wage cap, so the full rate applies." },
+  { q: "Matthew Martin works 3 hours per day, five days per week, at $9.00 per hour. He pays no income taxes because of his low earnings but does pay FICA. How much is Matthew's weekly take-home pay?",
+    a: "<b>$124.67</b>", why: "Gross = 15 hours × $9 = $135. FICA = $135 × 7.65% = $10.33. Net = $135 − $10.33 = $124.67." },
+]},
+{ id: "11.3", ch: 11, title: "Payroll Taxes & Sales Tax", questions: [
+  { q: "<u>Employer</u> payroll taxes include",
+    opts: ["federal income tax withholding, federal unemployment taxes, and pension funding.", "state income tax withholding, deductions for charitable contributions, and federal unemployment taxes.", "FICA taxes, federal unemployment taxes, and state unemployment taxes.", "FICA taxes, state unemployment taxes, and union dues."], c: 2,
+    why: "The employer's own payroll taxes are its FICA match, FUTA and SUTA. Income tax withholdings and union dues come out of the employee's pay." },
+  { q: "Which one of the following payroll taxes is <b>not</b> withheld from an employee's wages because it is not levied on the employee?",
+    opts: ["Federal unemployment tax.", "FICA tax.", "State income tax.", "Federal income tax."], c: 0,
+    why: "FUTA is charged only to the employer, so nothing is withheld from the employee for it." },
+  { q: "Taylor Company does not ring up sales taxes separately on the cash register. Total receipts for September were $23,540. If the sales tax rate is 7%, what amount must be remitted to the state?",
+    opts: ["$1,540.00", "$1,647.00", "$1,600.00", "There is not enough information to determine the answer."], c: 0,
+    why: "Receipts include the tax: $23,540 = Sales × 1.07, so Sales = $22,000 and tax = $1,540. (Don't just take 7% of $23,540.)" },
+  { q: "Todd's Grill House hired an accounting firm to prepare its tax filings for $2,000. Earlier in the year it paid the same firm $1,000 for accounting advice on incorporating the business. How much federal unemployment tax will Todd's Grill House owe as a result of hiring the accounting firm?",
+    a: "<b>$0</b>", why: "Unemployment taxes apply only to employees' wages. The accounting firm is a vendor, not an employee." },
+  { q: "Levi worked five eight-hour days and is paid $20.00 per hour. His year-to-date earnings are under $7,000. How much are the federal unemployment taxes (FUTA) on his wages for the week?",
+    a: "<b>$4.80</b>", why: "Gross = 40 × $20 = $800. FUTA rate = 6.0% − 5.4% state credit = 0.6%. $800 × 0.6% = $4.80." },
+]},
+/* ============================ CHAPTER 12 ============================ */
+{ id: "12.1", ch: 12, title: "Partnerships", final: true, questions: [
+  { q: "Unlimited liability:",
+    opts: ["means that the partnership agreement places no limit on the amount of money the partnership can borrow.", "is a concept that explains how assets will be divided in the event of the partner's death.", "exists for general partners.", "may be eliminated for all partners."], c: 2,
+    why: "General partners are personally liable for all partnership debts. Limited partners' liability is limited, but every partnership must have at least one general partner." },
+  { q: "Susan is investing in a partnership with Andy. As part of her initial contribution, she contributes Accounts Receivable of $60,000, an Allowance for Doubtful Accounts of $4,000, and $10,000 cash. The partnership's entry to record Susan's contribution includes a:",
+    opts: ["credit to Susan, Capital for $70,000.", "credit to Susan, Capital for $66,000.", "debit to Accounts Receivable for $56,000.", "debit to Allowance for Doubtful Accounts for $4,000."], c: 1,
+    why: "Capital = net value contributed: $60,000 − $4,000 + $10,000 = $66,000. The entry debits A/R $60,000 and Cash $10,000 and credits the Allowance $4,000." },
+  { q: "Robert is investing in a partnership with Bud. Robert contributes equipment that originally cost $63,000, has a book value of $30,000, and a fair market value of $39,000. The partnership's entry to record Robert's contribution includes a:",
+    opts: ["debit to Equipment for $39,000.", "debit to Equipment for $33,000.", "credit to Accumulated Depreciation for $33,000.", "debit to Equipment for $63,000."], c: 0,
+    why: "Assets contributed to a partnership are recorded at fair market value. The old cost and accumulated depreciation don't carry over." },
+  { q: "Partners Drew, Eaton and Howard. Net income for the year was $500,000. The partnership agreement provides salaries of $110,000 for Drew, $90,000 for Eaton and $0 for Howard, with no interest on capital balances. Partner Drew's share of net income is $____.",
+    a: "<b>$210,000</b>", why: "Remainder after salaries = $500,000 − $110,000 − $90,000 = $300,000, split equally = $100,000 each. Drew = $110,000 + $100,000." },
+  { q: "Net income for the year was $102,000. The agreement provides a $30,000 salary for Eaton ($0 for the other partners) and 20% interest on January 1 capital balances, which were $50,000 for each partner. Partner Eaton's share of net income is $____.",
+    a: "<b>$54,000</b>", why: "Interest: 20% × $50,000 = $10,000 each ($30,000 total). Salary: $30,000. Remainder: $102,000 − $30,000 − $30,000 = $42,000 ÷ 3 = $14,000. Eaton = $30,000 + $10,000 + $14,000." },
+]},
+);
 
-/* ===================== SHARED SETUP FOR MULTI-PART PROBLEMS ===================== */
-(function(){
-  const Q = id => QUIZZES.find(z=>z.id===id).questions;
-  const facts = q => { const m = q.q.match(/<div class="facts"[^>]*>([\s\S]*?)<\/div>/); return m ? m[1] : q.q; };
-  const set = (id, idxs, html) => idxs.forEach(i => { Q(id)[i].ctx = html; });
-  const q1=Q("q1"), q2=Q("q2"), q3=Q("q3"), q4=Q("q4");
+const CH = {1:"Accounting in Action",2:"The Recording Process",3:"Adjusting the Accounts",4:"Completing the Accounting Cycle",5:"Merchandising Operations",6:"Inventories",7:"Accounting Information Systems",8:"Fraud, Internal Control & Cash",9:"Accounting for Receivables",10:"Plant Assets, Natural Resources & Intangibles",11:"Current Liabilities & Payroll",12:"Accounting for Partnerships"};
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+const fmt = v => (v === "" || v == null) ? "" : (typeof v === "number" ? v.toLocaleString("en-US") : v);
+const slug = id => "q" + String(id).replace(/\W/g, "-");
 
-  // Quiz 1: Harmon / Delgado
-  set("q1",[2],`${facts(q1[1])}`);
-  set("q1",[3],`${facts(q1[1])}<br>${facts(q1[2])}`);
-  // Quiz 2: Kowalski note
-  set("q2",[6,7,8],`${facts(q2[5])} (Recorded: Dr Notes Receivable 30,000, Cr Accounts Receivable 30,000.)`);
-  // Quiz 2: Ashby note
-  set("q2",[10],`${facts(q2[9])}<br>On December 31, Ashby accrued 5 months of interest: Dr Interest Receivable 600, Cr Interest Revenue 600.`);
-  // Quiz 2: Tolliver, Hartwell, Pendleton
-  set("q2",[14],facts(q2[13]));
-  set("q2",[16],`${facts(q2[15])}<br>2026 depreciation (Oct–Dec) was recorded in the previous part.`);
-  set("q2",[18],`${facts(q2[17])}<br>Depreciation of $5,000 for January–June 2026 has already been recorded (previous part).`);
-  // Quiz 3: Bronx
-  set("q3",[4],facts(q3[3]).replace(/Before adjustment.*$/,"").trim());
-  // Quiz 4: Glenn / Anderson
-  const glennIntro = "Glenn Company (record only Sales Revenue and Accounts Receivable; no inventory/COGS entries).";
-  set("q4",[2],`${glennIntro}<br>${facts(q4[1])}`);
-  set("q4",[3],`${glennIntro}<br>${facts(q4[1])}<br>${facts(q4[2])}`);
-  // Quiz 4: Bronx (9.2)
-  set("q4",[7],"Bronx Company's Allowance for Doubtful Accounts has a $5,000 credit balance before adjustment (same company as Q7).");
-  // Quiz 4: Smith Co.
-  set("q4",[9],"Q9: On September 17, 2027, the specific account of Smith Co. with a balance of $1,200 was deemed uncollectible and written off (Dr Allowance for Doubtful Accounts 1,200, Cr Accounts Receivable 1,200).");
-  // Quiz 4: Lourenco note
-  set("q4",[14,15,16],`${facts(q4[13])} (Recorded: Dr Notes Receivable 40,000, Cr Accounts Receivable 40,000.)`);
-  // Quiz 4: Randall
-  set("q4",[18],q4[17].q.split(" For how much")[0]);
-  // Quiz 4: Quiz 10.2 equipment
-  set("q4",[21,22],facts(q4[20]));
-})();
-
-/* ===================== HELPERS ===================== */
-const $ = s => document.querySelector(s);
-const app = $("#app");
-const fmt = n => (Math.round(n*100)/100).toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:2});
-const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const parseNum = s => { if(s==null) return NaN; const t=String(s).replace(/[$,\s]/g,"").replace(/^\((.*)\)$/,"-$1"); if(t==="") return NaN; return Number(t); };
-function shuffle(arr){ const a=arr.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
-const qPts = q => q.t==="cls" ? q.items.length*(q.ptsEach||1) : q.pts;
-const store = {
-  get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } },
-  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
-};
-
-function keyTable(entries, labels){
-  let h = "";
-  entries.forEach((lines,i)=>{
-    if(entries.length>1) h += `<div class="lbl">${esc(labels&&labels[i]?labels[i]:"Entry "+(i+1))}</div>`;
-    h += "<table>";
-    lines.filter(l=>l[1]>0).forEach(l=> h += `<tr><td class="a">${esc(l[0])}</td><td class="n">${fmt(l[1])}</td><td class="n"></td></tr>`);
-    lines.filter(l=>l[1]<0).forEach(l=> h += `<tr class="c"><td class="a">${esc(l[0])}</td><td class="n"></td><td class="n">${fmt(-l[1])}</td></tr>`);
-    h += "</table>";
-  });
-  return `<div class="key">${h}</div>`;
-}
-
-/* ===================== STATE ===================== */
-let S = null; // {quiz, order(mcmaps), idx, results:[]}
-
-function home(){
-  S = null;
-  let cards = QUIZZES.map(qz=>{
-    const total = qz.questions.reduce((s,q)=>s+qPts(q),0);
-    const best = store.get("ch910-best-"+qz.id);
-    const ch9 = qz.questions.filter(q=>TOPICS[q.topic].ch===9).length, ch10 = qz.questions.length-ch9;
-    return `<div class="card qcard"><h2>${esc(qz.title)}</h2><div class="meta">${esc(qz.sub)} · ${qz.questions.length} questions · ${total} pts · Ch 9: ${ch9} / Ch 10: ${ch10}</div>
-      <p>${esc(qz.blurb)}</p><div class="best">${best!=null?`Best score: ${best}%`:""}</div>
-      <button class="primary" onclick="start('${qz.id}')">Start ${esc(qz.title)}</button></div>`;
-  }).join("");
-  app.innerHTML = `<div class="grid three">${cards}</div>
-  <div class="card note"><b>How it works</b><ul>
-   <li>One question at a time. Answer, then tap <b>Check</b> to see whether you got it and why.</li>
-   <li><b>Journal entries:</b> pick each account from the list and enter the amount in the Debit <i>or</i> Credit column. Line order doesn't matter, and commas and $ signs are fine. You get partial credit per correct line.</li>
-   <li>Notes interest uses a <b>360-day year</b> for days, or months/12, the same as the slides.</li>
-   <li>At the end you get a breakdown by topic: what you did well, what to work on, and the rule to fix each weak spot.</li>
-  </ul></div>`;
-  window.scrollTo(0,0);
-}
-
-function start(id){
-  const quiz = QUIZZES.find(q=>q.id===id);
-  S = { quiz, idx:0, results:[], maps: quiz.questions.map(q=> q.t==="mc" ? shuffle(q.opts.map((_,i)=>i)) : null) };
-  render();
-}
-
-/* ===================== RENDER QUESTION ===================== */
-function render(){
-  const {quiz, idx} = S, q = quiz.questions[idx], n = quiz.questions.length;
-  const topic = TOPICS[q.topic];
-  let body = "";
-  if(q.t==="mc"){
-    body = `<div class="opts">` + S.maps[idx].map((oi,k)=>`<label class="opt" data-oi="${oi}"><input type="radio" name="mc" value="${oi}"><span>${esc(q.opts[oi])}</span></label>`).join("") + `</div>`;
-  } else if(q.t==="num"){
-    body = `<div class="numrow">${q.prefix?`<span>${q.prefix}</span>`:""}<input id="num" type="text" inputmode="decimal" autocomplete="off" placeholder="${q.dec?"0.00":"Amount"}">${q.suffix?`<span>${q.suffix}</span>`:""}</div>`;
-  } else if(q.t==="nums"){
-    body = `<div class="grid" style="gap:10px">` + q.parts.map((pt,i)=>`<div class="numrow"><span style="min-width:52px;font-weight:600">${esc(pt[0])}</span><span>$</span><input class="nump" data-i="${i}" type="text" inputmode="decimal" autocomplete="off" placeholder="Amount"></div>`).join("") + `</div>`;
-  } else if(q.t==="je"){
-    body = q.entries.map((lines,ei)=>{
-      const rows = Math.max(4, lines.length+1);
-      let h = q.entries.length>1 ? `<div class="entrylabel">${esc(q.labels?q.labels[ei]:"Entry "+(ei+1))}</div>` : "";
-      h += `<table class="je" data-e="${ei}"><thead><tr><th>Account</th><th>Debit</th><th>Credit</th><th></th></tr></thead><tbody>`;
-      for(let r=0;r<rows;r++) h += jeRow(q.accts);
-      h += `</tbody></table><button class="addline" onclick="addLine(${ei})">+ Add line</button>`;
-      return h;
-    }).join("");
-  } else if(q.t==="cls"){
-    body = `<div class="legend">${q.choices.map(c=>`<b>${c[0]}</b> = ${esc(c[1])}`).join(" · ")}</div><div class="cls">` +
-      q.items.map((it,i)=>`<div class="clsrow" data-i="${i}"><span>${esc(it[0])}</span><select><option value="">—</option>${q.choices.map(c=>`<option value="${c[0]}">${c[0]}</option>`).join("")}</select></div>`).join("") + `</div>`;
+function renderAnswer(a){
+  if (a == null) return "";
+  if (Array.isArray(a)) {
+    if (a.every(x => x && x.je)) return renderAnswer({ je: a.flatMap((x, k) => k ? [null, ...x.je] : x.je) });
+    return a.map(renderAnswer).join("");
   }
-  app.innerHTML = `
-  <div class="card">
-    <div class="qhead"><span class="qnum">Question ${idx+1} <span class="pts">of ${n}${q.src?` · from ${esc(q.src)}`:""}</span></span>
-      <span><span class="chip">Ch ${topic.ch} · ${esc(topic.name)}</span> <span class="pts">· ${qPts(q)} pt${qPts(q)>1?"s":""}</span></span></div>
-    <div class="progress"><div style="width:${(idx/n)*100}%"></div></div>
-    ${q.ctx?`<div class="setup"><div class="setuplbl">Problem setup (from earlier parts)</div>${q.ctx}</div>`:""}
-    <div class="prompt">${q.q}</div>
-    <div id="answer">${body}</div>
-    <div class="warnmsg" id="warn"></div>
-    <div id="fb"></div>
-    <div class="actions">
-      <button onclick="if(confirm('Leave this quiz? Your progress will be lost.')) home()">Quit</button>
-      <button class="primary" id="go" onclick="check()">Check answer</button>
-    </div>
-  </div>`;
-  if(q.t==="mc"){
-    app.querySelectorAll(".opt").forEach(el=>el.addEventListener("click",()=>{
-      if(el.classList.contains("locked")) return;
-      app.querySelectorAll(".opt").forEach(o=>o.classList.remove("sel")); el.classList.add("sel"); el.querySelector("input").checked=true;
-    }));
-  }
-  if(q.t==="je") wireJE();
-  if(q.t==="num"){ const i=$("#num"); i.focus({preventScroll:true}); i.addEventListener("keydown",e=>{ if(e.key==="Enter") $("#go").click(); }); }
-  window.scrollTo(0,0);
+  if (typeof a === "string") return `<div>${a}</div>`;
+  if (a.je) return `<div class="tablewrap"><table class="je"><colgroup><col><col class="w"><col class="w"></colgroup><thead><tr><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr></thead><tbody>${a.je.map(r => r === null ? `<tr class="gap"><td colspan="3"></td></tr>` :
+      `<tr><td class="${r[2] !== "" && r[1] === "" ? "cr" : ""}">${r[0]}</td><td class="num">${fmt(r[1])}</td><td class="num">${fmt(r[2])}</td></tr>`).join("")}</tbody></table></div>`;
+  if (a.table) { const {head, rows} = a.table; const numeric = c => /^[\s$(),\d.<>\/b–-]*$/.test(String(c)) && /\d/.test(String(c));
+    return `<div class="tablewrap"><table class="grid"><thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td class="${numeric(c)?"num":""}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; }
+  return "";
 }
 
-function jeRow(acctKey){
-  const opts = ACCTS[acctKey].map(a=>`<option>${esc(a)}</option>`).join("");
-  return `<tr><td class="acct"><select><option value="">— select account —</option>${opts}</select></td><td class="amt"><input class="dr" type="text" inputmode="decimal" autocomplete="off" placeholder="Debit"></td><td class="amt"><input class="cr" type="text" inputmode="decimal" autocomplete="off" placeholder="Credit"></td><td class="mark"></td></tr>`;
-}
-function addLine(ei){
-  const q = S.quiz.questions[S.idx];
-  const tb = app.querySelector(`table.je[data-e="${ei}"] tbody`);
-  tb.insertAdjacentHTML("beforeend", jeRow(q.accts)); wireJE();
-}
-function wireJE(){
-  app.querySelectorAll("table.je tbody tr").forEach(tr=>{
-    if(tr.dataset.w) return; tr.dataset.w=1;
-    const dr=tr.querySelector(".dr"), cr=tr.querySelector(".cr");
-    const upd=()=>{ tr.classList.toggle("cr", cr.value.trim()!=="" && dr.value.trim()===""); };
-    dr.addEventListener("input",upd); cr.addEventListener("input",upd);
-  });
-}
+function tagBadges(t){ return t === "adj" ? `<span class="badge adj">Adjusting entries</span>` : t === "inv" ? `<span class="badge inv">Inventory</span>` : ""; }
 
-/* ===================== CHECK ===================== */
-function check(){
-  const q = S.quiz.questions[S.idx];
-  const warn = $("#warn"); warn.textContent="";
-  let score=0, max=qPts(q), resp=null, status="bad", detail="";
-
-  if(q.t==="mc"){
-    const sel = app.querySelector('input[name="mc"]:checked');
-    if(!sel){ warn.textContent="Pick an answer first."; return; }
-    const v = +sel.value; resp = q.opts[v];
-    score = v===q.a ? max : 0;
-    app.querySelectorAll(".opt").forEach(el=>{
-      el.classList.add("locked"); el.querySelector("input").disabled=true;
-      const oi=+el.dataset.oi; if(oi===q.a) el.classList.add("right"); else if(oi===v) el.classList.add("wrong");
-    });
-  }
-  else if(q.t==="num"){
-    const raw = $("#num").value, v = parseNum(raw);
-    if(isNaN(v)){ warn.textContent="Enter a number (commas and $ are fine)."; return; }
-    resp = raw;
-    const tol = q.tol!=null ? q.tol : 0.5;
-    score = Math.abs(v-q.a) <= tol ? max : 0;
-    $("#num").disabled = true;
-    detail = `<p><b>Correct answer:</b> ${q.prefix||""}${q.dec?q.a.toFixed(q.dec):fmt(q.a)}${q.suffix?" "+q.suffix:""}${score?"":` · <b>Your answer:</b> ${esc(raw)}`}</p>`;
-  }
-  else if(q.t==="nums"){
-    const ins=[...app.querySelectorAll(".nump")], vals=ins.map(i=>parseNum(i.value));
-    if(vals.some(isNaN)){ warn.textContent="Fill in every year (commas and $ are fine)."; return; }
-    let right=0;
-    ins.forEach((inp,i)=>{ const ok=Math.abs(vals[i]-q.parts[i][1])<=0.5; if(ok) right++; inp.disabled=true; inp.style.borderColor= ok?"var(--good)":"var(--bad)"; });
-    score = Math.round(max*right/q.parts.length*2)/2; if(right===q.parts.length) score=max;
-    resp = q.parts.map((pt,i)=>`${pt[0]}: ${ins[i].value}`).join(" · ");
-    detail = `<p><b>Correct:</b> ${q.parts.map(pt=>`${esc(pt[0])} = $${fmt(pt[1])}`).join(" · ")}${right===q.parts.length?"":` · <b>Yours:</b> ${esc(resp)}`}</p>`;
-  }
-  else if(q.t==="je"){
-    const tables = app.querySelectorAll("table.je");
-    let userEntries=[], bad=false, any=false;
-    tables.forEach(tb=>{
-      const lines=[];
-      tb.querySelectorAll("tbody tr").forEach(tr=>{
-        const a=tr.querySelector("select").value, d=parseNum(tr.querySelector(".dr").value), c=parseNum(tr.querySelector(".cr").value);
-        const hasD=!isNaN(d)&&d!==0, hasC=!isNaN(c)&&c!==0;
-        if(!a && !hasD && !hasC) return;
-        any=true;
-        if(!a || (hasD&&hasC) || (!hasD&&!hasC)){ bad=true; return; }
-        lines.push({a, v: hasD? Math.round(d*100)/100 : -Math.round(c*100)/100, tr});
+function build(){
+  const main = $("#main");
+  const byCh = {};
+  QUIZZES.forEach(z => (byCh[z.ch] ||= []).push(z));
+  let html = "";
+  Object.keys(byCh).sort((a,b)=>a-b).forEach(ch => {
+    html += `<section class="chapter" id="ch${ch}" data-ch="${ch}"><h2><small>Chapter ${ch}</small>${CH[ch]}</h2>`;
+    byCh[ch].forEach(z => {
+      const label = z.label || `Quiz ${z.id}`;
+      const qTag = z.tag || null;
+      const hasTopic = !!qTag || z.questions.some(q => q.tag);
+      const mcCount = z.questions.filter(q => q.opts).length;
+      html += `<article class="quiz${z.final ? " final open" : ""}" id="${slug(z.id)}" data-final="${!!z.final}" data-topic="${hasTopic}">
+        <div class="qhead" role="button" tabindex="0" aria-expanded="${!!z.final}">
+          <span class="caret" aria-hidden="true">▶</span>
+          <span class="qnum">${label}</span>
+          <span class="qtitle">${z.title} ${z.final ? `<span class="badge final">★ On the final</span>` : ""} ${qTag ? tagBadges(qTag) : ""}</span>
+          <span class="qmeta">${z.questions.length} question${z.questions.length>1?"s":""}</span>
+        </div>
+        <div class="qbody">
+          <div class="qtools">${mcCount ? `<span class="score" data-mc="${mcCount}">0 / ${mcCount} multiple choice right</span>` : `<span class="score"></span>`}
+            <button class="ghost" data-act="show">Show all answers</button><button class="ghost" data-act="hide">Hide answers</button></div>
+          ${z.intro ? `<div class="intro">${z.intro}</div>` : ""}`;
+      let auto = 0;
+      z.questions.forEach(q => {
+        const n = q.n || ++auto; if (q.n) auto = q.n;
+        const t = q.tag || null;
+        html += `<div class="q${t ? " hl " + t : ""}" data-topic="${!!(t || qTag)}">
+          <p class="qtext"><span class="n">${n}.</span>${q.q} ${t ? tagBadges(t) : ""}</p>`;
+        if (q.opts) {
+          html += `<div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}" data-c="${q.c}"><span class="L">${String.fromCharCode(65+i)}</span><span>${o}</span></button>`).join("")}</div>`;
+          html += `<button class="reveal">Show answer</button>`;
+          html += `<div class="ans"><div class="lbl">Answer</div><div><b>${String.fromCharCode(65+q.c)}. ${q.opts[q.c]}</b></div><p class="why">${q.why||""}</p></div>`;
+        } else {
+          html += `<button class="reveal">Show answer</button><div class="ans"><div class="lbl">Answer</div>${renderAnswer(q.a)}${q.why?`<p class="why">${q.why}</p>`:""}</div>`;
+        }
+        html += `</div>`;
       });
-      userEntries.push(lines);
+      if (z.note) html += `<p class="note">${z.note}</p>`;
+      html += `</div></article>`;
     });
-    if(!any){ warn.textContent="Enter at least one line."; return; }
-    if(bad){ warn.textContent="Each line needs an account and an amount in either Debit or Credit (not both)."; return; }
-    let matched=0, denom=0;
-    q.entries.forEach((corr,ei)=>{
-      const pool = corr.map(l=>({a:l[0], v:l[1], used:false}));
-      const ul = userEntries[ei]||[];
-      ul.forEach(u=>{
-        const hit = pool.find(p=>!p.used && p.a===u.a && Math.abs(p.v-u.v)<0.005);
-        const mark = u.tr.querySelector(".mark");
-        if(hit){ hit.used=true; matched++; mark.textContent="✓"; mark.style.color="var(--good)"; }
-        else { mark.textContent="✗"; mark.style.color="var(--bad)"; }
-      });
-      denom += Math.max(corr.length, ul.length);
-    });
-    score = Math.round(max*matched/denom*2)/2;
-    if(matched===denom) score=max;
-    resp = userEntries.map(e=>e.map(l=>`${l.a} ${l.v>0?"Dr":"Cr"} ${fmt(Math.abs(l.v))}`).join("; ")).join(" | ");
-    app.querySelectorAll("table.je select, table.je input, .addline").forEach(el=>el.disabled=true);
-    detail = `<p><b>Correct entry:</b></p>${keyTable(q.entries,q.labels)}`;
-  }
-  else if(q.t==="cls"){
-    const rows = app.querySelectorAll(".clsrow");
-    let blank=false; rows.forEach(r=>{ if(!r.querySelector("select").value) blank=true; });
-    if(blank){ warn.textContent="Classify every item first."; return; }
-    let right=0; resp=[];
-    rows.forEach(r=>{
-      const i=+r.dataset.i, v=r.querySelector("select").value, ok=v===q.items[i][1];
-      if(ok) right++; resp.push(v);
-      r.classList.add(ok?"right":"wrong"); r.querySelector("select").disabled=true;
-      if(!ok) r.querySelector("span").insertAdjacentHTML("beforeend",` <b style="color:var(--good)">→ ${q.items[i][1]}</b>`);
-    });
-    score = right*(q.ptsEach||1);
-    resp = resp.join(",");
-  }
-
-  status = score>=max ? "good" : (score>0 ? "part" : "bad");
-  const head = status==="good" ? "Correct" : status==="part" ? `Partly correct (${score} of ${max} pts)` : "Not quite";
-  $("#fb").innerHTML = `<div class="feedback ${status}"><h3>${head}</h3><div class="exp">${detail}${q.exp}</div></div>`;
-  S.results[S.idx] = {score, max, resp, status};
-  const go = $("#go");
-  const last = S.idx === S.quiz.questions.length-1;
-  go.textContent = last ? "See my results" : "Next question";
-  go.onclick = ()=>{ if(last) results(); else { S.idx++; render(); } };
-  $("#fb").scrollIntoView({behavior:"smooth",block:"nearest"});
-}
-
-/* ===================== RESULTS ===================== */
-function lvl(p){ return p>=0.8?"good":p>=0.6?"mid":"bad"; }
-function results(){
-  const {quiz, results:R} = S;
-  const qs = quiz.questions;
-  const got = R.reduce((s,r)=>s+r.score,0), tot = R.reduce((s,r)=>s+r.max,0);
-  const pct = Math.round(got/tot*100);
-  const prev = store.get("ch910-best-"+quiz.id);
-  if(prev==null || pct>prev) store.set("ch910-best-"+quiz.id, pct);
-
-  const byTopic = {}, byCh = {9:{g:0,t:0},10:{g:0,t:0}};
-  qs.forEach((q,i)=>{
-    const k=q.topic; byTopic[k]=byTopic[k]||{g:0,t:0,miss:[],qs:[]};
-    byTopic[k].g+=R[i].score; byTopic[k].t+=R[i].max; byTopic[k].qs.push(i+1);
-    if(R[i].status!=="good") byTopic[k].miss.push(i+1);
-    byCh[TOPICS[k].ch].g+=R[i].score; byCh[TOPICS[k].ch].t+=R[i].max;
+    html += `</section>`;
   });
-  const topicKeys = Object.keys(TOPICS).filter(k=>byTopic[k]);
-  const strong = topicKeys.filter(k=>byTopic[k].g/byTopic[k].t>=0.8);
-  const weak = topicKeys.filter(k=>byTopic[k].g/byTopic[k].t<0.8).sort((a,b)=>byTopic[a].g/byTopic[a].t - byTopic[b].g/byTopic[b].t);
+  main.innerHTML = html;
 
-  let verdict;
-  if(pct>=90) verdict="Exam-ready on this set. Spot-check anything you missed below, then try another quiz to confirm.";
-  else if(pct>=80) verdict="Solid. A couple of topics are costing you points. Fix those rules and you're in A territory.";
-  else if(pct>=70) verdict="Getting there. The weak spots below are where the exam points are. Review each rule, then retake.";
-  else verdict="Focus time. Work through the rules below one topic at a time, re-read the matching slides, then retake this quiz.";
-
-  const bar = (label,g,t)=>{ const p=g/t; return `<div class="bar"><span>${esc(label)}</span><span class="pct">${Math.round(p*100)}%</span><div class="track"><div class="lvl-${lvl(p)}" style="width:${Math.max(p*100,2)}%"></div></div></div>`; };
-
-  // Mistake-pattern notes based on specific misses
-  const patterns = [];
-  const missedIn = k => byTopic[k] && byTopic[k].miss.length>0;
-  if(missedIn("wo")||missedIn("allow")) patterns.push("Watch which write-off method the problem uses. With an allowance, a write-off is <b>Dr Allowance, Cr A/R</b>, and net realizable value doesn't change.");
-  if(missedIn("est")) patterns.push("Before computing bad debts, ask: is this % of <b>sales</b> (the answer is the expense, ignore the balance) or % of <b>receivables/aging</b> (the answer is the target balance, so adjust for the existing balance and add back a debit balance)?");
-  if(missedIn("nrdates")) patterns.push("For maturity dates, write the running-total table every time: omit the issue day, include the due day, and stop when you hit the term.");
-  if(missedIn("nrentries")) patterns.push("For accrued interest, check whether cash has actually moved. If not, use Interest Receivable, not Cash. On the honor date, clear the receivable and record only the new interest as revenue.");
-  if(missedIn("ddb")) patterns.push("DDB: rate × <b>book value</b>, no salvage subtracted. Prorate by months only in the first year, and use cost − depreciation so far as next year's base.");
-  if(missedIn("rev")) patterns.push("Revised depreciation: book value − <b>new</b> salvage, ÷ <b>remaining</b> life. If the problem gives a new <i>total</i> life, subtract the years already used.");
-  if(missedIn("disp")) patterns.push("Disposals: update depreciation first, then book value = cost − accumulated depreciation. Proceeds above book value → gain (credit). Proceeds below → loss (debit).");
-  if(missedIn("cost")) patterns.push("Costs: ask whether this is needed to get <i>this</i> asset ready for use. Razing goes to Land, the parking lot to LI, architect/permits/construction interest to Buildings, and license or annual insurance is expensed.");
-
-  const weakHTML = weak.length ? weak.map(k=>{
-    const p=byTopic[k].g/byTopic[k].t, t=TOPICS[k];
-    return `<div class="fix ${p>=0.6?"mid":""}"><h4>${esc(t.name)} · ${Math.round(p*100)}%</h4><p>${t.tip}</p><p class="missed">Missed: Q${byTopic[k].miss.join(", Q")} · Review: ${esc(t.slides)}</p></div>`;
-  }).join("") : `<p>Nothing below 80%. Nice work.</p>`;
-
-  const strongHTML = strong.length ? `<ul class="wins">${strong.map(k=>{
-    const b=byTopic[k]; return `<li><b>${esc(TOPICS[k].name)}</b>: ${Math.round(b.g/b.t*100)}% (${b.qs.length} question${b.qs.length>1?"s":""}${b.miss.length?`, small slip on Q${b.miss.join(", Q")}`:", all correct"})</li>`;
-  }).join("")}</ul>` : `<p>No topic reached 80% yet. Start with the lowest-scoring topic in the list below.</p>`;
-
-  const missedQs = qs.map((q,i)=>({q,i,r:R[i]})).filter(x=>x.r.status!=="good");
-  const reviewHTML = missedQs.length ? missedQs.map(({q,i,r})=>{
-    let key = q.t==="mc" ? `<p><b>Answer:</b> ${esc(q.opts[q.a])}</p><p><b>You chose:</b> ${esc(r.resp)}</p>`
-      : q.t==="num" ? `<p><b>Answer:</b> ${q.prefix||""}${q.dec?q.a.toFixed(q.dec):fmt(q.a)} · <b>You entered:</b> ${esc(r.resp)}</p>`
-      : q.t==="nums" ? `<p><b>Answer:</b> ${q.parts.map(pt=>`${esc(pt[0])} = $${fmt(pt[1])}`).join(" · ")} · <b>You entered:</b> ${esc(r.resp)}</p>`
-      : q.t==="je" ? keyTable(q.entries,q.labels)
-      : `<p><b>Answers:</b> ${q.items.map(it=>`${esc(it[0])} → ${it[1]}`).join("; ")}</p>`;
-    return `<details class="rev"><summary>Q${i+1}${q.src?` (${esc(q.src)})`:""} · ${esc(TOPICS[q.topic].name)} (${r.score}/${r.max})</summary>${q.ctx?`<div class="setup" style="margin-top:8px"><div class="setuplbl">Problem setup</div>${q.ctx}</div>`:""}<div class="prompt" style="margin-top:8px">${q.q}</div><div class="exp">${key}${q.exp}</div></details>`;
-  }).join("") : `<p>You didn't miss anything. Try the other quizzes.</p>`;
-
-  const others = QUIZZES.filter(z=>z.id!==quiz.id);
-  app.innerHTML = `
-  <div class="card">
-    <div class="note">${esc(quiz.title)} · results</div>
-    <div class="scoreline"><div class="scorebig">${pct}%</div><div><div><b>${fmt(got)} / ${tot} points</b> · ${R.filter(r=>r.status==="good").length} of ${qs.length} fully correct</div><div class="grade">${verdict}</div></div></div>
-  </div>
-  <div class="card"><h2 class="sec">By chapter</h2><div class="bars">
-    ${byCh[9].t?bar("Chapter 9 · Receivables",byCh[9].g,byCh[9].t):""}
-    ${byCh[10].t?bar("Chapter 10 · Plant assets, natural resources & intangibles",byCh[10].g,byCh[10].t):""}
-  </div></div>
-  <div class="card"><h2 class="sec">By topic</h2><div class="bars">${topicKeys.map(k=>bar(TOPICS[k].name,byTopic[k].g,byTopic[k].t)).join("")}</div></div>
-  <div class="card"><h2 class="sec">What you did well</h2>${strongHTML}</div>
-  <div class="card"><h2 class="sec">What to work on</h2>${weakHTML}
-    ${patterns.length?`<h2 class="sec" style="margin-top:16px">Rules to drill before the exam</h2><ul>${patterns.map(p=>`<li style="margin:6px 0">${p}</li>`).join("")}</ul>`:""}
-  </div>
-  <div class="card"><h2 class="sec">Review missed questions</h2>${reviewHTML}</div>
-  <div class="actions">
-    <button onclick="home()">All quizzes</button>
-    ${others.map(z=>`<button onclick="start('${z.id}')">Try ${esc(z.title)}</button>`).join("")}
-    <button class="primary" onclick="start('${quiz.id}')">Retake ${esc(quiz.title)}</button>
-  </div>`;
-  window.scrollTo(0,0);
+  $("#chapNav").innerHTML = Object.keys(byCh).sort((a,b)=>a-b).map(ch=>`<a href="#ch${ch}">Ch ${ch}</a>`).join("");
+  $("#finalLinks").innerHTML = QUIZZES.filter(z=>z.final).map(z=>`<a href="#${slug(z.id)}">★ Quiz ${z.id} · ${z.title}</a>`).join("");
 }
 
-home();
+function updateScore(quiz){
+  const s = $(".score[data-mc]", quiz); if (!s) return;
+  const right = $$(".opts", quiz).filter(o => o.dataset.first === "right").length;
+  s.textContent = `${right} / ${s.dataset.mc} multiple choice right`;
+}
+function toggleQuiz(quiz, open){
+  const o = open ?? !quiz.classList.contains("open");
+  quiz.classList.toggle("open", o);
+  $(".qhead", quiz).setAttribute("aria-expanded", o);
+}
+
+document.addEventListener("click", e => {
+  const head = e.target.closest(".qhead"); if (head) return toggleQuiz(head.parentElement);
+  const opt = e.target.closest(".opt");
+  if (opt && !opt.disabled) {
+    const q = opt.closest(".q"), box = opt.parentElement, c = +opt.dataset.c, i = +opt.dataset.i;
+    if (!box.dataset.first) box.dataset.first = (i === c) ? "right" : "wrong";
+    opt.classList.add(i === c ? "right" : "wrong");
+    if (i === c) { $$(".opt", box).forEach(b => b.disabled = true); q.classList.add("shown"); $(".reveal", q).textContent = "Hide answer"; }
+    updateScore(opt.closest(".quiz"));
+    return;
+  }
+  const rv = e.target.closest(".reveal");
+  if (rv) { const q = rv.closest(".q"); const on = q.classList.toggle("shown"); rv.textContent = on ? "Hide answer" : "Show answer";
+    if (on) { const box = $(".opts", q); if (box) $$(".opt", box).forEach(b => { if (+b.dataset.i === +b.dataset.c) b.classList.add("right"); b.disabled = true; }); }
+    return; }
+  const act = e.target.closest("[data-act]");
+  if (act) { const quiz = act.closest(".quiz"); const show = act.dataset.act === "show";
+    $$(".q", quiz).forEach(q => { q.classList.toggle("shown", show); $(".reveal", q).textContent = show ? "Hide answer" : "Show answer";
+      const box = $(".opts", q); if (box) { if (show) $$(".opt", box).forEach(b => { if (+b.dataset.i === +b.dataset.c) b.classList.add("right"); b.disabled = true; }); else resetOpts(box); } });
+    updateScore(quiz); return; }
+  const chip = e.target.closest(".chip");
+  if (chip) { $$(".chip").forEach(c => c.setAttribute("aria-pressed", c === chip)); applyFilter(chip.dataset.f); }
+});
+document.addEventListener("keydown", e => { const head = e.target.closest?.(".qhead"); if (head && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggleQuiz(head.parentElement); } });
+
+function resetOpts(box){ delete box.dataset.first; $$(".opt", box).forEach(b => { b.classList.remove("right","wrong"); b.disabled = false; }); }
+
+function applyFilter(f){
+  $$(".quiz").forEach(z => {
+    const show = f === "all" || (f === "final" && z.dataset.final === "true") || (f === "topic" && z.dataset.topic === "true");
+    z.classList.toggle("hidden", !show);
+    if (f !== "all" && show) toggleQuiz(z, true);
+    $$(".q", z).forEach(q => q.classList.toggle("hidden", f === "topic" && q.dataset.topic !== "true"));
+  });
+  $$(".chapter").forEach(c => c.classList.toggle("hidden", !$$(".quiz:not(.hidden)", c).length));
+  $$("#chapNav a").forEach(a => a.classList.toggle("hidden", $(a.getAttribute("href")).classList.contains("hidden")));
+}
+
+$("#expandAll").addEventListener("click", e => { const open = e.target.textContent === "Expand all"; $$(".quiz:not(.hidden)").forEach(z => toggleQuiz(z, open)); e.target.textContent = open ? "Collapse all" : "Expand all"; });
+$("#resetAll").addEventListener("click", () => { $$(".q").forEach(q => { q.classList.remove("shown"); $(".reveal", q).textContent = "Show answer"; const b = $(".opts", q); if (b) resetOpts(b); }); $$(".quiz").forEach(updateScore); });
+
+build();
+if (location.hash) { const t = document.querySelector(location.hash); if (t?.classList.contains("quiz")) toggleQuiz(t, true); }
 </script>
 </body>
 </html>
