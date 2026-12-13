@@ -130,6 +130,9 @@ ol.facts{margin:6px 0;padding-left:1.5em}ol.facts li{margin:2px 0}ol.facts ol{li
 .pick td select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 7px}
 .pick td select.ok{border-color:var(--ok);background:var(--ok-bg)}.pick td select.bad{border-color:var(--bad);background:var(--bad-bg)}
 .tablewrap{overflow-x:auto}
+.prog[title]:not([title=""]){cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+@keyframes qflash{0%,60%{background:var(--gold-bg)}100%{background:transparent}}
+.q.flash{animation:qflash 2s ease-out;border-radius:8px}
 table.ws{border:1px solid var(--ink);font-size:.86rem;background:var(--card)}
 table.ws th,table.ws td{border:1px solid var(--line);padding:3px 6px}
 table.ws th{text-align:center;font-weight:700;color:var(--ink)}
@@ -947,10 +950,12 @@ function updateScore(quiz){
   const boxes = $$(".opts, .try", quiz);
   const right = boxes.filter(o => o.dataset.first === "right").length;
   const tried = boxes.filter(o => o.dataset.first).length, mc = +s.dataset.mc;
+  boxes.forEach(o => o.closest(".q").classList.toggle("todo", !o.dataset.first));
   s.textContent = `${right} / ${mc} right on first try`;
   const pr = $(".prog", quiz);
   pr.classList.toggle("done", tried === mc);
   pr.textContent = !tried ? "" : tried === mc ? `✓ Done · ${right}/${mc} right` : `${tried}/${mc} answered`;
+  pr.title = tried && tried < mc ? "Go to the next question you haven't answered" : "";
 }
 function toggleQuiz(quiz, open){
   const o = open ?? !quiz.classList.contains("open");
@@ -959,6 +964,11 @@ function toggleQuiz(quiz, open){
 }
 
 document.addEventListener("click", e => {
+  const pr = e.target.closest(".prog");
+  if (pr && pr.title) { const quiz = pr.closest(".quiz"); toggleQuiz(quiz, true);
+    const q = $$(".q.todo", quiz).find(x => !x.classList.contains("hidden")) || $(".q.todo", quiz);
+    if (q) { q.scrollIntoView({ behavior: "smooth", block: "center" }); q.classList.remove("flash"); void q.offsetWidth; q.classList.add("flash"); }
+    return; }
   const head = e.target.closest(".qhead"); if (head) return toggleQuiz(head.parentElement);
   const opt = e.target.closest(".opt");
   if (opt && !opt.disabled) {
@@ -980,7 +990,7 @@ document.addEventListener("click", e => {
     if (act.dataset.act === "hide") { $$(".q", quiz).forEach(q => { q.classList.remove("shown"); $(".reveal", q).textContent = "Show answer"; }); return; }
     if (act.dataset.act === "reset" && !confirm("Clear your answers for this quiz and start over?")) return;
     $$(".q", quiz).forEach(q => { q.classList.toggle("shown", show); $(".reveal", q).textContent = show ? "Hide answer" : "Show answer";
-      const box = $(".opts", q); if (box) { if (show) $$(".opt", box).forEach(b => { if (+b.dataset.i === +b.dataset.c) b.classList.add("right"); b.disabled = true; }); else resetOpts(box); }
+      const box = $(".opts", q); if (box) { if (show && !box.dataset.first) box.dataset.first = "revealed"; if (show) $$(".opt", box).forEach(b => { if (+b.dataset.i === +b.dataset.c) b.classList.add("right"); b.disabled = true; }); else resetOpts(box); }
       const tr = $(".try", q); if (tr) { if (show) { if (!tr.dataset.first) tr.dataset.first = "revealed"; } else resetTry(tr); } });
     updateScore(quiz); return; }
   const chip = e.target.closest(".chip");
@@ -1026,6 +1036,9 @@ function loadProgress(){
   $$(".q[data-k]").forEach(q => {
     const st = data[q.dataset.k]; if (!st) return;
     const box = $(".opts", q), tr = $(".try", q);
+    if (box && !st.f) { const c = +$(".opt", box).dataset.c, p0 = (st.p || [])[0];
+      if (p0 != null) { st.f = p0 === c ? "right" : "wrong"; st.fp = p0; } else if (st.s) st.f = "revealed"; }
+    if (tr && !st.f && st.s) st.f = "revealed";
     if (box) { if (st.f) box.dataset.first = st.f; if (st.fp != null) box.dataset.pick = st.fp;
       (st.p || []).forEach(i => { const b = $(`.opt[data-i="${i}"]`, box); if (b) b.classList.add(i === +b.dataset.c ? "right" : "wrong"); });
       if ((st.p || []).includes(+$(".opt", box).dataset.c)) $$(".opt", box).forEach(b => b.disabled = true); }
