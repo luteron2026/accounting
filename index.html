@@ -115,7 +115,20 @@ table.je tr.gap td{height:10px;padding:0}
 table.grid th{border-bottom:1px solid var(--line);font-size:.82rem;color:var(--muted)}
 table.grid td{border-bottom:1px solid var(--line)}
 table.mini{margin:8px 0;font-size:.9rem}
-table.mini th{font-size:.8rem;color:var(--muted);border-bottom:1px solid var(--line)}
+table.mini th{font-size:.8rem;color:var(--muted);border-bottom:1px solid var(--line);text-align:left}
+table.mini td,table.mini th{padding:3px 16px 3px 0;vertical-align:top}
+table.mini td.num,table.mini th.num{text-align:right;font-variant-numeric:tabular-nums}
+table.mini tr.tot td{border-top:1px solid var(--line);font-weight:700}
+.xp{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.xp.on{display:flex}
+.xp .box{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;max-width:760px;width:100%;max-height:90vh;display:flex;flex-direction:column;gap:10px;padding:16px 18px}
+.xp h3{margin:0;font-size:1.1rem}.xp p{margin:0;color:var(--muted);font-size:.9rem}
+.xp textarea{flex:1;min-height:320px;font:13px/1.45 ui-monospace,Consolas,monospace;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px;resize:vertical}
+.xp .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.given{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:flex-start;margin:6px 0}
+ol.facts{margin:6px 0;padding-left:1.5em}ol.facts li{margin:2px 0}ol.facts ol{list-style:lower-alpha;padding-left:1.4em}
+.pick td select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 7px}
+.pick td select.ok{border-color:var(--ok);background:var(--ok-bg)}.pick td select.bad{border-color:var(--bad);background:var(--bad-bg)}
 .tablewrap{overflow-x:auto}
 .try{margin:8px 0 6px;display:grid;gap:8px}
 .blanks{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end}
@@ -143,7 +156,7 @@ footer{color:var(--muted);font-size:.85rem;padding:30px 0 50px;border-top:1px so
 <header class="hero"><div class="wrap">
   <div class="eyebrow">Accounting Fundamentals 1 · Chapters 1–12</div>
   <h1>Final Exam Quiz Review</h1>
-  <p class="lede" id="lede">Every class quiz, grouped by quiz, with the correct answer and a short explanation for each question. For multiple choice, tap an option to check yourself. For numbers and journal entries, type your answer and tap <b>Check</b> to grade it. For everything else, work it out first, then tap <b>Show answer</b>. Your progress is saved in this browser, so you can leave and pick up where you left off.</p>
+  <p class="lede" id="lede">Every class quiz, grouped by quiz, with the correct answer and a short explanation for each question. For multiple choice, tap an option to check yourself. For numbers, journal entries and classification tables, type or pick your answer and tap <b>Check</b> to grade it. Journal entries can be entered in any order. Your progress is saved in this browser, so you can leave and pick up where you left off.</p>
   <div class="exam">
     <h2>★ What the professor said is on the final</h2>
     <ul>
@@ -162,6 +175,7 @@ footer{color:var(--muted);font-size:.85rem;padding:30px 0 50px;border-top:1px so
     <button class="chip gold" data-f="final" aria-pressed="false">★ Final quizzes only</button>
     <button class="chip teal" data-f="topic" aria-pressed="false">Adjusting &amp; inventory</button>
     <span class="spacer"></span>
+    <button class="ghost" id="exportMissed" title="Copy or download every question you missed, ready to paste into an AI tutor">Export missed</button>
     <button class="ghost" id="expandAll">Expand all</button>
     <button class="ghost" id="resetAll">Reset</button>
   </div>
@@ -176,6 +190,10 @@ footer{color:var(--muted);font-size:.85rem;padding:30px 0 50px;border-top:1px so
 // Entry helper: rows of [account, debit, credit]; credits are indented automatically.
 const J = (...rows) => ({ je: rows });
 const T = (head, rows) => ({ table: { head, rows } });
+// Data shown inside a question: M(head, rows) is a small table; a row starting with "=" is a totals row.
+const money = v => typeof v === "number" ? "$" + v.toLocaleString("en-US") : v;
+const M = (head, rows) => `<table class='mini'>${head ? `<tr>${head.map((h, i) => `<th class='${i && /^[\d$,.?]*$/.test(money(rows[0][i])) ? "num" : ""}'>${h}</th>`).join("")}</tr>` : ""}${rows.map(r => { const tot = r[0][0] === "="; return `<tr${tot ? " class='tot'" : ""}>${r.map((c, i) => `<td class='${i && /^[\d$,.?]*$/.test(money(c)) ? "num" : ""}'>${i ? money(c) : tot ? c.slice(1) : c}</td>`).join("")}</tr>`; }).join("")}</table>`;
+const OL = items => `<ol class='facts'>${items.map(x => Array.isArray(x) ? `<li>${x[0]}<ol>${x.slice(1).map(y => `<li>${y}</li>`).join("")}</ol></li>` : `<li>${x}</li>`).join("")}</ol>`;
 
 const QUIZZES = [
 /* ============================ CHAPTER 1 ============================ */
@@ -209,7 +227,8 @@ const QUIZZES = [
     a: "<b>$152,000</b>", why: "Liabilities = Assets − Owner's Equity = $252,000 − $100,000." },
   { q: "Columbia River Restaurant has total liabilities of $50,000 and owner's equity of $80,000. What are total assets?",
     a: "<b>$130,000</b>", why: "Assets = Liabilities + Owner's Equity = $50,000 + $80,000." },
-  { q: "Classify each item as an Asset, Liability, or Owner's Equity: Accounts receivable, Accounts payable, Owner's Capital, Utilities expense, Equipment.",
+  { q: "Classify each item as an Asset, Liability, or Owner's Equity.",
+    pick: { cols: [{ head: "Classification", choices: ["Asset", "Liability", "Owner's equity"] }], rows: [["Accounts receivable", "Asset"], ["Accounts payable", "Liability"], ["Owner's Capital", "Owner's equity"], ["Utilities expense", "Owner's equity"], ["Equipment", "Asset"]] },
     a: T(["Item", "Classification"], [["Accounts receivable", "Asset"], ["Accounts payable", "Liability"], ["Owner's Capital", "Owner's equity"], ["Utilities expense", "Owner's equity (expenses reduce equity)"], ["Equipment", "Asset"]]),
     why: "Expenses are not liabilities. They are decreases in owner's equity, so they classify under owner's equity." },
 ]},
@@ -221,7 +240,7 @@ const QUIZZES = [
   { q: "Owner's equity at the end of the year was:",
     opts: ["$200,000", "$480,000", "$370,000", "$310,000"], c: 0,
     why: "Beginning equity = $320,000 − $240,000 = $80,000. Ending equity = $80,000 + $180,000 net income − $60,000 drawings = <b>$200,000</b>." },
-  { q: "Mirah Company has the following at December 31: Revenues $340,000; Owner's Capital (1/1) $140,000; Equipment $80,000; Expenses $240,000; Cash $90,000; Owner's Drawings $20,000; Supplies $20,000; Accounts payable $40,000; Accounts receivable $70,000. Mirah's assets on December 31 are",
+  { q: "Mirah Company has the following at December 31:" + M(null, [["Revenues", 340000], ["Owner's Capital (1/1)", 140000], ["Equipment", 80000], ["Expenses", 240000], ["Cash", 90000], ["Owner's Drawings", 20000], ["Supplies", 20000], ["Accounts payable", 40000], ["Accounts receivable", 70000]]) + "Mirah's assets on December 31 are",
     opts: ["$190,000", "$260,000", "$480,000", "$360,000"], c: 1,
     why: "Assets only: Equipment $80,000 + Cash $90,000 + Supplies $20,000 + Accounts receivable $70,000 = $260,000." },
   { q: "Which one of the following is <b>not</b> a part of an account?",
@@ -234,7 +253,9 @@ const QUIZZES = [
 { id: "2.2", ch: 2, title: "Debits, Credits & Journal Entries", questions: [
   { q: "True or false: At a minimum, a journal entry requires at least one debit to an account and one credit to an account.",
     opts: ["True", "False"], c: 0, why: "Double-entry: every entry has at least one debit and one credit, and total debits = total credits." },
-  { q: "For each account, give the effect of a debit, the effect of a credit, and the normal balance: Accounts Receivable, Service Revenue, Owner's Capital, Owner's Drawings, Accounts Payable.",
+  { q: "For each account, give the effect of a debit, the effect of a credit, and the normal balance.",
+    pick: { cols: [{ head: "Debit", choices: ["+ increase", "− decrease"] }, { head: "Credit", choices: ["+ increase", "− decrease"] }, { head: "Normal balance", choices: ["Debit", "Credit"] }],
+      rows: [["Accounts Receivable", "+ increase", "− decrease", "Debit"], ["Service Revenue", "− decrease", "+ increase", "Credit"], ["Owner's Capital", "− decrease", "+ increase", "Credit"], ["Owner's Drawings", "+ increase", "− decrease", "Debit"], ["Accounts Payable", "− decrease", "+ increase", "Credit"]] },
     a: T(["Account", "Debit", "Credit", "Normal balance"], [["Accounts Receivable", "+ increase", "− decrease", "Debit"], ["Service Revenue", "− decrease", "+ increase", "Credit"], ["Owner's Capital", "− decrease", "+ increase", "Credit"], ["Owner's Drawings", "+ increase", "− decrease", "Debit"], ["Accounts Payable", "− decrease", "+ increase", "Credit"]]),
     why: "Assets, drawings and expenses increase with debits. Liabilities, owner's capital and revenues increase with credits." },
   { q: "Journalize the following transactions for Tanaka Company for June, the company's first month of operations (omit explanations):<br>a) Purchased equipment on account for $9,800<br>b) Billed customers $5,600 for services performed<br>c) Made payment of $2,400 on account for equipment purchased earlier in the month<br>d) Collected $3,900 on customer accounts",
@@ -275,21 +296,25 @@ const QUIZZES = [
     why: "The missing entry is Dr Salaries and Wages Expense, Cr Salaries and Wages Payable. Without it, both the expense and the liability are too low (and net income is too high)." },
 ]},
 { id: "3.2", ch: 3, title: "Adjusting Entries (Kidman Company)", final: true,
-  intro: "Kidman Company prepares monthly financial statements. Selected September 30 trial balance amounts <i>before</i> September adjustments: Accounts Receivable $0; Supplies $3,200; Prepaid Insurance $4,200; Equipment $16,200; Accumulated Depreciation—Equipment $1,000; Unearned Rent Revenue $1,200.<br>Additional information:<br>1. A physical count of supplies revealed $1,400 on hand on September 30.<br>2. A two-year insurance policy was purchased on June 1 for $3,600.<br>3. Equipment depreciates $3,300 per year.<br>4. Rent received in advance that remains unearned at September 30 is $700.<br>5. The company performed services worth $1,000 that were not billed to clients this month.",
+  intro: "Kidman Company prepares monthly financial statements. Selected September 30 trial balance amounts <i>before</i> September adjustments:" +
+    M(null, [["Accounts Receivable", 0], ["Supplies", 3200], ["Prepaid Insurance", 4200], ["Equipment", 16200], ["Accumulated Depreciation—Equipment", 1000], ["Unearned Rent Revenue", 1200]]) +
+    "<b>Additional information:</b>" + OL(["A physical count of supplies revealed $1,400 on hand on September 30.", "A two-year insurance policy was purchased on June 1 for $3,600.", "Equipment depreciates $3,300 per year.", "Rent received in advance that remains unearned at September 30 is $700.", "The company performed services worth $1,000 that were not billed to clients this month."]),
   questions: [
   { q: "Prepare the five adjusting entries Kidman Company should make on September 30 (adjustments for June–August are already done; record September only).", tag: "adj",
     a: [J(["1. Supplies Expense", 1800, ""], ["Supplies", "", 1800]), J(["2. Insurance Expense", 150, ""], ["Prepaid Insurance", "", 150]), J(["3. Depreciation Expense", 275, ""], ["Accumulated Depreciation—Equipment", "", 275]), J(["4. Unearned Rent Revenue", 500, ""], ["Rent Revenue", "", 500]), J(["5. Accounts Receivable", 1000, ""], ["Service Revenue", "", 1000])],
     why: "1) $3,200 − $1,400 on hand = $1,800 used. 2) $3,600 ÷ 24 months = $150 per month. 3) $3,300 ÷ 12 = $275. 4) $1,200 − $700 still unearned = $500 earned. 5) Accrued revenue: no cash yet, so debit Accounts Receivable (not Cash)." },
 ]},
 { id: "3.3", ch: 3, title: "Income Statement (Old 97 Automotive)", questions: [
-  { q: "The adjusted trial balance of Old 97 Automotive Service Company on June 30 includes: Supplies $300; Accumulated Depreciation $9,500; Salaries Payable $1,550; Notes Payable $6,750; Service Revenue $22,100; Salaries and Wages Expense $8,750; Depreciation Expense $3,250; Supplies Expense $1,000; Rent Expense $400; Utilities Expense $350; Interest Expense $250. Prepare an income statement for the month of June.",
+  { q: "The adjusted trial balance of Old 97 Automotive Service Company on June 30 includes:" + M(["Account", "Balance"], [["Supplies", 300], ["Accumulated Depreciation", 9500], ["Salaries Payable", 1550], ["Notes Payable", 6750], ["Service Revenue", 22100], ["Salaries and Wages Expense", 8750], ["Depreciation Expense", 3250], ["Supplies Expense", 1000], ["Rent Expense", 400], ["Utilities Expense", 350], ["Interest Expense", 250]]) + "Prepare an income statement for the month of June.",
     check: [["Total expenses", 14000], ["Net income", 8100]],
     a: T(["Old 97 Automotive — Income Statement, Month Ended June 30", "", ""], [["Service revenue", "", "$22,100"], ["Expenses:", "", ""], ["&nbsp;&nbsp;Salaries and wages expense", "$8,750", ""], ["&nbsp;&nbsp;Depreciation expense", "3,250", ""], ["&nbsp;&nbsp;Supplies expense", "1,000", ""], ["&nbsp;&nbsp;Rent expense", "400", ""], ["&nbsp;&nbsp;Utilities expense", "350", ""], ["&nbsp;&nbsp;Interest expense", "250", ""], ["Total expenses", "", "14,000"], ["<b>Net income</b>", "", "<b>$8,100</b>"]]),
     why: "Only revenues and expenses go on the income statement. Supplies, Accumulated Depreciation, Salaries Payable and Notes Payable are balance sheet accounts." },
 ]},
 /* ============================ CHAPTER 4 ============================ */
 { id: "4.1", ch: 4, title: "Worksheet (Lawn Butler)", questions: [
-  { q: "Complete the partial worksheet for Lawn Butler for the month ended April 30. Adjusted trial balance — <b>Debits:</b> Cash 10,000; Accounts Receivable 15,000; Supplies 3,500; Prepaid Insurance 2,400; Prepaid Rent 600; Equipment 38,000; Owner's Drawing 1,800; Interest Expense 500; Salaries and Wages Expense 7,500; Supplies Expense 1,000; Rent Expense 2,200; Insurance Expense 1,600. <b>Credits:</b> Accum. Depreciation—Equip. 6,000; Notes Payable 18,000; Accounts Payable 15,000; Unearned Service Revenue 3,000; Salaries and Wages Payable 2,000; Interest Payable 100; Owner's Capital 20,500; Service Revenue 19,500. Totals 84,100 / 84,100. Extend each amount to the Income Statement or Balance Sheet columns and compute net income.",
+  { q: "Complete the partial worksheet for Lawn Butler for the month ended April 30. Adjusted trial balance:" +
+      M(["Account", "Debit", "Credit"], [["Cash", 10000, ""], ["Accounts Receivable", 15000, ""], ["Supplies", 3500, ""], ["Prepaid Insurance", 2400, ""], ["Prepaid Rent", 600, ""], ["Equipment", 38000, ""], ["Accumulated Depreciation—Equipment", "", 6000], ["Notes Payable", "", 18000], ["Accounts Payable", "", 15000], ["Unearned Service Revenue", "", 3000], ["Salaries and Wages Payable", "", 2000], ["Interest Payable", "", 100], ["Owner's Capital", "", 20500], ["Owner's Drawing", 1800, ""], ["Service Revenue", "", 19500], ["Interest Expense", 500, ""], ["Salaries and Wages Expense", 7500, ""], ["Supplies Expense", 1000, ""], ["Rent Expense", 2200, ""], ["Insurance Expense", 1600, ""], ["=Totals", 84100, 84100]]) +
+      "Extend each amount to the Income Statement or Balance Sheet columns and compute net income.",
     check: [["Income Statement debit total (expenses)", 12800], ["Balance Sheet debit total", 71300], ["Balance Sheet credit total (before net income)", 64600], ["Net income", 6700]],
     a: T(["Column", "Debit", "Credit"], [["Income Statement (revenue 19,500; expenses 500 + 7,500 + 1,000 + 2,200 + 1,600)", "12,800", "19,500"], ["Net income", "6,700", ""], ["Income Statement totals", "19,500", "19,500"], ["Balance Sheet (assets + drawing / contra-asset, liabilities, capital)", "71,300", "64,600"], ["Net income", "", "6,700"], ["Balance Sheet totals", "71,300", "71,300"]]),
     why: "Revenues and expenses go to the Income Statement columns. Assets, Owner's Drawing (debit) and Accumulated Depreciation, liabilities and Owner's Capital (credits) go to the Balance Sheet columns. Net income ($19,500 − $12,800 = $6,700) is added to the smaller side of each pair so both pairs balance." },
@@ -328,7 +353,7 @@ const QUIZZES = [
     a: J(["Accounts Payable", 4000, ""], ["Inventory", "", 4000]), why: "A purchase return reduces what you owe and removes the goods from Inventory." },
 ]},
 { id: "5.2", ch: 5, title: "Merchandising Entries (Tune Toys)",
-  intro: "Tune Toys uses a perpetual inventory system. Accounts available: Cash, Accounts Receivable, Notes Receivable, Inventory, Supplies, Land, Accounts Payable, Sales Returns and Allowances, Sales Discounts, Sales Revenue, Cost of Goods Sold, Freight-Out. Prepare the November entries.",
+  intro: "Tune Toys uses a perpetual inventory system. Prepare the November entries.<br><b>Accounts available:</b><div class='given'><span>Cash</span><span>Accounts Receivable</span><span>Notes Receivable</span><span>Inventory</span><span>Supplies</span><span>Land</span><span>Accounts Payable</span><span>Sales Returns and Allowances</span><span>Sales Discounts</span><span>Sales Revenue</span><span>Cost of Goods Sold</span><span>Freight-Out</span></div>",
   questions: [
   { q: "Nov. 2 — Purchased merchandise from Kiser Co. on account for $3,000, terms 1/10, n/30.",
     a: J(["Inventory", 3000, ""], ["Accounts Payable", "", 3000]), why: "Purchase on account at the full invoice price. The discount is only recorded if paid within 10 days." },
@@ -353,10 +378,10 @@ const QUIZZES = [
     why: "Nov. 11 → Nov. 20 is 9 days, inside the window. Discount = 3% × $4,000 = $120, which reduces Inventory (the buyer's goods cost less)." },
 ]},
 { id: "5.3", ch: 5, title: "Discounts, Freight & Closing Accounts", questions: [
-  { q: "Compute the amount of cash remitted by the customer on February 21:<br>Feb. 14 — Sale on credit, terms 1/15, n/30 — $24,000<br>Feb. 19 — Allowance granted due to some items being damaged — $1,200<br>Feb. 21 — Payment in full received from customer — $?",
+  { q: "Compute the amount of cash remitted by the customer on February 21:" + M(["Date", "Event", "Amount"], [["Feb. 14", "Sale on credit, terms 1/15, n/30", 24000], ["Feb. 19", "Allowance granted due to some items being damaged", 1200], ["Feb. 21", "Payment in full received from customer", "?"]]),
     a: "<b>$22,572</b>", why: "$24,000 − $1,200 = $22,800 owed. Paid within 15 days: discount = 1% × $22,800 = $228. Cash = $22,800 − $228 = $22,572." },
   { q: "Which statement is true concerning the Freight-Out account?",
-    a: "<b>Its normal balance is a debit.</b>",
+    opts: ["It is recorded by the buyer.", "Its normal balance is a debit.", "It is added to Inventory.", "It is a contra-revenue account."], c: 1,
     why: "Freight-Out is the seller's delivery expense (an operating expense), so like all expenses it has a normal debit balance. It is not recorded by the buyer and is not part of inventory." },
   ...[
     ["Interest Expense", 1, "Expenses have debit balances, so they are closed with a credit."],
@@ -373,7 +398,7 @@ const QUIZZES = [
 ]},
 /* ============================ CHAPTER 6 ============================ */
 { id: "6.1", ch: 6, title: "Inventories", tag: "inv", note: "Question 1 of this quiz wasn't captured.", questions: [
-  { n: 2, q: "Title Products' inventory purchases for its first year: Jan. 1 — 6,000 units at $7.00; May 14 — 8,200 units at $6.00; Oct. 30 — 7,800 units at $5.00. A physical inventory on December 31 shows 4,000 units on hand. Under the FIFO method, how much is the December 31 inventory balance?",
+  { n: 2, q: "Title Products' inventory purchases for its first year:" + M(["Date", "Units", "Unit cost"], [["Jan. 1", "6,000", "$7.00"], ["May 14", "8,200", "$6.00"], ["Oct. 30", "7,800", "$5.00"]]) + "A physical inventory on December 31 shows 4,000 units on hand. Under the FIFO method, how much is the December 31 inventory balance?",
     opts: ["$20,000", "$28,000", "$24,000", "$23,680"], c: 0, tag: "inv",
     why: "FIFO sells the oldest units first, so the 4,000 units left are the newest: 4,000 × $5.00 = $20,000." },
   { n: 3, q: "In a manufacturing business, inventory that is ready for sale is called",
@@ -382,7 +407,7 @@ const QUIZZES = [
   { n: 4, q: "Which of the following should be included in the physical inventory of a company?",
     opts: ["None of the available choices are correct.", "Goods in transit to another company shipped FOB shipping point.", "Goods in transit from another company shipped FOB shipping point."], c: 2, tag: "inv",
     why: "With FOB shipping point, legal title passes to the buyer when the goods ship, so the buyer includes goods in transit <i>to</i> it." },
-  { n: 5, q: "A physical count shows Greeley Company has inventory worth $325,000 at December 31. The count did not consider: (1) Walker Consignment has goods costing $47,000 on its sales floor that belong to Greeley and are being sold on consignment (selling price $75,000). (2) Greeley purchased $22,000 of goods shipped December 27, FOB destination, to be received January 3. Determine the correct inventory Greeley should report.",
+  { n: 5, q: "A physical count shows Greeley Company has inventory worth $325,000 at December 31. The count did not consider:<ol class='facts'><li>Walker Consignment has goods costing $47,000 on its sales floor that belong to Greeley and are being sold on consignment (selling price $75,000).</li><li>Greeley purchased $22,000 of goods shipped December 27, FOB destination, to be received January 3.</li></ol>Determine the correct inventory Greeley should report.",
     opts: ["$372,000", "$347,000", "$325,000", "$387,000"], c: 0, tag: "inv",
     why: "Add the consigned goods at <b>cost</b> ($47,000), because Greeley (the consignor) still owns them. The FOB destination goods aren't Greeley's until they arrive. $325,000 + $47,000 = $372,000." },
   { n: 6, q: "Cost of goods sold is computed from the following equation:",
@@ -410,10 +435,10 @@ QUIZZES.push(
 /* ============================ CHAPTER 7 ============================ */
 { id: "7.1", ch: 7, title: "Accounting Information Systems", questions: [
   { q: "The balance of a control account in the general ledger:",
-    a: "<b>Must equal the composite (total) balance of the individual accounts in the related subsidiary ledger.</b>",
+    opts: ["Must equal the total of its subsidiary ledger accounts.", "Must equal the largest account in the subsidiary ledger.", "Is updated only once, at the end of the fiscal year.", "Is kept in the subsidiary ledger, not the general ledger."], c: 0,
     why: "Example: Accounts Receivable (control) = the sum of every customer's account in the A/R subsidiary ledger." },
   { q: "A sales journal is used to record:",
-    a: "<b>Only credit sales of merchandise.</b>",
+    opts: ["Only cash sales of merchandise.", "Only credit sales of merchandise.", "All sales of merchandise, cash or credit.", "Sales returns and allowances only."], c: 1,
     why: "Cash sales go in the cash receipts journal. Sales returns go in the general journal." },
   ...[
     ["Recorded adjusting entries", 0, "Adjusting (and closing) entries always go in the general journal."],
@@ -462,11 +487,12 @@ QUIZZES.push(
   ].map(([t, c, why]) => ({ q: `Match the internal control principle: <b>${t}</b>`, opts: ["Establishment of responsibility", "Segregation of duties", "Documentation procedures", "Physical controls", "Independent internal verification", "Human resource controls"], c, why })),
 ]},
 { id: "8.2", ch: 8, title: "Bank Reconciliation (Hanlon Mowers)", final: true,
-  intro: "Given the information below, prepare (1) a bank reconciliation in proper format and (2) the necessary journal entries for April for Hanlon Mowers.<br>" +
-    "1. Balance per bank on April 30 — $22,312<br>2. Balance per books on April 30 — $18,751<br>3. Total outstanding checks at April 30 — $5,706<br>" +
-    "4. Debit memoranda (bank statement): a. NSF check from Watts Co. — $950; b. Printing company checks — $30; c. Debit and credit card fees — $1,425<br>" +
-    "5. Credit memorandum: electronic receipt for collection of an account receivable — $1,540<br>" +
-    "6. Errors: a. A check written this month to PharmCo for office supplies cleared the bank at the correct amount of $310 but was recorded by Hanlon at $130. b. The bank charged a $250 check of Atrin Company (bank's mistake) against Hanlon's account.<br>7. Deposit in transit on April 30 — $850",
+  intro: "Given the information below, prepare (1) a bank reconciliation in proper format and (2) the necessary journal entries for April for Hanlon Mowers." +
+    OL(["Balance per bank on April 30 — $22,312", "Balance per books on April 30 — $18,751", "Total outstanding checks at April 30 — $5,706",
+      ["Debit memoranda (bank statement):", "NSF check from Watts Co. — $950", "Printing company checks — $30", "Debit and credit card fees — $1,425"],
+      "Credit memorandum: electronic receipt for collection of an account receivable — $1,540",
+      ["Errors:", "A check written this month to PharmCo for office supplies cleared the bank at the correct amount of $310 but was recorded by Hanlon at $130.", "The bank charged a $250 check of Atrin Company (bank's mistake) against Hanlon's account."],
+      "Deposit in transit on April 30 — $850"]),
   questions: [
   { q: "Prepare the April 30 bank reconciliation.",
     check: [["Adjusted cash balance per bank", 17706], ["Adjusted cash balance per books", 17706]],
@@ -531,7 +557,7 @@ QUIZZES.push(
 ]},
 /* ============================ CHAPTER 10 ============================ */
 { id: "10.1", ch: 10, title: "Plant Asset Cost", note: "Question 1 of this quiz wasn't captured.",
-  intro: "<b>Questions 2–3:</b> Randall Company bought real estate, on which there was an old office building, for $600,000. It paid $50,000 cash down and signed a 7% mortgage for the rest. It immediately had the old building razed at a net cost of $40,000. Attorneys were paid $7,000 in connection with the land purchase and an additional $6,000 for permits and zoning variances needed for the new office building. $35,000 was paid for excavation of the new building's basement, $1,800,000 for construction of the new building, and $70,000 for a parking lot and walkways/driveways.",
+  intro: "<b>Questions 2–3:</b> Randall Company bought real estate, on which there was an old office building, for $600,000. It paid $50,000 cash down and signed a 7% mortgage for the rest. Other costs:" + M(["Cost", "Amount"], [["Razing the old building (net)", 40000], ["Attorney fees for the land purchase", 7000], ["Permits and zoning variances for the new building", 6000], ["Excavating the new building's basement", 35000], ["Constructing the new building", 1800000], ["Parking lot and walkways/driveways", 70000]]) + "",
   questions: [
   { n: 2, q: "For how much should the new office building be recorded?", a: "<b>$1,841,000</b>",
     why: "Construction $1,800,000 + basement excavation $35,000 + building permits/zoning $6,000. Razing the <i>old</i> building is a land cost, and the parking lot is a land improvement." },
@@ -555,7 +581,7 @@ QUIZZES.push(
     why: "Rate = 2 × (1/5) = 40%, applied to <b>book value</b> (ignore salvage until the end). 2026: $400,000 × 40% = $160,000. 2027: ($400,000 − $160,000) × 40% = $96,000." },
   { q: "Units-of-activity: 2026 = $____; 2027 = $____", a: "2026 <b>$67,500</b>; 2027 <b>$45,000</b>",
     why: "Depreciation per unit = $360,000 ÷ 800,000 = $0.45. 2026: 150,000 × $0.45 = $67,500. 2027: 100,000 × $0.45 = $45,000." },
-  { q: "Mellies Company purchased land and an office building on March 1 for a combined cash price of $1,800,000. The land had a cost of $1,000,000 and the building a book value of $900,000 on the seller's books. Fair values on March 1 were $1,100,000 (land) and $700,000 (building). Mellies made this incorrect entry: Dr Land 1,000,000; Dr Buildings 1,500,000; Cr Gain on Purchase 100,000; Cr Accumulated Depreciation—Buildings 600,000; Cr Cash 1,800,000. Prepare the correct entry.",
+  { q: "Mellies Company purchased land and an office building on March 1 for a combined cash price of $1,800,000. The land had a cost of $1,000,000 and the building a book value of $900,000 on the seller's books. Fair values on March 1 were $1,100,000 (land) and $700,000 (building). Mellies made this incorrect entry:" + M(["Account", "Debit", "Credit"], [["Land", 1000000, ""], ["Buildings", 1500000, ""], ["&nbsp;&nbsp;&nbsp;&nbsp;Gain on Purchase", "", 100000], ["&nbsp;&nbsp;&nbsp;&nbsp;Accumulated Depreciation—Buildings", "", 600000], ["&nbsp;&nbsp;&nbsp;&nbsp;Cash", "", 1800000]]) + "Prepare the correct entry.",
     a: J(["Land", 1100000, ""], ["Buildings", 700000, ""], ["Cash", "", 1800000]),
     why: "Record the assets at the buyer's historical cost, the $1,800,000 paid, split by fair values. The seller's cost, book value and accumulated depreciation don't matter, and buying assets never creates a gain." },
   { q: "Arvil Company bought machinery on January 1, 2020 at a cost of $500,000. It had an estimated life of 10 years and salvage value of $30,000. In January 2027, Arvil estimates the machinery will last only 5 more years with a $20,000 salvage value. Arvil uses straight-line. Compute the revised annual depreciation for 2027.",
@@ -683,7 +709,7 @@ function blanksFromString(a){
 }
 function cleanAcct(name){ return stripTags(name).replace(LABEL_RE, "").replace(/\s*\([^)]*\)/g, "").trim(); }
 const WORD_ALIAS = { accum: "accumulated", dep: "depreciation", depr: "depreciation", exp: "expense", rev: "revenue", ar: "accounts receivable", ap: "accounts payable", cogs: "cost of goods sold", "&": "and" };
-const PHRASE_ALIAS = [["merchandise inventory", "inventory"], ["uncollectible account expense", "bad debt expense"], ["bank service charge expense", "bank charge expense"], ["bank fee expense", "bank charge expense"], ["bank fees expense", "bank charge expense"]];
+const PHRASE_ALIAS = [["merchandise inventory", "inventory"], ["uncollectible account expense", "bad debt expense"], ["bank service charge expense", "bank charge expense"], ["bank fee expense", "bank charge expense"], ["bank fees expense", "bank charge expense"], ["service charge expense", "bank charge expense"], ["bank service charge", "bank charge expense"], ["bank charge", "bank charge expense"], ["bank fee", "bank charge expense"], ["service charge", "bank charge expense"]];
 function normAcct(name){
   let s = cleanAcct(name).toLowerCase().replace(/[’']/g, "").replace(/\//g, "").replace(/&/g, " and ").replace(/[—–\-]/g, " ").replace(/[^a-z0-9 ]/g, " ");
   let w = s.split(/\s+/).filter(Boolean).map(x => WORD_ALIAS[x] || x).join(" ").split(" ").map(x => x.length > 3 ? x.replace(/s$/, "") : x);
@@ -699,6 +725,7 @@ function acctMatch(key, user){
   return key.startsWith(ad) && user === ad;
 }
 function gradeSpec(q){
+  if (q.pick) return { type: "pick", ...q.pick };
   if (q.check) return { type: "blanks", blanks: q.check.map(([label, v]) => ({ label, kind: "num", v, pct: false, show: "$" + v.toLocaleString("en-US") })) };
   const a = q.a;
   if (typeof a === "string") { const b = blanksFromString(a); return b ? { type: "blanks", blanks: b } : null; }
@@ -714,7 +741,9 @@ function gradeSpec(q){
 function renderTry(g){
   const id = GRADERS.push(g) - 1;
   let h = `<div class="try" data-g="${id}">`;
-  if (g.type === "blanks") {
+  if (g.type === "pick") {
+    h += `<div class="tablewrap"><table class="grid pick"><thead><tr><th>Item</th>${g.cols.map(c => `<th>${c.head}</th>`).join("")}</tr></thead><tbody>${g.rows.map(r => `<tr><td>${r[0]}</td>${g.cols.map(c => `<td><select aria-label="${c.head}"><option value="">Choose…</option>${c.choices.map(o => `<option>${o}</option>`).join("")}</select></td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  } else if (g.type === "blanks") {
     h += `<div class="blanks">${g.blanks.map(b => `<label class="blank"><span>${b.label || "Your answer"}</span><input type="text" inputmode="${b.kind === "num" ? "decimal" : "text"}" autocomplete="off" placeholder="${b.kind === "date" ? "m/d/yy" : b.pct ? "%" : "$"}"></label>`).join("")}</div>`;
   } else {
     h += `<div class="tablewrap"><table class="je in"><colgroup><col><col class="w"><col class="w"></colgroup><thead><tr><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr></thead><tbody>`;
@@ -729,11 +758,14 @@ function renderTry(g){
 function setMark(inp, ok){ inp.classList.toggle("ok", ok === true); inp.classList.toggle("bad", ok === false); }
 function checkTry(box){
   const g = GRADERS[+box.dataset.g], fb = $(".fb", box);
-  const inputs = $$("input", box);
+  const inputs = $$("input, select", box);
   if (inputs.every(i => !i.value.trim())) { fb.className = "fb"; fb.textContent = "Type your answer first."; return; }
   box.dataset.checked = "1";
   let right = 0, total = 0, note = "";
-  if (g.type === "blanks") {
+  if (g.type === "pick") {
+    const want = g.rows.flatMap(r => r.slice(1));
+    $$("select", box).forEach((sel, k) => { total++; const ok = sel.value === want[k]; setMark(sel, ok); if (ok) right++; });
+  } else if (g.type === "blanks") {
     $$(".blank input", box).forEach((inp, k) => {
       const b = g.blanks[k]; total++;
       let ok;
@@ -743,30 +775,43 @@ function checkTry(box){
     });
   } else {
     let unbalanced = false;
-    g.entries.forEach((e, k) => {
-      const used = new Set(); let dSum = 0, cSum = 0;
-      $$(`tr.jr[data-e="${k}"]`, box).forEach(tr => {
-        const [ai, di, ci] = $$("input", tr); total++;
-        const ua = normAcct(ai.value), ud = di.value.trim() ? parseNum(di.value) : 0, uc = ci.value.trim() ? parseNum(ci.value) : 0;
-        dSum += ud || 0; cSum += uc || 0;
-        if (!ai.value.trim() && !di.value.trim() && !ci.value.trim()) { [ai, di, ci].forEach(i => setMark(i, false)); return; }
-        const hit = e.lines.findIndex((l, j) => !used.has(j) && acctMatch(l.a, ua) && close(ud, l.dr) && close(uc, l.cr));
-        if (hit >= 0) { used.add(hit); right++; [ai, di, ci].forEach(i => setMark(i, true)); return; }
-        const acctOk = e.lines.some(l => acctMatch(l.a, ua));
-        setMark(ai, acctOk); setMark(di, false); setMark(ci, false);
-      });
+    // Read every typed entry first, then pair each with the answer-key entry it fits best,
+    // so entries can be typed in any order.
+    const user = g.entries.map((_, k) => $$(`tr.jr[data-e="${k}"]`, box).map(tr => {
+      const [ai, di, ci] = $$("input", tr);
+      return { ai, di, ci, a: normAcct(ai.value), dr: di.value.trim() ? parseNum(di.value) || 0 : 0, cr: ci.value.trim() ? parseNum(ci.value) || 0 : 0, blank: !ai.value.trim() && !di.value.trim() && !ci.value.trim() };
+    }));
+    const matchLines = (rows, e) => { const used = new Set(); return rows.map(r => {
+      if (r.blank) return -1;
+      const hit = e.lines.findIndex((l, j) => !used.has(j) && acctMatch(l.a, r.a) && close(r.dr, l.dr) && close(r.cr, l.cr));
+      if (hit >= 0) used.add(hit); return hit; }); };
+    const score = (rows, e) => matchLines(rows, e).filter(h => h >= 0).length * 10 + rows.filter(r => e.lines.some(l => acctMatch(l.a, r.a))).length;
+    const n = g.entries.length, assign = g.entries.map((_, k) => k);
+    if (n > 1 && n <= 7) {
+      let best = -1; const perm = [], taken = new Array(n).fill(false);
+      const go = (i, tot) => { if (i === n) { if (tot > best) { best = tot; perm.forEach((v, k) => assign[k] = v); } return; }
+        for (let j = 0; j < n; j++) if (!taken[j] && g.entries[j].lines.length === user[i].length) { taken[j] = true; perm[i] = j; go(i + 1, tot + score(user[i], g.entries[j])); taken[j] = false; } };
+      go(0, 0);
+    }
+    user.forEach((rows, k) => {
+      const e = g.entries[assign[k]];
+      const hits = matchLines(rows, e); let dSum = 0, cSum = 0;
+      rows.forEach((r, i) => { total++; dSum += r.dr; cSum += r.cr;
+        if (r.blank) { [r.ai, r.di, r.ci].forEach(x => setMark(x, false)); return; }
+        if (hits[i] >= 0) { right++; [r.ai, r.di, r.ci].forEach(x => setMark(x, true)); return; }
+        setMark(r.ai, e.lines.some(l => acctMatch(l.a, r.a))); setMark(r.di, false); setMark(r.ci, false); });
       if (Math.abs(dSum - cSum) > 0.006) unbalanced = true;
     });
     if (unbalanced) note = " Debits don't equal credits.";
   }
   const all = right === total;
   fb.className = "fb " + (all ? "ok" : "bad");
-  fb.textContent = all ? "✓ Correct!" : `✗ ${right} of ${total} ${g.type === "je" ? "lines" : "answers"} right.${note}`;
-  if (!box.dataset.first) box.dataset.first = all ? "right" : "wrong";
+  fb.textContent = all ? "✓ Correct!" : `✗ ${right} of ${total} ${g.type === "je" ? "lines" : g.type === "pick" ? "boxes" : "answers"} right.${note}`;
+  if (!box.dataset.first) { box.dataset.first = all ? "right" : "wrong"; box.dataset.vals = JSON.stringify($$("input, select", box).map(i => i.value)); }
   if (all) { const q = box.closest(".q"); q.classList.add("shown"); $(".reveal", q).textContent = "Hide answer"; }
   updateScore(box.closest(".quiz"));
 }
-function resetTry(box){ delete box.dataset.first; delete box.dataset.checked; $$("input", box).forEach(i => { i.value = ""; setMark(i, null); }); const fb = $(".fb", box); fb.className = "fb"; fb.textContent = ""; }
+function resetTry(box){ delete box.dataset.first; delete box.dataset.checked; delete box.dataset.vals; $$("input, select", box).forEach(i => { i.value = ""; setMark(i, null); }); const fb = $(".fb", box); fb.className = "fb"; fb.textContent = ""; }
 
 function renderAnswer(a){
   if (a == null) return "";
@@ -859,7 +904,7 @@ document.addEventListener("click", e => {
   const opt = e.target.closest(".opt");
   if (opt && !opt.disabled) {
     const q = opt.closest(".q"), box = opt.parentElement, c = +opt.dataset.c, i = +opt.dataset.i;
-    if (!box.dataset.first) box.dataset.first = (i === c) ? "right" : "wrong";
+    if (!box.dataset.first) { box.dataset.first = (i === c) ? "right" : "wrong"; box.dataset.pick = i; }
     opt.classList.add(i === c ? "right" : "wrong");
     if (i === c) { $$(".opt", box).forEach(b => b.disabled = true); q.classList.add("shown"); $(".reveal", q).textContent = "Hide answer"; }
     updateScore(opt.closest(".quiz"));
@@ -869,7 +914,7 @@ document.addEventListener("click", e => {
   const rv = e.target.closest(".reveal");
   if (rv) { const q = rv.closest(".q"); const on = q.classList.toggle("shown"); rv.textContent = on ? "Hide answer" : "Show answer";
     const tr = $(".try", q); if (on && tr && !tr.dataset.first) tr.dataset.first = "revealed";
-    if (on) { const box = $(".opts", q); if (box) $$(".opt", box).forEach(b => { if (+b.dataset.i === +b.dataset.c) b.classList.add("right"); b.disabled = true; }); }
+    if (on) { const box = $(".opts", q); if (box && !box.dataset.first) box.dataset.first = "revealed"; if (box) $$(".opt", box).forEach(b => { if (+b.dataset.i === +b.dataset.c) b.classList.add("right"); b.disabled = true; }); }
     return; }
   const act = e.target.closest("[data-act]");
   if (act) { const quiz = act.closest(".quiz"); const show = act.dataset.act === "show";
@@ -885,7 +930,7 @@ document.addEventListener("click", e => {
 document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches?.(".try input")) { e.preventDefault(); return checkTry(e.target.closest(".try")); }
   const head = e.target.closest?.(".qhead"); if (head && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggleQuiz(head.parentElement); } });
 
-function resetOpts(box){ delete box.dataset.first; $$(".opt", box).forEach(b => { b.classList.remove("right","wrong"); b.disabled = false; }); }
+function resetOpts(box){ delete box.dataset.first; delete box.dataset.pick; $$(".opt", box).forEach(b => { b.classList.remove("right","wrong"); b.disabled = false; }); }
 
 function applyFilter(f){
   $$(".quiz").forEach(z => {
@@ -908,11 +953,11 @@ function saveProgress(){
   $$(".q[data-k]").forEach(q => {
     const st = {}, box = $(".opts", q), tr = $(".try", q);
     if (q.classList.contains("shown")) st.s = 1;
-    if (box) { if (box.dataset.first) st.f = box.dataset.first;
+    if (box) { if (box.dataset.first) st.f = box.dataset.first; if (box.dataset.pick != null) st.fp = +box.dataset.pick;
       const picked = $$(".opt", box).filter(b => b.classList.contains("right") || b.classList.contains("wrong")).map(b => +b.dataset.i);
       if (picked.length) st.p = picked; }
-    if (tr) { if (tr.dataset.first) st.f = tr.dataset.first; if (tr.dataset.checked) st.k = 1;
-      const vals = $$("input", tr).map(i => i.value); if (vals.some(v => v.trim())) st.v = vals; }
+    if (tr) { if (tr.dataset.first) st.f = tr.dataset.first; if (tr.dataset.checked) st.k = 1; if (tr.dataset.vals) st.fv = tr.dataset.vals;
+      const vals = $$("input, select", tr).map(i => i.value); if (vals.some(v => v.trim())) st.v = vals; }
     if (Object.keys(st).length) data[q.dataset.k] = st;
   });
   try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch (e) {}
@@ -922,11 +967,11 @@ function loadProgress(){
   $$(".q[data-k]").forEach(q => {
     const st = data[q.dataset.k]; if (!st) return;
     const box = $(".opts", q), tr = $(".try", q);
-    if (box) { if (st.f) box.dataset.first = st.f;
+    if (box) { if (st.f) box.dataset.first = st.f; if (st.fp != null) box.dataset.pick = st.fp;
       (st.p || []).forEach(i => { const b = $(`.opt[data-i="${i}"]`, box); if (b) b.classList.add(i === +b.dataset.c ? "right" : "wrong"); });
       if ((st.p || []).includes(+$(".opt", box).dataset.c)) $$(".opt", box).forEach(b => b.disabled = true); }
-    if (tr) { if (st.f) tr.dataset.first = st.f;
-      if (st.v) $$("input", tr).forEach((inp, i) => inp.value = st.v[i] ?? "");
+    if (tr) { if (st.f) tr.dataset.first = st.f; if (st.fv) tr.dataset.vals = st.fv;
+      if (st.v) $$("input, select", tr).forEach((inp, i) => inp.value = st.v[i] ?? "");
       if (st.k && st.v) checkTry(tr); }
     q.classList.toggle("shown", !!st.s); $(".reveal", q).textContent = st.s ? "Hide answer" : "Show answer";
     if (st.s && box) $$(".opt", box).forEach(b => { if (+b.dataset.i === +b.dataset.c) b.classList.add("right"); b.disabled = true; });
@@ -935,7 +980,85 @@ function loadProgress(){
 }
 let saveTimer;
 const queueSave = () => { clearTimeout(saveTimer); saveTimer = setTimeout(saveProgress, 150); };
-["click", "input", "keydown"].forEach(ev => document.addEventListener(ev, queueSave));
+["click", "input", "change", "keydown"].forEach(ev => document.addEventListener(ev, queueSave));
+
+
+/* ---------- export missed questions ---------- */
+function htmlToText(html){
+  const t = String(html).replace(/\s*\n\s*/g, " ")
+    .replace(/<\/t[dh]>\s*<t[dh][^>]*>/gi, " | ").replace(/<tr[^>]*>/gi, "\n  ").replace(/<\/?(table|tbody|thead)[^>]*>/gi, "\n")
+    .replace(/<li[^>]*>/gi, "\n  - ").replace(/<br\s*\/?>/gi, "\n").replace(/<\/(p|div|ol|ul)>/gi, "\n").replace(/<[^>]+>/g, "");
+  const ta = document.createElement("textarea"); ta.innerHTML = t;
+  return ta.value.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").replace(/ /g, " ").trim();
+}
+function yourAnswer(q){
+  const box = $(".opts", q), tr = $(".try", q);
+  if (box) { const i = box.dataset.pick; return i == null ? "(revealed the answer without trying)" : `${String.fromCharCode(65 + +i)}. ${htmlToText($$(".opt", box)[+i].lastElementChild.innerHTML)}`; }
+  if (!tr) return "";
+  if (!tr.dataset.vals) return "(revealed the answer without trying)";
+  const v = JSON.parse(tr.dataset.vals), g = GRADERS[+tr.dataset.g];
+  if (g.type === "blanks") return g.blanks.map((b, k) => (b.label ? b.label + ": " : "") + (v[k] || "(blank)")).join("; ");
+  if (g.type === "pick") { let k = 0; return "\n" + g.rows.map(r => `  ${r[0]}: ` + g.cols.map(c => `${c.head} = ${v[k++] || "(blank)"}`).join(", ")).join("\n"); }
+  let k = 0, out = [];
+  g.entries.forEach((e, n) => { if (g.entries.length > 1) out.push(`  Entry ${n + 1}`);
+    e.lines.forEach(() => { const [a, d, c] = [v[k++], v[k++], v[k++]]; if (a || d || c) out.push(`    ${a || "(no account)"}${d ? "  Dr " + d : ""}${c ? "  Cr " + c : ""}`); }); });
+  return "\n" + (out.join("\n") || "  (blank)");
+}
+function buildExport(){
+  const items = [];
+  $$(".q[data-k]").forEach(q => {
+    const box = $(".opts", q) || $(".try", q); if (!box) return;
+    const f = box.dataset.first; if (f !== "wrong" && f !== "revealed") return;
+    const quiz = q.closest(".quiz"), z = QUIZZES.find(x => slug(x.id) === quiz.id);
+    const intro = $(".intro", quiz), ans = $(".ans", q).cloneNode(true); $(".lbl", ans)?.remove();
+    const why = $(".why", ans); const whyText = why ? htmlToText(why.innerHTML) : ""; why?.remove();
+    items.push({ z, intro: intro ? htmlToText(intro.innerHTML) : "", text: htmlToText($(".qtext", q).innerHTML.replace(/<span class="(badge[^"]*|n)">.*?<\/span>/g, "")),
+      opts: $(".opts", q) ? $$(".opt", q).map(o => `  ${o.firstElementChild.textContent}. ${htmlToText(o.lastElementChild.innerHTML)}`).join("\n") : "",
+      mine: yourAnswer(q), right: htmlToText(ans.innerHTML), why: whyText, how: f });
+  });
+  if (!items.length) return "";
+  const topics = {}; items.forEach(it => { const k = `Ch ${it.z.ch} (${CH[it.z.ch]}), Quiz ${it.z.id}: ${it.z.title}`; topics[k] = (topics[k] || 0) + 1; });
+  let t = `I'm a student in an introductory financial accounting course (Accounting Fundamentals 1) studying for my final exam. ` +
+    `Below are the ${items.length} practice questions I missed or had to look up. Please:\n` +
+    `1. Tell me which concepts these mistakes point to, and what I seem to be confusing.\n` +
+    `2. Then quiz me on those weak spots one question at a time, worded like my class quizzes (multiple choice, journal entries, and short calculations). ` +
+    `Make the multiple-choice options similar in length. Wait for my answer before giving the next question, and explain any I get wrong.\n\n` +
+    `WEAK AREAS (number of missed questions):\n` + Object.entries(topics).map(([k, n]) => `- ${k}: ${n}`).join("\n") + `\n`;
+  let lastIntro = null;
+  items.forEach((it, n) => {
+    t += `\n${"=".repeat(60)}\nMISSED QUESTION ${n + 1} — Chapter ${it.z.ch}, Quiz ${it.z.id} (${it.z.title})${it.how === "revealed" ? " [I looked at the answer]" : ""}\n`;
+    if (it.intro && it.intro !== lastIntro) t += `\nGiven information:\n${it.intro}\n`;
+    lastIntro = it.intro;
+    t += `\nQuestion: ${it.text}\n`;
+    if (it.opts) t += `${it.opts}\n`;
+    t += `\nMy answer: ${it.mine}\nCorrect answer: ${it.right}\n`;
+    if (it.why) t += `Explanation: ${it.why}\n`;
+  });
+  return t;
+}
+document.body.insertAdjacentHTML("beforeend", `<div class="xp" id="xp" role="dialog" aria-modal="true" aria-labelledby="xpT"><div class="box">
+  <h3 id="xpT">Questions you missed</h3>
+  <p>Copy this and paste it into an AI chat. It lists your weak areas and asks for targeted practice questions. Only your <b>first try</b> counts, and answers you revealed without trying count as missed.</p>
+  <textarea id="xpText" readonly></textarea>
+  <div class="row"><button class="chip" id="xpCopy">Copy to clipboard</button><button class="ghost" id="xpSave">Download .txt</button><span class="spacer"></span><span id="xpMsg" aria-live="polite"></span><button class="ghost" id="xpClose">Close</button></div>
+</div></div>`);
+$("#exportMissed").addEventListener("click", () => {
+  const t = buildExport();
+  $("#xpText").value = t || "You haven't missed any questions yet. Answer some questions first, then export again.";
+  $("#xpMsg").textContent = ""; $("#xp").classList.add("on"); $("#xpText").focus(); $("#xpText").scrollTop = 0;
+});
+$("#xpClose").addEventListener("click", () => $("#xp").classList.remove("on"));
+$("#xp").addEventListener("click", e => { if (e.target.id === "xp") $("#xp").classList.remove("on"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("#xp").classList.remove("on"); });
+$("#xpCopy").addEventListener("click", async () => {
+  const ta = $("#xpText");
+  try { await navigator.clipboard.writeText(ta.value); } catch (e) { ta.select(); document.execCommand("copy"); }
+  $("#xpMsg").textContent = "Copied ✓";
+});
+$("#xpSave").addEventListener("click", () => {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([$("#xpText").value], { type: "text/plain" }));
+  a.download = `missed-questions-${new Date().toISOString().slice(0, 10)}.txt`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
 
 build();
 loadProgress();
