@@ -130,6 +130,22 @@ ol.facts{margin:6px 0;padding-left:1.5em}ol.facts li{margin:2px 0}ol.facts ol{li
 .pick td select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 7px}
 .pick td select.ok{border-color:var(--ok);background:var(--ok-bg)}.pick td select.bad{border-color:var(--bad);background:var(--bad-bg)}
 .tablewrap{overflow-x:auto}
+table.ws{border:1px solid var(--ink);font-size:.86rem;background:var(--card)}
+table.ws th,table.ws td{border:1px solid var(--line);padding:3px 6px}
+table.ws th{text-align:center;font-weight:700;color:var(--ink)}
+table.ws tr.wst th{line-height:1.35;padding:8px;border-bottom:2px solid var(--ink)}
+table.ws tr.grp th{font-size:.8rem;line-height:1.2;border-bottom:1px solid var(--ink);border-left:1px solid var(--ink)}
+table.ws tr.drcr th{font-size:.75rem;color:var(--muted);font-weight:600}
+table.ws td:nth-child(2n),table.ws tr.drcr th:nth-child(2n+1){border-left:1px solid var(--ink)}
+table.ws td.acct{white-space:nowrap;position:sticky;left:0;background:var(--card);z-index:1}
+table.ws td.num{min-width:5.6em;width:5.6em;text-align:right}
+table.ws tr.tot td{border-top:2px solid var(--ink);font-weight:700}
+table.ws tr.ni td.acct{font-style:italic}
+table.ws tr.fin td{border-bottom:3px double var(--ink);font-weight:700}
+table.ws.in td{padding:2px 3px}
+table.ws.in td.acct{padding:2px 6px}
+table.ws.in td.num input{width:100%;min-width:4.8em;padding:4px 5px;border-radius:5px;text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:640px){table.ws td.acct{white-space:normal;min-width:8.5em;max-width:9.5em;line-height:1.25}table.ws{font-size:.8rem}table.ws tr.wst th{text-align:left}table.ws tr.wst th span{position:sticky;left:8px;display:inline-block}}
 .try{margin:8px 0 6px;display:grid;gap:8px}
 .blanks{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end}
 .blank{display:flex;flex-direction:column;gap:3px;font-size:.84rem;color:var(--muted)}
@@ -193,6 +209,31 @@ const T = (head, rows) => ({ table: { head, rows } });
 // Data shown inside a question: M(head, rows) is a small table; a row starting with "=" is a totals row.
 const money = v => typeof v === "number" ? "$" + v.toLocaleString("en-US") : v;
 const M = (head, rows) => `<table class='mini'>${head ? `<tr>${head.map((h, i) => `<th class='${i && /^[\d$,.?]*$/.test(money(rows[0][i])) ? "num" : ""}'>${h}</th>`).join("")}</tr>` : ""}${rows.map(r => { const tot = r[0][0] === "="; return `<tr${tot ? " class='tot'" : ""}>${r.map((c, i) => `<td class='${i && /^[\d$,.?]*$/.test(money(c)) ? "num" : ""}'>${i ? money(c) : tot ? c.slice(1) : c}</td>`).join("")}</tr>`; }).join("")}</table>`;
+// Worksheet: ws.rows are adjusted trial balance [account, debit, credit]. Revenues and expenses
+// (except Unearned ...) extend to the Income Statement columns; everything else to the Balance Sheet.
+function wsSolve(ws){
+  const isIS = n => /(revenue|expense)$/i.test(n) && !/^unearned/i.test(n);
+  const sum = k => ws.rows.reduce((t, r) => t + (+r[k] || 0), 0);
+  const rows = ws.rows.map(([n, d, c]) => isIS(n) ? [n, d, c, d, c, "", ""] : [n, d, c, "", "", d, c]);
+  const col = k => rows.reduce((t, r) => t + (+r[k] || 0), 0);
+  const tot = ["Totals", sum(1), sum(2), col(3), col(4), col(5), col(6)];
+  const ni = tot[4] - tot[3], loss = ni < 0, a = Math.abs(ni);
+  const niRow = [loss ? "Net Loss" : "Net Income", "", "", loss ? "" : a, loss ? a : "", loss ? a : "", loss ? "" : a];
+  const fin = ["Totals", "", "", ...[3, 4, 5, 6].map(k => (+tot[k] || 0) + (+niRow[k] || 0))];
+  return { rows, tot, niRow, fin };
+}
+function renderWS(ws, inputs){
+  const S = wsSolve(ws), cell = v => `<td class="num">${fmt(v)}</td>`;
+  const COLS = ["Income Statement debit", "Income Statement credit", "Balance Sheet debit", "Balance Sheet credit"];
+  const inp = lab => `<td class="num"><input class="amt" inputmode="decimal" autocomplete="off" aria-label="${lab.replace(/"/g, "&quot;")}"></td>`;
+  const line = (r, cls, keepTB) => `<tr class="${cls}"><td class="acct">${r[0]}</td>${cell(keepTB ? r[1] : "")}${cell(keepTB ? r[2] : "")}${[3, 4, 5, 6].map(k => inputs ? inp(`${r[0]}, ${COLS[k - 3]}`) : cell(r[k])).join("")}</tr>`;
+  return `<div class="tablewrap"><table class="ws${inputs ? " in" : ""}"><thead>
+    <tr class="wst"><th colspan="7"><span>${ws.head.join("<br>")}</span></th></tr>
+    <tr class="grp"><th rowspan="2">Account Titles</th><th colspan="2">Adjusted<br>Trial Balance</th><th colspan="2">Income<br>Statement</th><th colspan="2">Balance<br>Sheet</th></tr>
+    <tr class="drcr">${"<th>Dr.</th><th>Cr.</th>".repeat(3)}</tr></thead><tbody>
+    ${S.rows.map(r => line(r, "", true)).join("")}${line(S.tot, "tot", true)}${line(S.niRow, "ni", false)}${line(S.fin, "fin", false)}</tbody></table></div>`;
+}
+const wsKey = ws => { const S = wsSolve(ws); return [...S.rows, S.tot, S.niRow, S.fin].flatMap(r => [3, 4, 5, 6].map(k => r[k] === "" ? null : +r[k])); };
 const OL = items => `<ol class='facts'>${items.map(x => Array.isArray(x) ? `<li>${x[0]}<ol>${x.slice(1).map(y => `<li>${y}</li>`).join("")}</ol></li>` : `<li>${x}</li>`).join("")}</ol>`;
 
 const QUIZZES = [
@@ -312,11 +353,9 @@ const QUIZZES = [
 ]},
 /* ============================ CHAPTER 4 ============================ */
 { id: "4.1", ch: 4, title: "Worksheet (Lawn Butler)", questions: [
-  { q: "Complete the partial worksheet for Lawn Butler for the month ended April 30. Adjusted trial balance:" +
-      M(["Account", "Debit", "Credit"], [["Cash", 10000, ""], ["Accounts Receivable", 15000, ""], ["Supplies", 3500, ""], ["Prepaid Insurance", 2400, ""], ["Prepaid Rent", 600, ""], ["Equipment", 38000, ""], ["Accumulated Depreciation—Equipment", "", 6000], ["Notes Payable", "", 18000], ["Accounts Payable", "", 15000], ["Unearned Service Revenue", "", 3000], ["Salaries and Wages Payable", "", 2000], ["Interest Payable", "", 100], ["Owner's Capital", "", 20500], ["Owner's Drawing", 1800, ""], ["Service Revenue", "", 19500], ["Interest Expense", 500, ""], ["Salaries and Wages Expense", 7500, ""], ["Supplies Expense", 1000, ""], ["Rent Expense", 2200, ""], ["Insurance Expense", 1600, ""], ["=Totals", 84100, 84100]]) +
-      "Extend each amount to the Income Statement or Balance Sheet columns and compute net income.",
-    check: [["Income Statement debit total (expenses)", 12800], ["Balance Sheet debit total", 71300], ["Balance Sheet credit total (before net income)", 64600], ["Net income", 6700]],
-    a: T(["Column", "Debit", "Credit"], [["Income Statement (revenue 19,500; expenses 500 + 7,500 + 1,000 + 2,200 + 1,600)", "12,800", "19,500"], ["Net income", "6,700", ""], ["Income Statement totals", "19,500", "19,500"], ["Balance Sheet (assets + drawing / contra-asset, liabilities, capital)", "71,300", "64,600"], ["Net income", "", "6,700"], ["Balance Sheet totals", "71,300", "71,300"]]),
+  { q: "Complete the worksheet for Lawn Butler for the month ended April 30. The adjusted trial balance is filled in. Extend each amount to the Income Statement or Balance Sheet columns, total the columns, enter net income, and enter the final totals. Leave a box empty if nothing goes there.",
+    ws: { head: ["Lawn Butler", "Worksheet", "For the Month Ended April 30"],
+      rows: [["Cash", 10000, ""], ["Accounts Receivable", 15000, ""], ["Supplies", 3500, ""], ["Prepaid Insurance", 2400, ""], ["Prepaid Rent", 600, ""], ["Equipment", 38000, ""], ["Accumulated Depreciation—Equipment", "", 6000], ["Notes Payable", "", 18000], ["Accounts Payable", "", 15000], ["Unearned Service Revenue", "", 3000], ["Salaries and Wages Payable", "", 2000], ["Interest Payable", "", 100], ["Owner's Capital", "", 20500], ["Owner's Drawing", 1800, ""], ["Service Revenue", "", 19500], ["Interest Expense", 500, ""], ["Salaries and Wages Expense", 7500, ""], ["Supplies Expense", 1000, ""], ["Rent Expense", 2200, ""], ["Insurance Expense", 1600, ""]] },
     why: "Revenues and expenses go to the Income Statement columns. Assets, Owner's Drawing (debit) and Accumulated Depreciation, liabilities and Owner's Capital (credits) go to the Balance Sheet columns. Net income ($19,500 − $12,800 = $6,700) is added to the smaller side of each pair so both pairs balance." },
 ]},
 { id: "4.2", ch: 4, title: "Accrual Effects & Correcting Entries", questions: [
@@ -731,6 +770,7 @@ function acctMatch(key, user){
   return key.startsWith(ad) && user === ad;
 }
 function gradeSpec(q){
+  if (q.ws) return { type: "ws", ws: q.ws, key: wsKey(q.ws), labels: wsSolve(q.ws) };
   if (q.pick) return { type: "pick", ...q.pick };
   if (q.check) return { type: "blanks", blanks: q.check.map(([label, v]) => ({ label, kind: "num", v, pct: false, show: "$" + v.toLocaleString("en-US") })) };
   const a = q.a;
@@ -747,7 +787,9 @@ function gradeSpec(q){
 function renderTry(g){
   const id = GRADERS.push(g) - 1;
   let h = `<div class="try" data-g="${id}">`;
-  if (g.type === "pick") {
+  if (g.type === "ws") {
+    h += renderWS(g.ws, true);
+  } else if (g.type === "pick") {
     h += `<div class="tablewrap"><table class="grid pick"><thead><tr><th>Item</th>${g.cols.map(c => `<th>${c.head}</th>`).join("")}</tr></thead><tbody>${g.rows.map(r => `<tr><td>${r[0]}</td>${g.cols.map(c => `<td><select aria-label="${c.head}"><option value="">Choose…</option>${c.choices.map(o => `<option>${o}</option>`).join("")}</select></td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   } else if (g.type === "blanks") {
     h += `<div class="blanks">${g.blanks.map(b => `<label class="blank"><span>${b.label || "Your answer"}</span><input type="text" inputmode="${b.kind === "num" ? "decimal" : "text"}" autocomplete="off" placeholder="${b.kind === "date" ? "m/d/yy" : b.pct ? "%" : "$"}"></label>`).join("")}</div>`;
@@ -768,7 +810,15 @@ function checkTry(box){
   if (inputs.every(i => !i.value.trim())) { fb.className = "fb"; fb.textContent = "Type your answer first."; return; }
   box.dataset.checked = "1";
   let right = 0, total = 0, note = "";
-  if (g.type === "pick") {
+  if (g.type === "ws") {
+    let extra = 0;
+    $$("input", box).forEach((inp, k) => {
+      const want = g.key[k], t = inp.value.trim(), u = parseNum(t);
+      if (want == null) { const bad = !!t && u !== 0; setMark(inp, bad ? false : null); if (bad) extra++; return; }
+      total++; const ok = !isNaN(u) && close(u, want); setMark(inp, t ? ok : false); if (ok) right++;
+    });
+    if (extra) { note = ` ${extra} box${extra > 1 ? "es" : ""} should be empty.`; if (right === total) right--; }
+  } else if (g.type === "pick") {
     const want = g.rows.flatMap(r => r.slice(1));
     $$("select", box).forEach((sel, k) => { total++; const ok = sel.value === want[k]; setMark(sel, ok); if (ok) right++; });
   } else if (g.type === "blanks") {
@@ -812,11 +862,14 @@ function checkTry(box){
   }
   const all = right === total;
   fb.className = "fb " + (all ? "ok" : "bad");
-  fb.textContent = all ? "✓ Correct!" : `✗ ${right} of ${total} ${g.type === "je" ? "lines" : g.type === "pick" ? "boxes" : "answers"} right.${note}`;
+  fb.textContent = all ? "✓ Correct!" : `✗ ${right} of ${total} ${g.type === "je" ? "lines" : g.type === "pick" ? "boxes" : g.type === "ws" ? "amounts" : "answers"} right.${note}`;
   if (!box.dataset.first) { box.dataset.first = all ? "right" : "wrong"; box.dataset.vals = JSON.stringify($$("input, select", box).map(i => i.value)); }
   if (all) { const q = box.closest(".q"); q.classList.add("shown"); $(".reveal", q).textContent = "Hide answer"; }
   updateScore(box.closest(".quiz"));
 }
+const NOT_GRADED = "Not graded yet. Tap Check (or press Enter) to count this answer.";
+function nudgeTry(box){ const fb = $(".fb", box); if (box.dataset.checked || !$$("input, select", box).some(i => i.value.trim())) return; fb.className = "fb"; fb.textContent = NOT_GRADED; }
+document.addEventListener("change", e => { const box = e.target.closest?.(".try"); if (box) nudgeTry(box); });
 function resetTry(box){ delete box.dataset.first; delete box.dataset.checked; delete box.dataset.vals; $$("input, select", box).forEach(i => { i.value = ""; setMark(i, null); }); const fb = $(".fb", box); fb.className = "fb"; fb.textContent = ""; }
 
 function renderAnswer(a){
@@ -871,7 +924,7 @@ function build(){
           html += `<div class="ans"><div class="lbl">Answer</div><div><b>${String.fromCharCode(65+q.c)}. ${q.opts[q.c]}</b></div><p class="why">${q.why||""}</p></div>`;
         } else {
           const g = gradeSpec(q); if (g) html += renderTry(g);
-          html += `<button class="reveal">Show answer</button><div class="ans"><div class="lbl">Answer</div>${renderAnswer(q.a)}${q.why?`<p class="why">${q.why}</p>`:""}</div>`;
+          html += `<button class="reveal">Show answer</button><div class="ans"><div class="lbl">Answer</div>${q.ws ? renderWS(q.ws, false) : renderAnswer(q.a)}${q.why?`<p class="why">${q.why}</p>`:""}</div>`;
         }
         html += `</div>`;
       });
@@ -977,8 +1030,9 @@ function loadProgress(){
       (st.p || []).forEach(i => { const b = $(`.opt[data-i="${i}"]`, box); if (b) b.classList.add(i === +b.dataset.c ? "right" : "wrong"); });
       if ((st.p || []).includes(+$(".opt", box).dataset.c)) $$(".opt", box).forEach(b => b.disabled = true); }
     if (tr) { if (st.f) tr.dataset.first = st.f; if (st.fv) tr.dataset.vals = st.fv;
-      if (st.v) $$("input, select", tr).forEach((inp, i) => inp.value = st.v[i] ?? "");
-      if (st.k && st.v) checkTry(tr); }
+      const fits = st.v && st.v.length === $$("input, select", tr).length;
+      if (fits) $$("input, select", tr).forEach((inp, i) => inp.value = st.v[i] ?? "");
+      if (st.k && fits) checkTry(tr); else if (fits) nudgeTry(tr); }
     q.classList.toggle("shown", !!st.s); $(".reveal", q).textContent = st.s ? "Hide answer" : "Show answer";
     if (st.s && box) $$(".opt", box).forEach(b => { if (+b.dataset.i === +b.dataset.c) b.classList.add("right"); b.disabled = true; });
   });
@@ -1004,6 +1058,9 @@ function yourAnswer(q){
   if (!tr.dataset.vals) return "(revealed the answer without trying)";
   const v = JSON.parse(tr.dataset.vals), g = GRADERS[+tr.dataset.g];
   if (g.type === "blanks") return g.blanks.map((b, k) => (b.label ? b.label + ": " : "") + (v[k] || "(blank)")).join("; ");
+  if (g.type === "ws") { const S = g.labels, names = [...S.rows.map(r => r[0]), "Column totals", S.niRow[0], "Final totals"], H = ["IS Dr", "IS Cr", "BS Dr", "BS Cr"];
+    const out = names.map((n, i) => { const c = H.map((h, j) => v[i * 4 + j] ? `${h} ${v[i * 4 + j]}` : "").filter(Boolean); return c.length ? `  ${n}: ${c.join(", ")}` : ""; }).filter(Boolean);
+    return "\n" + (out.join("\n") || "  (blank)"); }
   if (g.type === "pick") { let k = 0; return "\n" + g.rows.map(r => `  ${r[0]}: ` + g.cols.map(c => `${c.head} = ${v[k++] || "(blank)"}`).join(", ")).join("\n"); }
   let k = 0, out = [];
   g.entries.forEach((e, n) => { if (g.entries.length > 1) out.push(`  Entry ${n + 1}`);
