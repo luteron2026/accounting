@@ -903,8 +903,8 @@ function build(){
       const qTag = z.tag || null;
       const hasTopic = !!qTag || z.questions.some(q => q.tag);
       const mcCount = z.questions.filter(q => q.opts || gradeSpec(q)).length;
-      html += `<article class="quiz${z.final ? " final open" : ""}" id="${slug(z.id)}" data-final="${!!z.final}" data-topic="${hasTopic}">
-        <div class="qhead" role="button" tabindex="0" aria-expanded="${!!z.final}">
+      html += `<article class="quiz${z.final ? " final" : ""}" id="${slug(z.id)}" data-final="${!!z.final}" data-topic="${hasTopic}">
+        <div class="qhead" role="button" tabindex="0" aria-expanded="false">
           <span class="caret" aria-hidden="true">▶</span>
           <span class="qnum">${label}</span>
           <span class="qtitle">${z.title} ${z.final ? `<span class="badge final">★ On the final</span>` : ""} ${qTag ? tagBadges(qTag) : ""}</span>
@@ -1138,7 +1138,9 @@ $("#xpSave").addEventListener("click", () => {
 
 build();
 loadProgress();
-if (location.hash) { const t = document.querySelector(location.hash); if (t?.classList.contains("quiz")) toggleQuiz(t, true); }
+const openFromHash = () => { if (!location.hash) return; const t = document.getElementById(location.hash.slice(1)); if (t?.classList.contains("quiz")) toggleQuiz(t, true); };
+openFromHash(); window.addEventListener("hashchange", openFromHash);
+document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute("href") === location.hash) openFromHash(); });
 </script>
 </body>
 </html>
