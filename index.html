@@ -416,12 +416,16 @@ const QUIZZES = [
 ]},
 { id: "6.2", ch: 6, title: "Inventory Costing (Smith Co.)", final: true, tag: "inv",
   intro: "Smith Co. uses a <b>periodic</b> inventory system. Its beginning inventory on May 1 was 400 units of Product A at $7.10 per unit. During May:<br>" +
-    "<table class='mini'><tr><th colspan=2>Purchases</th><th colspan=2>Sales</th></tr><tr><td>May 6</td><td>275 units at $7.60</td><td>May 4</td><td>250 units</td></tr><tr><td>May 14</td><td>425 units at $8.75</td><td>May 8</td><td>325 units</td></tr><tr><td>May 21</td><td>200 units at $11.25</td><td>May 22</td><td>375 units</td></tr><tr><td>May 28</td><td>400 units at $12.10</td><td>May 24</td><td>400 units</td></tr></table>" +
+    "<div style='display:flex;gap:28px;flex-wrap:wrap'><div><b>Purchases</b>" +
+    M(["Date", "Units", "Unit cost"], [["May 6", "275", "$7.60"], ["May 14", "425", "$8.75"], ["May 21", "200", "$11.25"], ["May 28", "400", "$12.10"], ["=Total purchases", "1,300", ""], ["Beg. inventory", "400", "$7.10"], ["=Available", "1,700", ""]]) +
+    "</div><div><b>Sales</b>" +
+    M(["Date", "Units"], [["May 4", "250"], ["May 8", "325"], ["May 22", "375"], ["May 24", "400"], ["=Total sold", "1,350"]]) +
+    "</div></div>" +
     "Compute the May 31 ending inventory and May cost of goods sold (round to the nearest dollar), with supporting calculations.",
   questions: [
   { q: "(a) <b>Average cost</b>: Ending inventory = $____; Cost of goods sold = $____", tag: "inv",
     a: "Ending inventory <b>$3,241</b>; Cost of goods sold <b>$12,498</b>",
-    why: "Goods available: 400 + 1,300 = 1,700 units costing $2,840 + $2,090 + $3,719 + $2,250 + $4,840 = $15,739. Units sold = 1,350, so 350 units remain. Average cost = $15,739 ÷ 1,700 = $9.26 per unit. Ending inventory = 350 × $9.26 = $3,241. COGS = $15,739 − $3,241 = $12,498." },
+    why: "Goods available: 400 + 1,300 = 1,700 units costing $2,840 (beginning) + $12,899 (purchases: $2,090 + $3,719 + $2,250 + $4,840) = $15,739. Units sold = 1,350, so 350 units remain. Average cost = $15,739 ÷ 1,700 = $9.26 per unit. Ending inventory = 350 × $9.26 = $3,241. COGS = $15,739 − $3,241 = $12,498. (Your quiz used the unrounded $9.258 and got $3,240 / $12,499, which was also marked correct, so either is accepted.)" },
   { q: "(b) <b>FIFO</b>: Ending inventory = $____; Cost of goods sold = $____", tag: "inv",
     a: "Ending inventory <b>$4,235</b>; Cost of goods sold <b>$11,504</b>",
     why: "FIFO sells the oldest first, so the 350 units left come from the newest layer (May 28 at $12.10): 350 × $12.10 = $4,235. COGS = $15,739 − $4,235 = $11,504." },
