@@ -506,8 +506,8 @@ QUIZZES.push(
       ["Cash balance per books", "", "$18,751"], ["Add: Electronic collection of A/R", "", "1,540"], ["", "", "20,291"], ["Less: NSF check (Watts Co.)", "$950", ""], ["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Check printing charge", "30", ""], ["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Debit and credit card fees", "1,425", ""], ["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Error — PharmCo check ($310 − $130)", "180", "2,585"], ["<b>Adjusted cash balance per books</b>", "", "<b>$17,706</b>"]]),
     why: "Bank side: things the bank doesn't know yet (deposits in transit, outstanding checks) and bank errors. Book side: things the company learns from the statement (NSF checks, fees, collections) and company errors. Both sides must end at the same adjusted balance." },
   { q: "Prepare the necessary journal entries.",
-    a: [J(["Accounts Receivable (Watts Co. NSF check)", 950, ""], ["Cash", "", 950]), J(["Bank Charge Expense ($30 + $1,425)", 1455, ""], ["Cash", "", 1455]), J(["Cash", 1540, ""], ["Accounts Receivable", "", 1540]), J(["Supplies", 180, ""], ["Cash", "", 180])],
-    why: "Only <b>book-side</b> items get journal entries. Bank-side items (deposit in transit, outstanding checks, the bank's error) are fixed by the bank, not by the company." },
+    a: [J(["Accounts Receivable (Watts Co. NSF check)", 950, ""], ["Cash", "", 950]), J(["Bank Charge Expense ($30 + $1,425)", 1455, ""], ["Cash", "", 1455]), J(["Cash", 1540, ""], ["Accounts Receivable", "", 1540]), J(["Supplies <i>or</i> Accounts Payable", 180, ""], ["Cash", "", 180])],
+    why: "Only <b>book-side</b> items get journal entries. Bank-side items (deposit in transit, outstanding checks, the bank's error) are fixed by the bank, not by the company. For the PharmCo error, the quiz key accepts either <b>Supplies</b> or <b>Accounts Payable</b> as the $180 debit." },
 ]},
 /* ============================ CHAPTER 9 ============================ */
 { id: "9.1", ch: 9, title: "Receivables Basics", questions: [
@@ -722,8 +722,10 @@ function normAcct(name){
   return s;
 }
 normAcct.p = s => s.split(" ").map(x => x.length > 3 ? x.replace(/s$/, "") : x).join(" ");
+const altAccts = n => cleanAcct(n).split(/\s+or\s+/i);
 function acctMatch(key, user){
   if (!user) return false;
+  if (Array.isArray(key)) return key.some(k => acctMatch(k, user));
   if (key === user) return true;
   const ad = normAcct.p("accumulated depreciation");
   return key.startsWith(ad) && user === ad;
@@ -737,7 +739,7 @@ function gradeSpec(q){
   if (list.length && list.every(x => x && x.je)) {
     return { type: "je", entries: list.map(x => {
       const m = stripTags(x.je[0][0]).match(LABEL_RE);
-      return { label: m ? m[0].trim() : "", lines: x.je.map(([n, d, c]) => ({ a: normAcct(n), dr: +d || 0, cr: +c || 0 })) };
+      return { label: m ? m[0].trim() : "", lines: x.je.map(([n, d, c]) => ({ a: altAccts(n).map(normAcct), dr: +d || 0, cr: +c || 0 })) };
     }) };
   }
   return null;
@@ -879,7 +881,7 @@ function build(){
     html += `</section>`;
   });
   const names = new Set();
-  QUIZZES.forEach(z => z.questions.forEach(q => { const list = Array.isArray(q.a) ? q.a : [q.a]; list.forEach(x => x && x.je && x.je.forEach(r => names.add(cleanAcct(r[0])))); }));
+  QUIZZES.forEach(z => z.questions.forEach(q => { const list = Array.isArray(q.a) ? q.a : [q.a]; list.forEach(x => x && x.je && x.je.forEach(r => altAccts(r[0]).forEach(n => names.add(n)))); }));
   html += `<datalist id="acctList">${[...names].sort().map(n => `<option value="${n.replace(/"/g, "&quot;")}">`).join("")}</datalist>`;
   main.innerHTML = html;
 
