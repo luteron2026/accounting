@@ -130,6 +130,13 @@ ol.facts{margin:6px 0;padding-left:1.5em}ol.facts li{margin:2px 0}ol.facts ol{li
 .pick td select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 7px}
 .pick td select.ok{border-color:var(--ok);background:var(--ok-bg)}.pick td select.bad{border-color:var(--bad);background:var(--bad-bg)}
 .tablewrap{overflow-x:auto}
+table.notes{margin:10px 0 2px;font-size:.88rem;border:1px solid var(--line)}
+table.notes th{font-size:.74rem;line-height:1.2;color:var(--muted);font-weight:600;text-align:center;border-bottom:1px solid var(--line);padding:5px 10px;vertical-align:bottom}
+table.notes td{text-align:center;padding:6px 10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.notes td.unk,.unk{color:var(--gold);font-weight:800}
+table.notes td.unk{background:var(--gold-bg)}
+table.notes-v{display:none}
+@media (max-width:560px){.notes-h{display:none}table.notes-v{display:table;width:100%}table.notes-v th{text-align:left;vertical-align:middle;font-size:.8rem;padding:5px 10px}table.notes-v td{text-align:right;border-bottom:1px solid var(--line)}table.notes-v th{border-bottom:1px solid var(--line)}}
 .prog[title]:not([title=""]){cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
 @keyframes qflash{0%,60%{background:var(--gold-bg)}100%{background:transparent}}
 .q.flash{animation:qflash 2s ease-out;border-radius:8px}
@@ -237,6 +244,10 @@ function renderWS(ws, inputs){
     ${S.rows.map(r => line(r, "", true)).join("")}${line(S.tot, "tot", true)}${line(S.niRow, "ni", false)}${line(S.fin, "fin", false)}</tbody></table></div>`;
 }
 const wsKey = ws => { const S = wsSolve(ws); return [...S.rows, S.tot, S.niRow, S.fin].flatMap(r => [3, 4, 5, 6].map(k => r[k] === "" ? null : +r[k])); };
+const NOTE_H = ["Principal", "Interest rate", "Date given", "Date repaid", "Interest payable 12/31/26", "2027 interest expense"];
+const NOTE = (n, ...cells) => { const td = c => c === "?" ? `<td class='unk'>?</td>` : `<td>${c}</td>`;
+  return `<div class='tablewrap notes-h'><table class='notes'><tr><th>Case</th>${NOTE_H.map(h => `<th>${h.replace(/ (?=\S+$)/, "<br>")}</th>`).join("")}</tr><tr><td>${n}</td>${cells.map(td).join("")}</tr></table></div>` +
+    `<table class='notes notes-v'>${NOTE_H.map((h, i) => `<tr><th>${h}</th>${td(cells[i])}</tr>`).join("")}</table>`; };
 const OL = items => `<ol class='facts'>${items.map(x => Array.isArray(x) ? `<li>${x[0]}<ol>${x.slice(1).map(y => `<li>${y}</li>`).join("")}</ol></li>` : `<li>${x}</li>`).join("")}</ol>`;
 
 const QUIZZES = [
@@ -645,20 +656,21 @@ QUIZZES.push(
   { q: "ShinerBox Monthly sells subscriptions on an annual basis and publishes six times a year. It sells 8,000 subscriptions in January at $12 each. What entry records the sale of the subscriptions?",
     a: J(["Cash", 96000, ""], ["Unearned Subscription Revenue", "", 96000]),
     why: "Cash is received before the magazines are delivered, so it's a liability (unearned revenue), earned as each issue is published." },
-  { q: "Short-term notes payable (principal and interest paid at maturity). <b>Case 1:</b> $50,000, 6%, given 7/1/26, repaid 6/30/27. Find interest payable at 12/31/26 and 2027 interest expense.", tag: "adj",
-    a: "Interest payable 12/31/26 <b>$1,500</b>; 2027 interest expense <b>$1,500</b>",
+  { pre: "<b>Short-term notes payable.</b> For each case, principal and interest are paid when the note matures. The company's year ends December 31. Use the amounts given for each case to find the ones marked <b class='unk'>?</b>",
+    q: "<b>Case 1.</b> Find the interest payable at 12/31/26 and the interest expense for 2027." + NOTE(1, "$50,000", "6%", "7/1/26", "6/30/27", "?", "?"), tag: "adj",
+    a: "Interest payable at 12/31/26: <b>$1,500</b><br>2027 interest expense: <b>$1,500</b>",
     why: "$50,000 × 6% = $3,000 per year. 2026: July–Dec = 6/12 × $3,000 = $1,500 accrued. 2027: Jan–June = $1,500." },
-  { q: "<b>Case 2:</b> $140,000, 9%, given 9/1/25, repaid 8/31/26. Find interest payable at 12/31/26 and 2027 interest expense.", tag: "adj",
-    a: "Interest payable 12/31/26 <b>$0</b>; 2027 interest expense <b>$0</b>",
+  { q: "<b>Case 2.</b> Find the interest payable at 12/31/26 and the interest expense for 2027." + NOTE(2, "$140,000", "9%", "9/1/25", "8/31/26", "?", "?"), tag: "adj",
+    a: "Interest payable at 12/31/26: <b>$0</b><br>2027 interest expense: <b>$0</b>",
     why: "The note was paid off on 8/31/26, so it didn't exist at 12/31/26 or during 2027." },
-  { q: "<b>Case 3:</b> $100,000, 8%, repaid 12/31/27; interest payable at 12/31/26 = $0; 2027 interest expense = $8,000. When was the note given?", tag: "adj",
-    a: "Note given <b>1/1/27</b>",
+  { q: "<b>Case 3.</b> Find the date the note was given." + NOTE(3, "$100,000", "8%", "?", "12/31/27", "$0", "$8,000"), tag: "adj",
+    a: "Date the note was given: <b>1/1/27</b>",
     why: "$100,000 × 8% = $8,000 is a full year of interest, all in 2027, and nothing was accrued at 12/31/26. So the note started 1/1/27." },
-  { q: "<b>Case 4:</b> $36,000, given 2/1/26, repaid 1/31/27; interest payable at 12/31/26 = $3,300. Find the interest rate and 2027 interest expense.", tag: "adj",
-    a: "Interest rate <b>10%</b>; 2027 interest expense <b>$300</b>",
+  { q: "<b>Case 4.</b> Find the interest rate and the interest expense for 2027." + NOTE(4, "$36,000", "?", "2/1/26", "1/31/27", "$3,300", "?"), tag: "adj",
+    a: "Interest rate: <b>10%</b><br>2027 interest expense: <b>$300</b>",
     why: "$3,300 ÷ 11 months (Feb–Dec) = $300 per month = $3,600 per year. $3,600 ÷ $36,000 = 10%. 2027 has one month (January) = $300." },
-  { q: "<b>Case 5:</b> 8%, given 4/1/26, repaid 3/31/27; 2027 interest expense = $1,800. Find the note principal and interest payable at 12/31/26.", tag: "adj",
-    a: "Principal <b>$90,000</b>; interest payable 12/31/26 <b>$5,400</b>",
+  { q: "<b>Case 5.</b> Find the principal of the note and the interest payable at 12/31/26." + NOTE(5, "?", "8%", "4/1/26", "3/31/27", "?", "$1,800"), tag: "adj",
+    a: "Principal: <b>$90,000</b><br>Interest payable at 12/31/26: <b>$5,400</b>",
     why: "$1,800 ÷ 3 months (Jan–Mar 2027) = $600 per month = $7,200 per year. $7,200 ÷ 8% = $90,000. 2026 accrual: 9 months (Apr–Dec) × $600 = $5,400." },
 ]},
 { id: "11.2", ch: 11, title: "Warranties & Payroll", questions: [
@@ -920,7 +932,7 @@ function build(){
         const n = q.n || ++auto; if (q.n) auto = q.n;
         const t = q.tag || null;
         html += `<div class="q${t ? " hl " + t : ""}" data-topic="${!!(t || qTag)}" data-k="${z.id}#${qi}">
-          <p class="qtext"><span class="n">${n}.</span>${q.q} ${t ? tagBadges(t) : ""}</p>`;
+          ${q.pre ? `<div class="intro">${q.pre}</div>` : ""}<p class="qtext"><span class="n">${n}.</span>${q.q} ${t ? tagBadges(t) : ""}</p>`;
         if (q.opts) {
           html += `<div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}" data-c="${q.c}"><span class="L">${String.fromCharCode(65+i)}</span><span>${o}</span></button>`).join("")}</div>`;
           html += `<button class="reveal">Show answer</button>`;
