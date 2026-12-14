@@ -155,6 +155,7 @@ table.ws tr.fin td{border-bottom:3px double var(--ink);font-weight:700}
 table.ws.in td{padding:2px 3px}
 table.ws.in td.acct{padding:2px 6px}
 table.ws.in td.num input{width:100%;min-width:4.8em;padding:4px 5px;border-radius:5px;text-align:right;font-variant-numeric:tabular-nums}
+table.ws.in td.num input.auto{border:0;background:transparent;font-weight:700;color:var(--ink);padding:4px 5px;cursor:default}
 @media (max-width:640px){table.ws td.acct{white-space:normal;min-width:8.5em;max-width:9.5em;line-height:1.25}table.ws{font-size:.8rem}table.ws tr.wst th{text-align:left}table.ws tr.wst th span{position:sticky;left:8px;display:inline-block}}
 .try{margin:8px 0 6px;display:grid;gap:8px}
 .blanks{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end}
@@ -236,13 +237,27 @@ function renderWS(ws, inputs){
   const S = wsSolve(ws), cell = v => `<td class="num">${fmt(v)}</td>`;
   const COLS = ["Income Statement debit", "Income Statement credit", "Balance Sheet debit", "Balance Sheet credit"];
   const inp = lab => `<td class="num"><input class="amt" inputmode="decimal" autocomplete="off" aria-label="${lab.replace(/"/g, "&quot;")}"></td>`;
-  const line = (r, cls, keepTB) => `<tr class="${cls}"><td class="acct">${r[0]}</td>${cell(keepTB ? r[1] : "")}${cell(keepTB ? r[2] : "")}${[3, 4, 5, 6].map(k => inputs ? inp(`${r[0]}, ${COLS[k - 3]}`) : cell(r[k])).join("")}</tr>`;
+  const auto = lab => `<td class="num"><input class="amt auto" readonly tabindex="-1" aria-label="${lab} (adds up automatically)"></td>`;
+  const line = (r, cls, keepTB) => `<tr class="${cls}"><td class="acct">${r[0]}</td>${cell(keepTB ? r[1] : "")}${cell(keepTB ? r[2] : "")}${[3, 4, 5, 6].map(k => !inputs ? cell(r[k]) : (cls === "tot" || cls === "fin") ? auto(`${cls === "fin" ? "Final totals" : "Column totals"}, ${COLS[k - 3]}`) : inp(`${r[0]}, ${COLS[k - 3]}`)).join("")}</tr>`;
   return `<div class="tablewrap"><table class="ws${inputs ? " in" : ""}"><thead>
     <tr class="wst"><th colspan="7"><span>${ws.head.join("<br>")}</span></th></tr>
     <tr class="grp"><th rowspan="2">Account Titles</th><th colspan="2">Adjusted<br>Trial Balance</th><th colspan="2">Income<br>Statement</th><th colspan="2">Balance<br>Sheet</th></tr>
     <tr class="drcr">${"<th>Dr.</th><th>Cr.</th>".repeat(3)}</tr></thead><tbody>
     ${S.rows.map(r => line(r, "", true)).join("")}${line(S.tot, "tot", true)}${line(S.niRow, "ni", false)}${line(S.fin, "fin", false)}</tbody></table></div>`;
 }
+// Fill the two Totals rows of a worksheet from what has been typed: column totals, then column totals plus net income.
+function wsRecalc(table){
+  const rows = $$("tbody tr", table), val = i => { const n = parseNum(i.value); return isNaN(n) ? 0 : n; };
+  const acct = rows.filter(r => !r.className), tot = $(".tot", table), ni = $(".ni", table), fin = $(".fin", table);
+  [0, 1, 2, 3].forEach(j => {
+    const cells = acct.map(r => $$("input", r)[j]), niIn = $$("input", ni)[j];
+    const any = cells.some(c => c.value.trim()), sum = cells.reduce((t, c) => t + val(c), 0);
+    $$("input", tot)[j].value = any ? sum.toLocaleString("en-US") : "";
+    $$("input", fin)[j].value = any || niIn.value.trim() ? (sum + val(niIn)).toLocaleString("en-US") : "";
+  });
+}
+const wsRecalcIn = el => $$("table.ws.in", el).forEach(wsRecalc);
+document.addEventListener("input", e => { const t = e.target.closest?.("table.ws.in"); if (t) wsRecalc(t); });
 const wsKey = ws => { const S = wsSolve(ws); return [...S.rows, S.tot, S.niRow, S.fin].flatMap(r => [3, 4, 5, 6].map(k => r[k] === "" ? null : +r[k])); };
 const NOTE_H = ["Principal", "Interest rate", "Date given", "Date repaid", "Interest payable 12/31/26", "2027 interest expense"];
 const NOTE = (n, ...cells) => { const td = c => c === "?" ? `<td class='unk'>?</td>` : `<td>${c}</td>`;
@@ -367,7 +382,7 @@ const QUIZZES = [
 ]},
 /* ============================ CHAPTER 4 ============================ */
 { id: "4.1", ch: 4, title: "Worksheet (Lawn Butler)", questions: [
-  { q: "Complete the worksheet for Lawn Butler for the month ended April 30. The adjusted trial balance is filled in. Extend each amount to the Income Statement or Balance Sheet columns, total the columns, enter net income, and enter the final totals. Leave a box empty if nothing goes there.",
+  { q: "Complete the worksheet for Lawn Butler for the month ended April 30. The adjusted trial balance is filled in. Extend each amount to the Income Statement or Balance Sheet columns and enter net income. Leave a box empty if nothing goes there. The Totals rows add up automatically as you type, so use them to check that each pair of columns balances.",
     ws: { head: ["Lawn Butler", "Worksheet", "For the Month Ended April 30"],
       rows: [["Cash", 10000, ""], ["Accounts Receivable", 15000, ""], ["Supplies", 3500, ""], ["Prepaid Insurance", 2400, ""], ["Prepaid Rent", 600, ""], ["Equipment", 38000, ""], ["Accumulated Depreciation—Equipment", "", 6000], ["Notes Payable", "", 18000], ["Accounts Payable", "", 15000], ["Unearned Service Revenue", "", 3000], ["Salaries and Wages Payable", "", 2000], ["Interest Payable", "", 100], ["Owner's Capital", "", 20500], ["Owner's Drawing", 1800, ""], ["Service Revenue", "", 19500], ["Interest Expense", 500, ""], ["Salaries and Wages Expense", 7500, ""], ["Supplies Expense", 1000, ""], ["Rent Expense", 2200, ""], ["Insurance Expense", 1600, ""]] },
     why: "Revenues and expenses go to the Income Statement columns. Assets, Owner's Drawing (debit) and Accumulated Depreciation, liabilities and Owner's Capital (credits) go to the Balance Sheet columns. Net income ($19,500 − $12,800 = $6,700) is added to the smaller side of each pair so both pairs balance." },
@@ -828,6 +843,7 @@ function checkTry(box){
   if (g.type === "ws") {
     let extra = 0;
     $$("input", box).forEach((inp, k) => {
+      if (inp.classList.contains("auto")) return;
       const want = g.key[k], t = inp.value.trim(), u = parseNum(t);
       if (want == null) { const bad = !!t && u !== 0; setMark(inp, bad ? false : null); if (bad) extra++; return; }
       total++; const ok = !isNaN(u) && close(u, want); setMark(inp, t ? ok : false); if (ok) right++;
@@ -885,7 +901,7 @@ function checkTry(box){
 const NOT_GRADED = "Not graded yet. Tap Check (or press Enter) to count this answer.";
 function nudgeTry(box){ const fb = $(".fb", box); if (box.dataset.checked || !$$("input, select", box).some(i => i.value.trim())) return; fb.className = "fb"; fb.textContent = NOT_GRADED; }
 document.addEventListener("change", e => { const box = e.target.closest?.(".try"); if (box) nudgeTry(box); });
-function resetTry(box){ delete box.dataset.first; delete box.dataset.checked; delete box.dataset.vals; $$("input, select", box).forEach(i => { i.value = ""; setMark(i, null); }); const fb = $(".fb", box); fb.className = "fb"; fb.textContent = ""; }
+function resetTry(box){ delete box.dataset.first; delete box.dataset.checked; delete box.dataset.vals; $$("input, select", box).forEach(i => { i.value = ""; setMark(i, null); }); const fb = $(".fb", box); fb.className = "fb"; fb.textContent = ""; wsRecalcIn(box); }
 
 function renderAnswer(a){
   if (a == null) return "";
@@ -1056,7 +1072,7 @@ function loadProgress(){
       if ((st.p || []).includes(+$(".opt", box).dataset.c)) $$(".opt", box).forEach(b => b.disabled = true); }
     if (tr) { if (st.f) tr.dataset.first = st.f; if (st.fv) tr.dataset.vals = st.fv;
       const fits = st.v && st.v.length === $$("input, select", tr).length;
-      if (fits) $$("input, select", tr).forEach((inp, i) => inp.value = st.v[i] ?? "");
+      if (fits) { $$("input, select", tr).forEach((inp, i) => inp.value = st.v[i] ?? ""); wsRecalcIn(tr); }
       if (st.k && fits) checkTry(tr); else if (fits) nudgeTry(tr); }
     q.classList.toggle("shown", !!st.s); $(".reveal", q).textContent = st.s ? "Hide answer" : "Show answer";
     if (st.s && box) $$(".opt", box).forEach(b => { if (+b.dataset.i === +b.dataset.c) b.classList.add("right"); b.disabled = true; });
